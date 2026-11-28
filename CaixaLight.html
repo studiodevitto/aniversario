@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Caixa Light - Admin</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+  body { background: #0f172a; color: #e2e8f0; min-height: 100vh; }
+
+  #loginScreen {
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh; padding: 20px;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  }
+  .login-box {
+    background: #1e293b; padding: 40px; border-radius: 16px;
+    width: 100%; max-width: 400px; box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    border: 1px solid #334155;
+  }
+  .login-box h1 { text-align: center; margin-bottom: 8px; color: #38bdf8; font-size: 28px; }
+  .login-box p { text-align: center; color: #94a3b8; margin-bottom: 30px; font-size: 14px; }
+  .login-box input {
+    width: 100%; padding: 14px; margin-bottom: 14px; border-radius: 8px;
+    border: 1px solid #334155; background: #0f172a; color: #e2e8f0; font-size: 15px;
+  }
+  .login-box input:focus { outline: none; border-color: #38bdf8; }
+  .btn-primary {
+    width: 100%; padding: 14px; border: none; border-radius: 8px;
+    background: #38bdf8; color: #0f172a; font-weight: 700; font-size: 15px;
+    cursor: pointer; transition: .2s;
+  }
+  .btn-primary:hover { background: #0ea5e9; }
+  .error-msg { color: #f87171; font-size: 13px; text-align: center; margin-top: 10px; min-height: 18px; }
+
+  #appScreen { display: none; }
+  header {
+    background: #1e293b; padding: 16px 24px; display: flex;
+    align-items: center; justify-content: space-between;
+    border-bottom: 1px solid #334155; position: sticky; top: 0; z-index: 50;
+  }
+  header h1 { font-size: 20px; color: #38bdf8; }
+  header .user-info { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+  .btn-logout {
+    padding: 8px 16px; background: #ef4444; color: white; border: none;
+    border-radius: 6px; cursor: pointer; font-weight: 600;
+  }
+  .btn-logout:hover { background: #dc2626; }
+
+  .nav-tabs {
+    display: flex; gap: 10px; padding: 20px 24px; overflow-x: auto;
+    background: #1e293b; border-bottom: 1px solid #334155;
+  }
+  .nav-tab {
+    padding: 12px 20px; background: #0f172a; border: 1px solid #334155;
+    color: #94a3b8; border-radius: 8px; cursor: pointer; font-weight: 600;
+    white-space: nowrap; transition: .2s;
+  }
+  .nav-tab:hover { border-color: #38bdf8; color: #38bdf8; }
+  .nav-tab.active { background: #38bdf8; color: #0f172a; border-color: #38bdf8; }
+
+  .content { padding: 24px; max-width: 1200px; margin: 0 auto; padding-bottom: 60px; }
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn .3s; }
+  @keyframes fadeIn { from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:translateY(0);} }
+
+  .card {
+    background: #1e293b; padding: 24px; border-radius: 12px;
+    border: 1px solid #334155; margin-bottom: 20px;
+  }
+  .card h2 { color: #38bdf8; font-size: 18px; margin-bottom: 16px; }
+
+  .form-group { margin-bottom: 14px; }
+  .form-group label { display: block; margin-bottom: 6px; font-size: 13px; color: #94a3b8; font-weight: 600; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 11px; border-radius: 8px; border: 1px solid #334155;
+    background: #0f172a; color: #e2e8f0; font-size: 14px;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline: none; border-color: #38bdf8;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  .btn {
+    padding: 11px 20px; border: none; border-radius: 8px; cursor: pointer;
+    font-weight: 600; font-size: 14px; transition: .2s; margin-right: 8px;
+  }
+  .btn-save { background: #22c55e; color: white; }
+  .btn-save:hover { background: #16a34a; }
+  .btn-add { background: #38bdf8; color: #0f172a; }
+  .btn-add:hover { background: #0ea5e9; }
+  .btn-del { background: #ef4444; color: white; padding: 6px 12px; font-size: 12px; }
+  .btn-del:hover { background: #dc2626; }
+  .btn-warn { background: #f59e0b; color: #0f172a; }
+  .btn-warn:hover { background: #d97706; }
+
+  .badge-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .badge {
+    padding: 8px 16px; background: #0f172a; border: 1px solid #334155;
+    border-radius: 20px; cursor: pointer; font-size: 13px; font-weight: 600;
+    color: #94a3b8; transition: .2s; user-select: none;
+  }
+  .badge:hover { border-color: #38bdf8; color: #38bdf8; }
+  .badge.selected { background: #38bdf8; color: #0f172a; border-color: #38bdf8; }
+
+  .item-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px; background: #0f172a; border-radius: 8px; margin-bottom: 8px;
+    border: 1px solid #334155;
+  }
+  .item-row .info { flex: 1; }
+  .item-row .info strong { color: #e2e8f0; }
+  .item-row .info small { color: #94a3b8; display: block; margin-top: 2px; }
+
+  .social-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .social-row .social-name { width: 100px; font-weight: 600; font-size: 13px; color: #94a3b8; }
+  .social-row input { flex: 1; padding: 9px; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: #e2e8f0; }
+  .social-row input:disabled { opacity: 0.4; }
+  .social-row .toggle {
+    width: 44px; height: 24px; border-radius: 12px; background: #334155;
+    position: relative; cursor: pointer; transition: .2s; flex-shrink: 0;
+  }
+  .social-row .toggle.on { background: #22c55e; }
+  .social-row .toggle::after {
+    content:''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px;
+    background: white; border-radius: 50%; transition: .2s;
+  }
+  .social-row .toggle.on::after { left: 23px; }
+
+  .day-row {
+    display: flex; align-items: center; gap: 10px; padding: 10px;
+    background: #0f172a; border-radius: 8px; margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+  .day-row .day-name { width: 90px; font-weight: 600; font-size: 13px; }
+  .day-row input[type="time"] { padding: 7px; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: #e2e8f0; }
+  .day-row .closed-chk { display: flex; align-items: center; gap: 5px; font-size: 12px; color: #94a3b8; }
+
+  .payment-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .payment-card {
+    background: #0f172a; padding: 20px; border-radius: 12px;
+    border: 1px solid #334155; text-align: center; cursor: pointer;
+    transition: .2s;
+  }
+  .payment-card:hover { border-color: #38bdf8; transform: translateY(-2px); }
+  .payment-card .icon { font-size: 32px; margin-bottom: 8px; }
+  .payment-card .title { font-weight: 700; font-size: 14px; }
+  .payment-card .desc { font-size: 11px; color: #94a3b8; margin-top: 4px; }
+
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+    z-index: 100; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-overlay.active { display: flex; }
+  .modal {
+    background: #1e293b; padding: 28px; border-radius: 14px;
+    max-width: 560px; width: 100%; border: 1px solid #334155;
+    max-height: 90vh; overflow-y: auto;
+  }
+  .modal h3 { color: #38bdf8; margin-bottom: 16px; }
+  .modal p { color: #94a3b8; margin-bottom: 14px; font-size: 14px; }
+  .modal .badge-list { margin-bottom: 16px; }
+  .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; }
+  .btn-cancel { background: #475569; color: white; }
+  .btn-cancel:hover { background: #64748b; }
+
+  .maps-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  .maps-btn {
+    padding: 10px 16px; background: #0f172a; border: 1px solid #334155;
+    color: #e2e8f0; border-radius: 8px; cursor: pointer; font-weight: 600;
+    font-size: 13px;
+  }
+  .maps-btn:hover { border-color: #38bdf8; color: #38bdf8; }
+
+  .toast {
+    position: fixed; bottom: 20px; right: 20px; padding: 14px 22px;
+    background: #22c55e; color: white; border-radius: 10px; font-weight: 600;
+    z-index: 200; transform: translateY(100px); opacity: 0; transition: .3s;
+    font-size: 14px; max-width: 340px;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast.error { background: #ef4444; }
+
+  .logo-preview {
+    max-width: 120px; max-height: 120px; border-radius: 10px;
+    margin-top: 10px; border: 1px solid #334155; object-fit: cover;
+  }
+
+  .status-bar {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: #1e293b; padding: 6px 16px; font-size: 11px;
+    color: #94a3b8; border-top: 1px solid #334155; z-index: 40;
+    display: flex; justify-content: space-between;
+  }
+  .status-bar.ok { color: #22c55e; }
+  .status-bar.err { color: #f87171; }
+
+  /* ===== VENDAS ===== */
+  .venda-header {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px; margin-bottom: 20px;
+  }
+  .venda-header .date-badge {
+    background: #0f172a; padding: 10px 18px; border-radius: 10px;
+    border: 1px solid #334155; font-weight: 600; color: #38bdf8;
+  }
+  .venda-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .venda-item-card {
+    background: #0f172a; border: 1px solid #334155; border-radius: 10px;
+    padding: 16px; margin-bottom: 12px;
+  }
+  .venda-item-card .venda-top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 10px; margin-bottom: 10px; flex-wrap: wrap;
+  }
+  .venda-item-card .cliente-nome { font-weight: 700; color: #38bdf8; font-size: 15px; }
+  .venda-item-card .venda-data { font-size: 12px; color: #94a3b8; }
+  .venda-item-card .venda-total {
+    font-size: 18px; font-weight: 700; color: #22c55e;
+  }
+  .venda-detalhe {
+    background: #1e293b; padding: 10px 12px; border-radius: 8px;
+    font-size: 13px; color: #cbd5e1; margin-bottom: 8px;
+  }
+  .venda-detalhe strong { color: #e2e8f0; }
+
+  .split-preview {
+    background: #0f172a; border: 1px dashed #38bdf8; border-radius: 10px;
+    padding: 14px; margin: 12px 0;
+  }
+  .split-preview .linha {
+    display: flex; justify-content: space-between; padding: 4px 0;
+    font-size: 13px;
+  }
+  .split-preview .linha.total {
+    border-top: 1px solid #334155; margin-top: 6px; padding-top: 10px;
+    font-weight: 700; color: #38bdf8;
+  }
+  .split-preview .linha .verde { color: #22c55e; font-weight: 700; }
+  .split-preview .linha .vermelho { color: #ef4444; font-weight: 700; }
+  .split-preview .linha .amarelo { color: #f59e0b; font-weight: 700; }
+
+  .servico-check {
+    display: flex; align-items: center; gap: 8px; padding: 10px 14px;
+    background: #0f172a; border: 1px solid #334155; border-radius: 10px;
+    cursor: pointer; margin-bottom: 8px; transition: .2s;
+  }
+  .servico-check:hover { border-color: #38bdf8; }
+  .servico-check.selected { border-color: #22c55e; background: #0f2416; }
+  .servico-check input { width: 18px; height: 18px; }
+  .servico-check .serv-nome { flex: 1; font-weight: 600; }
+  .servico-check .serv-valor { color: #22c55e; font-weight: 700; }
+
+  .empty-state {
+    text-align: center; padding: 40px 20px; color: #64748b;
+    font-size: 14px;
+  }
+  .empty-state .icon { font-size: 40px; margin-bottom: 10px; }
+
+  .filtros { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .filtros input, .filtros select {
+    padding: 10px 14px; border-radius: 8px; border: 1px solid #334155;
+    background: #0f172a; color: #e2e8f0; font-size: 13px;
+  }
+
+  @media (max-width: 600px) {
+    .form-row { grid-template-columns: 1fr; }
+    .payment-grid { grid-template-columns: 1fr; }
+    .nav-tabs { padding: 14px; }
+    .content { padding: 14px; padding-bottom: 60px; }
+    .modal { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="loginScreen">
+  <div class="login-box">
+    <h1>💰 Caixa Light</h1>
+    <p>Área administrativa</p>
+    <input type="email" id="loginEmail" placeholder="E-mail" autocomplete="username">
+    <input type="password" id="loginPassword" placeholder="Senha" autocomplete="current-password">
+    <button class="btn-primary" onclick="fazerLogin()">Entrar</button>
+    <div class="error-msg" id="loginError"></div>
+  </div>
+</div>
+
+<div id="appScreen">
+  <header>
+    <h1>💰 Caixa Light</h1>
+    <div class="user-info">
+      <span id="userEmail"></span>
+      <button class="btn-logout" onclick="fazerLogout()">Sair</button>
+    </div>
+  </header>
+
+  <div class="nav-tabs">
+    <button class="nav-tab active" data-section="empresa" onclick="abrirAba('empresa', this)">🏢 Empresa</button>
+    <button class="nav-tab" data-section="colaboradores" onclick="abrirAba('colaboradores', this)">👥 Colaboradores</button>
+    <button class="nav-tab" data-section="servicos" onclick="abrirAba('servicos', this)">✂️ Serviços</button>
+    <button class="nav-tab" data-section="pagamentos" onclick="abrirAba('pagamentos', this)">💳 Pagamentos</button>
+    <button class="nav-tab" data-section="vendas" onclick="abrirAba('vendas', this)">📊 Vendas</button>
+  </div>
+
+  <div class="content">
+    <!-- ============ EMPRESA ============ -->
+    <div class="section active" id="section-empresa">
+      <div class="card">
+        <h2>🏢 Dados da Empresa</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nome da Empresa</label>
+            <input id="empNome" placeholder="Ex: Salão Light">
+          </div>
+          <div class="form-group">
+            <label>Logo (URL ou upload)</label>
+            <input id="empLogoUrl" placeholder="https://...">
+            <input type="file" id="empLogoFile" accept="image/*" style="margin-top:8px">
+            <img id="logoPreview" class="logo-preview" style="display:none">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Telefone para Ligação</label>
+            <div style="display:flex; gap:8px">
+              <select id="empTelPais" style="width:130px"></select>
+              <input id="empTel" placeholder="Número" style="flex:1">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>WhatsApp</label>
+            <div style="display:flex; gap:8px">
+              <select id="empWaPais" style="width:130px"></select>
+              <input id="empWa" placeholder="Número" style="flex:1">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🔗 Redes Sociais</h2>
+        <div id="socialList"></div>
+      </div>
+
+      <div class="card">
+        <h2>📍 Endereço</h2>
+        <div class="form-group">
+          <label>Link do Google Maps</label>
+          <input id="empMapLink" placeholder="https://maps.google.com/...">
+        </div>
+        <div class="maps-btns">
+          <button class="maps-btn" onclick="abrirMapa('google')">🗺️ Google Maps</button>
+          <button class="maps-btn" onclick="abrirMapa('waze')">🚗 Waze</button>
+          <button class="maps-btn" onclick="abrirMapa('ios')">📱 iOS Maps</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>🕐 Horários de Funcionamento</h2>
+        <div id="hoursList"></div>
+      </div>
+
+      <button class="btn btn-save" onclick="salvarEmpresa()">💾 Salvar Empresa</button>
+    </div>
+
+    <!-- ============ COLABORADORES ============ -->
+    <div class="section" id="section-colaboradores">
+      <div class="card">
+        <h2>👥 Novo Colaborador</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nome</label>
+            <input id="colabNome" placeholder="Nome do colaborador">
+          </div>
+          <div class="form-group">
+            <label>Comissões (%) - separadas por vírgula</label>
+            <input id="colabComissoes" placeholder="Ex: 40, 50, 60">
+          </div>
+        </div>
+        <button class="btn btn-add" onclick="adicionarColaborador()">+ Adicionar</button>
+      </div>
+      <div class="card">
+        <h2>📋 Colaboradores Cadastrados</h2>
+        <div id="colabList"></div>
+      </div>
+    </div>
+
+    <!-- ============ SERVIÇOS ============ -->
+    <div class="section" id="section-servicos">
+      <div class="card">
+        <h2>✂️ Novo Serviço</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nome do Serviço</label>
+            <input id="servNome" placeholder="Ex: Corte Feminino">
+          </div>
+          <div class="form-group">
+            <label>Valor (€)</label>
+            <input id="servValor" type="number" step="0.01" placeholder="100.00">
+          </div>
+        </div>
+        <button class="btn btn-add" onclick="adicionarServico()">+ Adicionar Serviço</button>
+      </div>
+      <div class="card">
+        <h2>📋 Serviços (clique para calcular comissão)</h2>
+        <div id="servList" class="badge-list"></div>
+      </div>
+    </div>
+
+    <!-- ============ PAGAMENTOS ============ -->
+    <div class="section" id="section-pagamentos">
+      <div class="card">
+        <h2>💳 Formas de Pagamento</h2>
+        <div class="payment-grid" id="paymentGrid"></div>
+      </div>
+    </div>
+
+    <!-- ============ VENDAS ============ -->
+    <div class="section" id="section-vendas">
+      <div class="card">
+        <div class="venda-header">
+          <div>
+            <h2 style="margin-bottom:6px">📊 Registro de Vendas</h2>
+            <div class="date-badge" id="vendaHoje"></div>
+          </div>
+          <div class="venda-actions">
+            <button class="btn btn-add" onclick="abrirNovaVenda(false)">➕ Registrar Venda (Hoje)</button>
+            <button class="btn btn-warn" onclick="abrirNovaVenda(true)">📅 Venda Passada</button>
+          </div>
+        </div>
+
+        <div class="filtros">
+          <input type="date" id="filtroDataIni" onchange="renderVendas()" title="Data inicial">
+          <input type="date" id="filtroDataFim" onchange="renderVendas()" title="Data final">
+          <input type="text" id="filtroCliente" placeholder="Buscar cliente..." oninput="renderVendas()" style="flex:1;min-width:150px">
+          <button class="btn btn-cancel" onclick="limparFiltros()" style="padding:10px 16px">Limpar</button>
+        </div>
+
+        <div id="vendasList"></div>
+      </div>
+
+      <div class="card">
+        <h2>📈 Resumo do Período</h2>
+        <div id="resumoVendas"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="status-bar" id="statusBar">Pronto</div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modalContent"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged }
+  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, serverTimestamp }
+  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD7Vnuyu0Br5DgxieVHUprtozpXGBcv5n0",
+  authDomain: "caixalight-salao.firebaseapp.com",
+  projectId: "caixalight-salao",
+  storageBucket: "caixalight-salao.firebasestorage.app",
+  messagingSenderId: "435636596465",
+  appId: "1:435636596465:web:6b8140c3ddfea501a9c350",
+  measurementId: "G-3GKXDR7XKJ"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const DOC_PATH = ['caixalight', 'empresa'];
+const VENDAS_DOC = ['caixalight', 'vendas'];
+
+let currentUser = null;
+let empresaData = {
+  nome: '', logo: '', telPais: '+351', tel: '', waPais: '+351', wa: '',
+  redes: {
+    instagram: { user: '', ativo: true },
+    facebook: { user: '', ativo: true },
+    tiktok: { user: '', ativo: true },
+    youtube: { user: '', ativo: true },
+    twitter: { user: '', ativo: false },
+    linkedin: { user: '', ativo: false }
+  },
+  mapLink: '',
+  horarios: {},
+  servicos: [],
+  colaboradores: [],
+  pagamentos: {
+    dinheiro: true, mbway: true, taptopay: true,
+    finalizacao: true, qrcode: true, resgatar: true, dividir: true
+  }
+};
+
+let vendasData = []; // array de vendas
+let vendaEmEdicao = null; // estrutura temporária da venda a ser criada
+
+const DIAS = ['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
+const PAISES = [
+  {code:'+351', nome:'Portugal'}, {code:'+55', nome:'Brasil'},
+  {code:'+244', nome:'Angola'},   {code:'+238', nome:'Cabo Verde'},
+  {code:'+258', nome:'Moçambique'},{code:'+1', nome:'EUA/Canadá'},
+  {code:'+44', nome:'Reino Unido'},{code:'+34', nome:'Espanha'},
+  {code:'+33', nome:'França'},    {code:'+49', nome:'Alemanha'},
+  {code:'+39', nome:'Itália'},    {code:'+41', nome:'Suíça'},
+  {code:'+352', nome:'Luxemburgo'},{code:'+353', nome:'Irlanda'},
+  {code:'+81', nome:'Japão'},     {code:'+86', nome:'China'}
+];
+
+const REDES_CONFIG = {
+  instagram: { nome:'Instagram', url:'https://instagram.com/' },
+  facebook:  { nome:'Facebook',  url:'https://facebook.com/' },
+  tiktok:    { nome:'TikTok',    url:'https://tiktok.com/@' },
+  youtube:   { nome:'YouTube',   url:'https://youtube.com/@' },
+  twitter:   { nome:'Twitter/X', url:'https://x.com/' },
+  linkedin:  { nome:'LinkedIn',  url:'https://linkedin.com/in/' }
+};
+
+const PAGAMENTOS_CONFIG = [
+  { key:'dinheiro',    icon:'💶', title:'Dinheiro',              desc:'Pagamento em numerário' },
+  { key:'mbway',       icon:'📱', title:'MBWay',                 desc:'Transferência mobile' },
+  { key:'taptopay',    icon:'💳', title:'TAP to PAY',            desc:'Aproximação cartão' },
+  { key:'finalizacao', icon:'⚡', title:'Finalização Automática', desc:'Checkout rápido' },
+  { key:'qrcode',      icon:'🔲', title:'Código QR',             desc:'Scan & Pay' },
+  { key:'resgatar',    icon:'🎁', title:'Resgatar Oferta',       desc:'Cupões e promoções' },
+  { key:'dividir',     icon:'✂️', title:'Dividir Pagamento',     desc:'Split entre métodos' }
+];
+
+// ============================================================
+// HELPERS
+// ============================================================
+function hoje() {
+  const d = new Date();
+  return d.toISOString().split('T')[0];
+}
+function formatarDataBR(iso) {
+  if (!iso) return '';
+  const [a,m,d] = iso.split('-');
+  return `${d}/${m}/${a}`;
+}
+function formatarEuro(v) {
+  return '€' + Number(v || 0).toFixed(2);
+}
+function escapeHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// ============================================================
+// STATUS BAR
+// ============================================================
+function setStatus(msg, tipo='') {
+  const el = document.getElementById('statusBar');
+  if (!el) return;
+  el.textContent = msg;
+  el.className = 'status-bar ' + tipo;
+  clearTimeout(el._t);
+  if (tipo) el._t = setTimeout(() => { el.className = 'status-bar'; el.textContent = 'Pronto'; }, 5000);
+}
+
+// ============================================================
+// AUTH
+// ============================================================
+onAuthStateChanged(auth, async (user) => {
+  if (user) {
+    currentUser = user;
+    document.getElementById('loginScreen').style.display = 'none';
+    document.getElementById('appScreen').style.display = 'block';
+    document.getElementById('userEmail').textContent = user.email;
+    setStatus('Autenticado. Carregando dados...');
+    await carregarDados();
+    await carregarVendas();
+    renderTudo();
+    setStatus('✅ Dados carregados', 'ok');
+  } else {
+    currentUser = null;
+    document.getElementById('loginScreen').style.display = 'flex';
+    document.getElementById('appScreen').style.display = 'none';
+  }
+});
+
+window.fazerLogin = async function() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const senha = document.getElementById('loginPassword').value;
+  const err = document.getElementById('loginError');
+  err.textContent = '';
+  if (!email || !senha) { err.textContent = 'Preencha e-mail e senha'; return; }
+  try {
+    await signInWithEmailAndPassword(auth, email, senha);
+  } catch(e) {
+    const msgs = {
+      'auth/invalid-credential':'E-mail ou senha incorretos',
+      'auth/user-not-found':'Usuário não encontrado',
+      'auth/wrong-password':'Senha incorreta',
+      'auth/invalid-email':'E-mail inválido',
+      'auth/api-key-not-valid.-please-pass-a-valid-api-key.':'Chave de API inválida.'
+    };
+    err.textContent = msgs[e.code] || 'Erro: ' + e.code;
+    console.error('Erro login:', e);
+  }
+};
+window.fazerLogout = async function() { await signOut(auth); };
+
+// ============================================================
+// CARREGAR
+// ============================================================
+async function carregarDados() {
+  if (!currentUser) return;
+  setStatus('📥 Buscando dados no Firestore...');
+  try {
+    const snap = await getDoc(doc(db, ...DOC_PATH));
+    if (snap.exists()) {
+      const d = snap.data();
+      empresaData = {
+        ...empresaData, ...d,
+        redes: { ...empresaData.redes, ...(d.redes||{}) },
+        pagamentos: { ...empresaData.pagamentos, ...(d.pagamentos||{}) }
+      };
+      localStorage.setItem('caixalight_backup', JSON.stringify(empresaData));
+      setStatus('✅ Dados carregados', 'ok');
+    } else {
+      const backup = localStorage.getItem('caixalight_backup');
+      if (backup) {
+        try {
+          const b = JSON.parse(backup);
+          empresaData = { ...empresaData, ...b,
+            redes: { ...empresaData.redes, ...(b.redes||{}) },
+            pagamentos: { ...empresaData.pagamentos, ...(b.pagamentos||{}) }
+          };
+          setStatus('⚠️ Firestore vazio — backup local', 'err');
+        } catch(_) {}
+      } else {
+        setStatus('ℹ️ Nenhum dado ainda');
+      }
+    }
+  } catch(e) {
+    console.error('[carregarDados]', e);
+    setStatus('❌ ' + e.code, 'err');
+  }
+}
+
+async function carregarVendas() {
+  if (!currentUser) return;
+  try {
+    const snap = await getDoc(doc(db, ...VENDAS_DOC));
+    if (snap.exists()) {
+      const d = snap.data();
+      vendasData = Array.isArray(d.lista) ? d.lista : [];
+      localStorage.setItem('caixalight_vendas_backup', JSON.stringify(vendasData));
+    } else {
+      const backup = localStorage.getItem('caixalight_vendas_backup');
+      if (backup) { try { vendasData = JSON.parse(backup); } catch(_) {} }
+    }
+  } catch(e) {
+    console.warn('[carregarVendas]', e);
+    const backup = localStorage.getItem('caixalight_vendas_backup');
+    if (backup) { try { vendasData = JSON.parse(backup); } catch(_) {} }
+  }
+}
+
+// ============================================================
+// SALVAR
+// ============================================================
+async function salvarDados() {
+  if (!currentUser) { toast('❌ Não autenticado', true); return; }
+  try { localStorage.setItem('caixalight_backup', JSON.stringify(empresaData)); } catch(_) {}
+  setStatus('💾 Salvando...');
+  try {
+    const payload = { ...empresaData, _updatedAt: serverTimestamp(), _updatedBy: currentUser.email };
+    await setDoc(doc(db, ...DOC_PATH), payload, { merge: true });
+    toast('✅ Salvo!');
+    setStatus('✅ Salvo', 'ok');
+  } catch(e) {
+    console.error('[salvarDados]', e);
+    const msgs = {
+      'permission-denied': '❌ Sem permissão. Configure as regras do Firestore!',
+      'unavailable': '❌ Sem conexão',
+      'unauthenticated': '❌ Sessão expirada'
+    };
+    toast(msgs[e.code] || '❌ ' + e.code, true);
+    setStatus('❌ ' + (msgs[e.code] || e.code), 'err');
+  }
+}
+
+async function salvarVendas() {
+  if (!currentUser) { toast('❌ Não autenticado', true); return; }
+  try { localStorage.setItem('caixalight_vendas_backup', JSON.stringify(vendasData)); } catch(_) {}
+  setStatus('💾 Salvando venda...');
+  try {
+    const payload = { lista: vendasData, _updatedAt: serverTimestamp(), _updatedBy: currentUser.email };
+    await setDoc(doc(db, ...VENDAS_DOC), payload, { merge: true });
+    toast('✅ Venda registrada!');
+    setStatus('✅ Venda salva', 'ok');
+  } catch(e) {
+    console.error('[salvarVendas]', e);
+    toast('❌ Erro ao salvar venda: ' + e.code, true);
+    setStatus('❌ ' + e.code, 'err');
+  }
+}
+
+// ============================================================
+// RENDER
+// ============================================================
+function renderTudo() {
+  renderPaises();
+  renderEmpresa();
+  renderRedes();
+  renderHorarios();
+  renderColaboradores();
+  renderServicos();
+  renderPagamentos();
+  renderVendas();
+}
+
+function renderPaises() {
+  const opts = PAISES.map(p => `<option value="${p.code}">${p.code} ${p.nome}</option>`).join('');
+  document.getElementById('empTelPais').innerHTML = opts;
+  document.getElementById('empWaPais').innerHTML = opts;
+  document.getElementById('empTelPais').value = empresaData.telPais || '+351';
+  document.getElementById('empWaPais').value = empresaData.waPais || '+351';
+}
+function renderEmpresa() {
+  document.getElementById('empNome').value = empresaData.nome || '';
+  document.getElementById('empLogoUrl').value =
+    empresaData.logo && !empresaData.logo.startsWith('data:') ? empresaData.logo : '';
+  document.getElementById('empTel').value = empresaData.tel || '';
+  document.getElementById('empWa').value = empresaData.wa || '';
+  document.getElementById('empMapLink').value = empresaData.mapLink || '';
+  if (empresaData.logo) {
+    const img = document.getElementById('logoPreview');
+    img.src = empresaData.logo;
+    img.style.display = 'block';
+  }
+}
+function renderRedes() {
+  const container = document.getElementById('socialList');
+  container.innerHTML = Object.entries(REDES_CONFIG).map(([key, cfg]) => {
+    const r = empresaData.redes[key] || { user:'', ativo:false };
+    return `
+      <div class="social-row">
+        <div class="social-name">${cfg.nome}</div>
+        <input id="social-${key}" value="${r.user||''}" placeholder="nome de usuário" ${r.ativo?'':'disabled'}>
+        <div class="toggle ${r.ativo?'on':''}" onclick="toggleRede('${key}')"></div>
+      </div>
+    `;
+  }).join('');
+}
+window.toggleRede = function(key) {
+  if (!empresaData.redes[key]) empresaData.redes[key] = { user:'', ativo:false };
+  empresaData.redes[key].ativo = !empresaData.redes[key].ativo;
+  const input = document.getElementById('social-'+key);
+  input.disabled = !empresaData.redes[key].ativo;
+  input.nextElementSibling.classList.toggle('on', empresaData.redes[key].ativo);
+};
+function renderHorarios() {
+  const container = document.getElementById('hoursList');
+  container.innerHTML = DIAS.map(dia => {
+    const h = empresaData.horarios[dia] || { aberto:'', fechado:'', closed:false };
+    return `
+      <div class="day-row">
+        <div class="day-name">${dia}</div>
+        <input type="time" id="h-${dia}-abre" value="${h.aberto||''}" ${h.closed?'disabled':''}>
+        <span>→</span>
+        <input type="time" id="h-${dia}-fecha" value="${h.fechado||''}" ${h.closed?'disabled':''}>
+        <label class="closed-chk">
+          <input type="checkbox" id="h-${dia}-closed" ${h.closed?'checked':''} onchange="toggleDia('${dia}')"> Fechado
+        </label>
+      </div>
+    `;
+  }).join('');
+}
+window.toggleDia = function(dia) {
+  const closed = document.getElementById('h-'+dia+'-closed').checked;
+  document.getElementById('h-'+dia+'-abre').disabled = closed;
+  document.getElementById('h-'+dia+'-fecha').disabled = closed;
+};
+function renderColaboradores() {
+  const container = document.getElementById('colabList');
+  if (!empresaData.colaboradores || empresaData.colaboradores.length === 0) {
+    container.innerHTML = '<p style="color:#94a3b8">Nenhum colaborador cadastrado.</p>';
+    return;
+  }
+  container.innerHTML = empresaData.colaboradores.map((c, i) => `
+    <div class="item-row">
+      <div class="info">
+        <strong>${escapeHtml(c.nome)}</strong>
+        <small>Comissões: ${c.comissoes.map(x=>x+'%').join(' • ')}</small>
+      </div>
+      <button class="btn btn-del" onclick="removerColaborador(${i})">Remover</button>
+    </div>
+  `).join('');
+}
+function renderServicos() {
+  const container = document.getElementById('servList');
+  if (!empresaData.servicos || empresaData.servicos.length === 0) {
+    container.innerHTML = '<p style="color:#94a3b8">Nenhum serviço cadastrado.</p>';
+    return;
+  }
+  container.innerHTML = empresaData.servicos.map((s, i) => `
+    <div style="display:flex; gap:6px; align-items:center;">
+      <div class="badge" onclick="calcularServico(${i})" title="Clique para calcular comissão">
+        ${escapeHtml(s.nome)} — €${Number(s.valor).toFixed(2)}
+      </div>
+      <button class="btn btn-del" onclick="removerServico(${i})" style="padding:4px 8px">✕</button>
+    </div>
+  `).join('');
+}
+function renderPagamentos() {
+  const grid = document.getElementById('paymentGrid');
+  grid.innerHTML = PAGAMENTOS_CONFIG.map(p => {
+    const ativo = empresaData.pagamentos[p.key] !== false;
+    return `
+      <div class="payment-card" onclick="togglePagamento('${p.key}')" style="${ativo?'':'opacity:0.4'}">
+        <div class="icon">${p.icon}</div>
+        <div class="title">${p.title}</div>
+        <div class="desc">${p.desc}</div>
+        <div style="margin-top:8px;font-size:11px;color:${ativo?'#22c55e':'#ef4444'};font-weight:700">
+          ${ativo ? '✓ Ativo' : '✕ Inativo'}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+window.togglePagamento = function(key) {
+  empresaData.pagamentos[key] = !empresaData.pagamentos[key];
+  renderPagamentos();
+};
+
+// ============================================================
+// SALVAR EMPRESA
+// ============================================================
+window.salvarEmpresa = async function() {
+  empresaData.nome = document.getElementById('empNome').value.trim();
+  empresaData.telPais = document.getElementById('empTelPais').value;
+  empresaData.tel = document.getElementById('empTel').value.trim();
+  empresaData.waPais = document.getElementById('empWaPais').value;
+  empresaData.wa = document.getElementById('empWa').value.trim();
+  empresaData.mapLink = document.getElementById('empMapLink').value.trim();
+  const logoUrl = document.getElementById('empLogoUrl').value.trim();
+  if (logoUrl) empresaData.logo = logoUrl;
+  for (const key of Object.keys(REDES_CONFIG)) {
+    const input = document.getElementById('social-'+key);
+    if (input) {
+      if (!empresaData.redes[key]) empresaData.redes[key] = { user:'', ativo:false };
+      empresaData.redes[key].user = input.value.trim();
+    }
+  }
+  empresaData.horarios = {};
+  for (const dia of DIAS) {
+    empresaData.horarios[dia] = {
+      aberto: document.getElementById('h-'+dia+'-abre').value,
+      fechado: document.getElementById('h-'+dia+'-fecha').value,
+      closed: document.getElementById('h-'+dia+'-closed').checked
+    };
+  }
+  await salvarDados();
+};
+
+document.getElementById('empLogoFile')?.addEventListener('change', function(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  if (file.size > 800 * 1024) { toast('⚠️ Imagem muito grande (máx 800KB)', true); return; }
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    empresaData.logo = ev.target.result;
+    const img = document.getElementById('logoPreview');
+    img.src = ev.target.result;
+    img.style.display = 'block';
+    toast('🖼️ Logo carregada (clique em Salvar Empresa)');
+  };
+  reader.readAsDataURL(file);
+});
+
+// ============================================================
+// COLABORADORES
+// ============================================================
+window.adicionarColaborador = async function() {
+  const nome = document.getElementById('colabNome').value.trim();
+  const comissoesStr = document.getElementById('colabComissoes').value.trim();
+  if (!nome) { toast('Digite o nome', true); return; }
+  const comissoes = comissoesStr.split(',').map(s => parseFloat(s.trim()))
+    .filter(n => !isNaN(n) && n > 0 && n <= 100);
+  if (comissoes.length === 0) { toast('Informe ao menos uma comissão válida', true); return; }
+  empresaData.colaboradores.push({ nome, comissoes });
+  document.getElementById('colabNome').value = '';
+  document.getElementById('colabComissoes').value = '';
+  renderColaboradores();
+  await salvarDados();
+};
+window.removerColaborador = async function(i) {
+  if (!confirm('Remover colaborador?')) return;
+  empresaData.colaboradores.splice(i, 1);
+  renderColaboradores();
+  await salvarDados();
+};
+
+// ============================================================
+// SERVIÇOS
+// ============================================================
+window.adicionarServico = async function() {
+  const nome = document.getElementById('servNome').value.trim();
+  const valor = parseFloat(document.getElementById('servValor').value);
+  if (!nome || isNaN(valor) || valor <= 0) { toast('Preencha nome e valor válido', true); return; }
+  empresaData.servicos.push({ nome, valor });
+  document.getElementById('servNome').value = '';
+  document.getElementById('servValor').value = '';
+  renderServicos();
+  await salvarDados();
+};
+window.removerServico = async function(i) {
+  if (!confirm('Remover serviço?')) return;
+  empresaData.servicos.splice(i, 1);
+  renderServicos();
+  await salvarDados();
+};
+
+// ============================================================
+// COMISSÃO (aba SERVIÇOS)
+// ============================================================
+window.calcularServico = function(servIndex) {
+  const serv = empresaData.servicos[servIndex];
+  if (!serv) return;
+  if (!empresaData.colaboradores || empresaData.colaboradores.length === 0) {
+    toast('Nenhum colaborador cadastrado', true);
+    return;
+  }
+  mostrarModal(`
+    <h3>✂️ ${escapeHtml(serv.nome)} — €${Number(serv.valor).toFixed(2)}</h3>
+    <p>Selecione o colaborador:</p>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      ${empresaData.colaboradores.map((c,i) =>
+        `<button class="btn btn-add" style="width:100%" onclick="escolherComissao(${servIndex}, ${i})">${escapeHtml(c.nome)}</button>`
+      ).join('')}
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-cancel" onclick="fecharModal()">Cancelar</button>
+    </div>
+  `);
+};
+window.escolherComissao = function(servIndex, colabIndex) {
+  const serv = empresaData.servicos[servIndex];
+  const colab = empresaData.colaboradores[colabIndex];
+  mostrarModal(`
+    <h3>💸 Comissão de ${escapeHtml(colab.nome)}</h3>
+    <p>Serviço <strong>${escapeHtml(serv.nome)}</strong> (€${Number(serv.valor).toFixed(2)}). Qual a porcentagem?</p>
+    <div class="badge-list">
+      ${colab.comissoes.map(pct => `
+        <div class="badge" onclick="aplicarComissao(${servIndex}, ${colabIndex}, ${pct})">${pct}%</div>
+      `).join('')}
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-cancel" onclick="fecharModal()">Cancelar</button>
+    </div>
+  `);
+};
+window.aplicarComissao = function(servIndex, colabIndex, pct) {
+  const serv = empresaData.servicos[servIndex];
+  const colab = empresaData.colaboradores[colabIndex];
+  const valorColab = (serv.valor * pct / 100);
+  const valorEmpresa = serv.valor - valorColab;
+  const nomeEmpresa = empresaData.nome || 'Empresa';
+  mostrarModal(`
+    <h3>✅ Resultado</h3>
+    <p><strong>Serviço:</strong> ${escapeHtml(serv.nome)} — €${Number(serv.valor).toFixed(2)}</p>
+    <p><strong>Colaborador(a):</strong> ${escapeHtml(colab.nome)} (${pct}%)</p>
+    <div style="background:#0f172a;padding:16px;border-radius:10px;margin:14px 0;border:1px solid #334155;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+        <span style="color:#38bdf8;font-weight:700;">${escapeHtml(colab.nome)}</span>
+        <span style="color:#22c55e;font-weight:700;">€${valorColab.toFixed(2)}</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;">
+        <span style="color:#94a3b8;">${escapeHtml(nomeEmpresa)}</span>
+        <span style="color:#e2e8f0;font-weight:700;">€${valorEmpresa.toFixed(2)}</span>
+      </div>
+      <div style="border-top:1px solid #334155;margin-top:10px;padding-top:10px;display:flex;justify-content:space-between;">
+        <span style="color:#94a3b8;">Total</span>
+        <span style="color:#38bdf8;font-weight:700;">€${Number(serv.valor).toFixed(2)}</span>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-cancel" onclick="fecharModal()">Fechar</button>
+    </div>
+  `);
+};
+
+// ============================================================
+// MAPAS
+// ============================================================
+window.abrirMapa = function(app) {
+  const link = empresaData.mapLink || document.getElementById('empMapLink').value.trim();
+  if (!link) { toast('Cole um link do Google Maps primeiro', true); return; }
+  let query = link;
+  try {
+    const url = new URL(link);
+    const q = url.searchParams.get('q') || url.searchParams.get('query');
+    if (q) query = q;
+    else {
+      const m = link.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
+      if (m) query = `${m[1]},${m[2]}`;
+    }
+  } catch(e) {}
+  let finalUrl = '';
+  if (app === 'google') finalUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+  else if (app === 'waze') finalUrl = `https://waze.com/ul?q=${encodeURIComponent(query)}&navigate=yes`;
+  else if (app === 'ios') finalUrl = `https://maps.apple.com/?q=${encodeURIComponent(query)}`;
+  mostrarModal(`
+    <h3>🗺️ Abrir localização?</h3>
+    <p>Deseja abrir este endereço no app selecionado?</p>
+    <div class="modal-actions">
+      <button class="btn btn-cancel" onclick="fecharModal()">Cancelar</button>
+      <a href="${finalUrl}" target="_blank" class="btn btn-save" style="text-decoration:none;display:inline-block;" onclick="fecharModal()">Abrir</a>
+    </div>
+  `);
+};
+
+// ============================================================
+// ============ VENDAS =========================================
+// ============================================================
+
+// estado temporário da venda em construção
+function novaVendaVazia(data) {
+  return {
+    id: 'v_' + Date.now() + '_' + Math.random().toString(36).slice(2,8),
+    data: data || hoje(),
+    criadoEm: new Date().toISOString(),
+    cliente: { nome: '', aniversario: '' },
+    itens: [] // {tipo:'servico'|'produto', nome, valor, colabIndex, pct, sinalPago}
+  };
+}
+
+window.limparFiltros = function() {
+  document.getElementById('filtroDataIni').value = '';
+  document.getElementById('filtroDataFim').value = '';
+  document.getElementById('filtroCliente').value = '';
+  renderVendas();
+};
+
+window.renderVendas = function() {
+  document.getElementById('vendaHoje').textContent = '📅 Hoje: ' + formatarDataBR(hoje());
+
+  const ini = document.getElementById('filtroDataIni').value;
+  const fim = document.getElementById('filtroDataFim').value;
+  const busca = document.getElementById('filtroCliente').value.toLowerCase().trim();
+
+  let lista = [...vendasData].sort((a,b) => (b.data||'').localeCompare(a.data||''));
+  if (ini) lista = lista.filter(v => (v.data||'') >= ini);
+  if (fim) lista = lista.filter(v => (v.data||'') <= fim);
+  if (busca) lista = lista.filter(v => (v.cliente?.nome||'').toLowerCase().includes(busca));
+
+  const container = document.getElementById('vendasList');
+  if (lista.length === 0) {
+    container.innerHTML = `<div class="empty-state">
+      <div class="icon">📭</div>
+      Nenhuma venda registrada${busca||ini||fim?' com esse filtro':''}.<br>
+      <small>Clique em "Registrar Venda" para começar.</small>
+    </div>`;
+  } else {
+    container.innerHTML = lista.map(v => renderVendaCard(v)).join('');
+  }
+  renderResumoVendas(lista);
+};
+
+function renderVendaCard(v) {
+  const totalServicos = v.itens.filter(i=>i.tipo==='servico').reduce((s,i)=>s+i.valor,0);
+  const totalProdutos = v.itens.filter(i=>i.tipo==='produto').reduce((s,i)=>s+i.valor,0);
+  const total = totalServicos + totalProdutos;
+
+  let totalColab = 0;
+  let totalSinal = 0;
+  let totalEmpresa = 0;
+  v.itens.forEach(it => {
+    const ganhoColab = it.valor * it.pct / 100;
+    const sinal = it.sinalPago || 0;
+    const colabRecebe = ganhoColab - sinal;
+    const empresaRecebe = it.valor - ganhoColab;
+    totalColab += colabRecebe;
+    totalSinal += sinal;
+    totalEmpresa += empresaRecebe;
+  });
+
+  const itensHTML = v.itens.map(it => {
+    const colab = empresaData.colaboradores[it.colabIndex];
+    const colabNome = colab ? colab.nome : '(removido)';
+    const ganhoColab = it.valor * it.pct / 100;
+    const sinal = it.sinalPago || 0;
+    const colabRecebe = ganhoColab - sinal;
+    return `
+      <div class="venda-detalhe">
+        <strong>${it.tipo==='servico'?'✂️':'📦'} ${escapeHtml(it.nome)}</strong> — ${formatarEuro(it.valor)}
+        <br>
+        <span style="color:#94a3b8">→ ${escapeHtml(colabNome)} (${it.pct}%) ganha ${formatarEuro(ganhoColab)}</span>
+        ${sinal>0 ? `<span style="color:#f59e0b"> • sinal ${formatarEuro(sinal)} → recebe ${formatarEuro(colabRecebe)}</span>` : ''}
+      </div>
+    `;
+  }).join('');
+
+  return `
+    <div class="venda-item-card">
+      <div class="venda-top">
+        <div>
+          <div class="cliente-nome">👤 ${escapeHtml(v.cliente?.nome||'Sem nome')}</div>
+          <div class="venda-data">📅 ${formatarDataBR(v.data)}${v.cliente?.aniversario ? ' • 🎂 '+formatarDataBR(v.cliente.aniversario) : ''}</div>
+        </div>
+        <div class="venda-total">${formatarEuro(total)}</div>
+      </div>
+      ${itensHTML}
+      <div class="split-preview" style="margin-top:10px">
+        <div class="linha"><span>Serviços</span><span>${formatarEuro(totalServicos)}</span></div>
+        <div class="linha"><span>Produtos</span><span>${formatarEuro(totalProdutos)}</span></div>
+        ${totalSinal>0 ? `<div class="linha"><span>Sinais já pagos ao colaborador</span><span class="amarelo">${formatarEuro(totalSinal)}</span></div>` : ''}
+        <div class="linha"><span>Colaboradores recebem</span><span class="verde">${formatarEuro(totalColab)}</span></div>
+        <div class="linha"><span>Empresa recebe</span><span>${formatarEuro(totalEmpresa)}</span></div>
+        <div class="linha total"><span>TOTAL</span><span>${formatarEuro(total)}</span></div>
+      </div>
+      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:8px">
+        <button class="btn btn-del" onclick="apagarVenda('${v.id}')" style="padding:6px 12px">🗑️ Apagar</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderResumoVendas(lista) {
+  const container = document.getElementById('resumoVendas');
+  if (lista.length === 0) {
+    container.innerHTML = '<p style="color:#94a3b8">Sem vendas no período.</p>';
+    return;
+  }
+  let totServ = 0, totProd = 0, totColab = 0, totSinal = 0, totEmp = 0, totGeral = 0;
+  lista.forEach(v => {
+    v.itens.forEach(it => {
+      if (it.tipo==='servico') totServ += it.valor;
+      else totProd += it.valor;
+      const ganhoColab = it.valor * it.pct / 100;
+      const sinal = it.sinalPago || 0;
+      totColab += (ganhoColab - sinal);
+      totSinal += sinal;
+      totEmp += (it.valor - ganhoColab);
+      totGeral += it.valor;
+    });
+  });
+  container.innerHTML = `
+    <div class="split-preview">
+      <div class="linha"><span>Nº de vendas</span><span>${lista.length}</span></div>
+      <div class="linha"><span>Total Serviços</span><span>${formatarEuro(totServ)}</span></div>
+      <div class="linha"><span>Total Produtos</span><span>${formatarEuro(totProd)}</span></div>
+      ${totSinal>0?`<div class="linha"><span>Sinais pagos aos colaboradores</span><span class="amarelo">${formatarEuro(totSinal)}</span></div>`:''}
+      <div class="linha"><span>Total a pagar aos colaboradores</span><span class="verde">${formatarEuro(totColab)}</span></div>
+      <div class="linha"><span>Total da empresa</span><span>${formatarEuro(totEmp)}</span></div>
+      <div class="linha total"><span>Faturamento total</span><span>${formatarEuro(totGeral)}</span></div>
+    </div>
+  `;
+}
+
+window.apagarVenda = async function(id) {
+  if (!confirm('Apagar esta venda?')) return;
+  vendasData = vendasData.filter(v => v.id !== id);
+  renderVendas();
+  await salvarVendas();
+};
+
+// ============================================================
+// NOVA VENDA — modal com formulário dinâmico
+// ============================================================
+window.abrirNovaVenda = function(passada) {
+  vendaEmEdicao = novaVendaVazia(passada ? '' : hoje());
+  abrirModalVenda(passada);
+};
+
+function abrirModalVenda(passada) {
+  const v = vendaEmEdicao;
+  const titulo = passada ? '📅 Registrar Venda Passada' : '➕ Registrar Venda (Hoje)';
+  mostrarModal(`
+    <h3>${titulo}</h3>
+    <div class="form-group">
+      <label>Data da Venda</label>
+      <input type="date" id="vndData" value="${v.data || hoje()}" ${passada?'':'max="'+hoje()+'"'}>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Nome do Cliente</label>
+        <input id="vndCliente" value="${escapeHtml(v.cliente.nome)}" placeholder="Nome">
+      </div>
+      <div class="form-group">
+        <label>Aniversário</label>
+        <input type="date" id="vndAniv" value="${v.cliente.aniversario||''}">
+      </div>
+    </div>
+
+    <hr style="border-color:#334155; margin:18px 0">
+
+    <h3 style="font-size:15px">✂️ Serviços realizados</h3>
+    <div id="vndServicosBox"></div>
+
+    <hr style="border-color:#334155; margin:18px 0">
+
+    <h3 style="font-size:15px">📦 Produtos vendidos</h3>
+    <div id="vndProdutosBox"></div>
+    <button class="btn btn-add" style="margin-top:8px" onclick="adicionarProdutoTemp()">+ Adicionar Produto</button>
+
+    <hr style="border-color:#334155; margin:18px 0">
+    <div id="vndItensList"></div>
+    <div id="vndPreview"></div>
+
+    <div class="modal-actions">
+      <button class="btn btn-cancel" onclick="fecharModal()">Cancelar</button>
+      <button class="btn btn-save" onclick="finalizarVenda()">💾 Salvar Venda</button>
+    </div>
+  `);
+  renderServicosSelecao();
+  renderItensTemp();
+  renderPreviewTemp();
+}
+
+function renderServicosSelecao() {
+  const box = document.getElementById('vndServicosBox');
+  if (!empresaData.servicos || empresaData.servicos.length === 0) {
+    box.innerHTML = '<p style="color:#94a3b8;font-size:13px">Nenhum serviço cadastrado. Vá em "Serviços" e adicione.</p>';
+    return;
+  }
+  box.innerHTML = empresaData.servicos.map((s, i) => `
+    <div class="servico-check" onclick="toggleServicoTemp(${i})">
+      <input type="checkbox" onclick="event.stopPropagation(); toggleServicoTemp(${i})">
+      <span class="serv-nome">${escapeHtml(s.nome)}</span>
+      <span class="serv-valor">${formatarEuro(s.valor)}</span>
+    </div>
+  `).join('');
+}
+
+window.toggleServicoTemp = function(servIndex) {
+  const serv = empresaData.servicos[servIndex];
+  const idx = vendaEmEdicao.itens.findIndex(it => it.tipo==='servico' && it.servIndex===servIndex);
+  if (idx >= 0) {
+    vendaEmEdicao.itens.splice(idx, 1);
+  } else {
+    vendaEmEdicao.itens.push({
+      tipo: 'servico',
+      servIndex,
+      nome: serv.nome,
+      valor: serv.valor,
+      colabIndex: 0,
+      pct: 0,
+      sinalPago: 0
+    });
+  }
+  renderServicosSelecao();
+  renderItensTemp();
+  renderPreviewTemp();
+};
+
+window.adicionarProdutoTemp = function() {
+  mostrarModal(`
+    <h3>📦 Adicionar Produto</h3>
+    <div class="form-group">
+      <label>Nome do produto</label>
+      <input id="prodNome" placeholder="Ex: Shampoo">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Valor (€)</label>
+        <input id="prodValor" type="number" step="0.01" placeholder="10.00">
+      </div>
+      <div class="form-group">
+        <label>Quantidade</label>
+        <input id="prodQtd" type="number" min="1" value="1">
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-cancel" onclick="abrirModalVenda(true)">Voltar</button>
+      <button class="btn btn-add" onclick="confirmarProdutoTemp()">Adicionar</button>
+    </div>
+  `);
+};
+
+window.confirmarProdutoTemp = function() {
+  const nome = document.getElementById('prodNome').value.trim();
+  const valor = parseFloat(document.getElementById('prodValor').value);
+  const qtd = parseInt(document.getElementById('prodQtd').value) || 1;
+  if (!nome || isNaN(valor) || valor <= 0) { toast('Preencha nome e valor', true); return; }
+  vendaEmEdicao.itens.push({
+    tipo: 'produto',
+    nome: nome,
+    valor: valor * qtd,
+    qtd,
+    colabIndex: 0,
+    pct: 0,
+    sinalPago: 0
+  });
+  abrirModalVenda(true);
+};
+
+window.toggleItensServico = function() { /* unused */ };
+
+function renderItensTemp() {
+  const box = document.getElementById('vndItensList');
+  if (!vendaEmEdicao.itens.length) {
+    box.innerHTML = '<p style="color:#94a3b8;font-size:13px;margin-bottom:10px">Selecione serviços e/ou adicione produtos acima.</p>';
+    return;
+  }
+  const colabOpts = empresaData.colaboradores.length === 0
+    ? '<option value="">(sem colaboradores)</option>'
+    : empresaData.colaboradores.map((c,i) => `<option value="${i}">${escapeHtml(c.nome)}</option>`).join('');
+
+  box.innerHTML = vendaEmEdicao.itens.map((it, idx) => {
+    const colab = empresaData.colaboradores[it.colabIndex];
+    const pctOpts = colab ? colab.comissoes.map(p => `<option value="${p}" ${p==it.pct?'selected':''}>${p}%</option>`).join('') : '';
+    return `
+      <div class="venda-item-card" style="margin-bottom:10px">
+        <div class="venda-top">
+          <div>
+            <strong>${it.tipo==='servico'?'✂️':'📦'} ${escapeHtml(it.nome)}</strong>
+            ${it.qtd ? `<small style="color:#94a3b8"> ×${it.qtd}</small>` : ''}
+          </div>
+          <div>
+            <input type="number" step="0.01" value="${it.valor}" style="width:90px;padding:6px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#e2e8f0"
+              onchange="editarValorItem(${idx}, this.value)">
+            <button class="btn btn-del" style="padding:4px 8px" onclick="removerItemTemp(${idx})">✕</button>
+          </div>
+        </div>
+        <div class="form-row" style="margin-top:6px">
+          <div class="form-group" style="margin-bottom:0">
+            <label style="font-size:11px">Colaborador</label>
+            <select onchange="setColabItem(${idx}, this.value)" style="padding:7px">
+              <option value="">—</option>
+              ${empresaData.colaboradores.map((c,i) => `<option value="${i}" ${i==it.colabIndex?'selected':''}>${escapeHtml(c.nome)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:0">
+            <label style="font-size:11px">Comissão</label>
+            <select onchange="setPctItem(${idx}, this.value)" style="padding:7px">
+              <option value="0">0%</option>
+              ${pctOpts}
+            </select>
+          </div>
+        </div>
+        <div class="form-row" style="margin-top:6px">
+          <div class="form-group" style="margin-bottom:0">
+            <label style="font-size:11px">Sinal já pago ao colaborador (€)</label>
+            <input type="number" step="0.01" value="${it.sinalPago||0}" onchange="setSinalItem(${idx}, this.value)" style="padding:7px">
+          </div>
+          <div class="form-group" style="margin-bottom:0">
+            <label style="font-size:11px">Cálculo</label>
+            <div style="padding:7px;font-size:12px;color:#94a3b8">
+              ${calcularLinhaItem(it)}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function calcularLinhaItem(it) {
+  const ganho = it.valor * it.pct / 100;
+  const sinal = it.sinalPago || 0;
+  const colabRecebe = ganho - sinal;
+  const empresaRecebe = it.valor - ganho;
+  return `Colab: <span style="color:#22c55e">${formatarEuro(colabRecebe)}</span> • Empresa: <span style="color:#38bdf8">${formatarEuro(empresaRecebe)}</span>`;
+}
+
+window.editarValorItem = function(idx, v) {
+  const val = parseFloat(v);
+  if (isNaN(val) || val < 0) return;
+  vendaEmEdicao.itens[idx].valor = val;
+  renderItensTemp();
+  renderPreviewTemp();
+};
+window.setColabItem = function(idx, v) {
+  vendaEmEdicao.itens[idx].colabIndex = v === '' ? 0 : parseInt(v);
+  vendaEmEdicao.itens[idx].pct = 0;
+  renderItensTemp();
+  renderPreviewTemp();
+};
+window.setPctItem = function(idx, v) {
+  vendaEmEdicao.itens[idx].pct = parseFloat(v) || 0;
+  renderItensTemp();
+  renderPreviewTemp();
+};
+window.setSinalItem = function(idx, v) {
+  const val = parseFloat(v);
+  vendaEmEdicao.itens[idx].sinalPago = isNaN(val) || val < 0 ? 0 : val;
+  renderItensTemp();
+  renderPreviewTemp();
+};
+window.removerItemTemp = function(idx) {
+  vendaEmEdicao.itens.splice(idx, 1);
+  renderItensTemp();
+  renderPreviewTemp();
+};
+
+function renderPreviewTemp() {
+  const box = document.getElementById('vndPreview');
+  if (!vendaEmEdicao.itens.length) { box.innerHTML = ''; return; }
+  let totServ = 0, totProd = 0, totSinal = 0, totColab = 0, totEmp = 0, totGeral = 0;
+  vendaEmEdicao.itens.forEach(it => {
+    if (it.tipo==='servico') totServ += it.valor;
+    else totProd += it.valor;
+    const ganho = it.valor * it.pct / 100;
+    const sinal = it.sinalPago || 0;
+    totSinal += sinal;
+    totColab += (ganho - sinal);
+    totEmp += (it.valor - ganho);
+    totGeral += it.valor;
+  });
+  box.innerHTML = `
+    <div class="split-preview">
+      <div class="linha"><span>Serviços</span><span>${formatarEuro(totServ)}</span></div>
+      <div class="linha"><span>Produtos</span><span>${formatarEuro(totProd)}</span></div>
+      ${totSinal>0?`<div class="linha"><span>Sinais (pagos ao colaborador)</span><span class="amarelo">- ${formatarEuro(totSinal)}</span></div>`:''}
+      <div class="linha"><span>A pagar aos colaboradores</span><span class="verde">${formatarEuro(totColab)}</span></div>
+      <div class="linha"><span>Empresa recebe</span><span>${formatarEuro(totEmp)}</span></div>
+      <div class="linha total"><span>Total</span><span>${formatarEuro(totGeral)}</span></div>
+    </div>
+  `;
+}
+
+window.finalizarVenda = async function() {
+  const data = document.getElementById('vndData').value;
+  const nome = document.getElementById('vndCliente').value.trim();
+  const aniv = document.getElementById('vndAniv').value;
+  if (!data) { toast('Informe a data', true); return; }
+  if (!nome) { toast('Informe o nome do cliente', true); return; }
+  if (!vendaEmEdicao.itens.length) { toast('Adicione ao menos um serviço ou produto', true); return; }
+  // valida comissões
+  for (const it of vendaEmEdicao.itens) {
+    if (it.pct <= 0) { toast('Defina a comissão de todos os itens', true); return; }
+    if (it.sinalPago > (it.valor * it.pct / 100)) {
+      toast('O sinal não pode ser maior que o ganho do colaborador', true); return;
+    }
+  }
+  vendaEmEdicao.data = data;
+  vendaEmEdicao.cliente = { nome, aniversario: aniv };
+  vendasData.push(vendaEmEdicao);
+  vendaEmEdicao = null;
+  fecharModal();
+  renderVendas();
+  await salvarVendas();
+};
+
+// ============================================================
+// UI
+// ============================================================
+window.abrirAba = function(nome, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('section-'+nome).classList.add('active');
+  btn.classList.add('active');
+  if (nome === 'vendas') renderVendas();
+};
+
+window.mostrarModal = function(html) {
+  document.getElementById('modalContent').innerHTML = html;
+  document.getElementById('modalOverlay').classList.add('active');
+};
+window.fecharModal = function() {
+  document.getElementById('modalOverlay').classList.remove('active');
+};
+document.getElementById('modalOverlay').addEventListener('click', function(e) {
+  if (e.target === this) { fecharModal(); vendaEmEdicao = null; }
+});
+
+window.toast = function(msg, erro=false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (erro ? ' error' : '');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 4500);
+};
+
+document.getElementById('loginPassword').addEventListener('keydown', e => {
+  if (e.key === 'Enter') fazerLogin();
+});
+</script>
+</body>
+</html>
