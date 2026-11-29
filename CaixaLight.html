@@ -105,8 +105,10 @@
   .btn-login { width: 100%; padding: 16px; margin-top: 8px; border-radius: var(--radius-md); font-size: 15px; font-weight: 800; color: #041018; background: linear-gradient(135deg, var(--primary), #38bdf8 55%, var(--accent)); border: none; cursor: pointer; transition: transform 0.18s, box-shadow 0.25s; box-shadow: 0 8px 28px rgba(79,195,247,0.35); letter-spacing: 0.02em; position: relative; overflow: hidden; }
   .btn-login:active { transform: scale(0.97); }
   .btn-login:disabled { opacity: 0.6; cursor: wait; }
+  
   #appScreen { display: none; min-height: 100dvh; }
   #appScreen.active { display: block; }
+  
   .app-header { position: sticky; top: 0; z-index: 50; padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; background: rgba(10, 14, 26, 0.75); backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%); border-bottom: 1px solid rgba(120,180,255,0.10); }
   .app-logo { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
   .app-logo .icon { font-size: 22px; filter: drop-shadow(0 2px 8px rgba(79,195,247,0.5)); }
@@ -116,7 +118,6 @@
   .btn-icon { width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; background: rgba(248,113,113,0.14); border: 1px solid rgba(248,113,113,0.28); color: var(--danger); cursor: pointer; font-size: 16px; transition: 0.2s; }
   .btn-icon:hover { background: rgba(248,113,113,0.24); transform: scale(1.06); }
   
-  /* NAV DESKTOP */
   .nav-desktop { display: flex; gap: 8px; padding: 16px 24px; max-width: 1600px; margin: 0 auto; overflow-x: auto; scrollbar-width: none; }
   .nav-desktop::-webkit-scrollbar { display: none; }
   .nav-tab { display: flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: var(--radius-md); background: rgba(20, 26, 42, 0.55); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(120,180,255,0.10); color: var(--text-dim); font-weight: 700; font-size: 13px; white-space: nowrap; cursor: pointer; transition: all 0.24s cubic-bezier(.2,.9,.3,1.2); position: relative; overflow: hidden; }
@@ -124,7 +125,6 @@
   .nav-tab:hover { color: var(--text); border-color: rgba(120,180,255,0.24); }
   .nav-tab.active { color: #041018; background: linear-gradient(135deg, var(--primary), var(--accent)); border-color: transparent; box-shadow: 0 8px 24px rgba(79,195,247,0.32); transform: translateY(-1px); }
 
-  /* NAV MOBILE CORRIGIDO - Menu Inferior Completo */
   .nav-mobile { display: none; position: fixed; bottom: 0; left: 0; right: 0; padding: 8px 4px calc(8px + var(--safe-bottom)); background: rgba(10, 14, 26, 0.92); backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%); border-top: 1px solid rgba(120,180,255,0.15); z-index: 60; justify-content: space-between; align-items: center; overflow-x: auto; scrollbar-width: none; }
   .nav-mobile::-webkit-scrollbar { display: none; }
   .nav-mobile-btn { flex: 1; min-width: 56px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0; background: transparent; border: none; color: var(--text-dim); font-size: 10px; font-weight: 700; cursor: pointer; border-radius: 12px; transition: 0.2s; position: relative; }
@@ -133,12 +133,13 @@
   .nav-mobile-btn.active .ico { transform: scale(1.15) translateY(-2px); }
   .nav-mobile-btn.active::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 20px; height: 3px; border-radius: 2px; background: var(--primary); box-shadow: 0 0 12px var(--primary); }
 
-  .content { max-width: 1600px; margin: 0 auto; padding: 8px 24px 40px; animation: fadeInUp 0.4s ease-out; }
+  /* CORREÇÃO DE NAVEGAÇÃO: SECÇÕES ISOLADAS */
+  .content { max-width: 1600px; margin: 0 auto; padding: 8px 24px 40px; width: 100%; }
+  .section { display: none !important; width: 100%; animation: fadeInUp 0.35s ease-out; }
+  .section.active { display: block !important; }
+  #section-agenda.active { display: flex !important; flex-direction: column; }
   @keyframes fadeInUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-  .section { display: none; }
-  .section.active { display: block; animation: fadeInUp 0.35s ease-out; }
   
-  /* CARDS */
   .card { padding: 26px; border-radius: var(--radius-lg); background: var(--glass-bg); backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%); border: 1px solid var(--glass-border); box-shadow: var(--shadow-glass); margin-bottom: 18px; position: relative; overflow: hidden; }
   .card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(140deg, rgba(255,255,255,0.06) 0%, transparent 35%, transparent 65%, rgba(255,255,255,0.03) 100%); pointer-events: none; }
   .card h2 { font-size: 17px; font-weight: 800; color: var(--text); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; letter-spacing: -0.01em; }
@@ -268,16 +269,16 @@
   .splash-text { font-size: 22px; font-weight: 800; background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 0.04em; }
   .splash-ring { width: 44px; height: 44px; border: 3px solid rgba(79,195,247,0.16); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.9s linear infinite; margin-top: 8px; }
 
-  /* AGENDA - LAYOUT FULL SCREEN (SEM CARD) */
-  #section-agenda { position: relative; display: flex; flex-direction: column; height: 100dvh; padding-bottom: calc(70px + var(--safe-bottom)); overflow: hidden; }
-  .agenda-header { padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid rgba(120,180,255,0.10); background: rgba(10, 14, 26, 0.4); backdrop-filter: blur(20px); }
+  /* AGENDA - LAYOUT FULL SCREEN */
+  #section-agenda { position: relative; display: flex; flex-direction: column; height: calc(100dvh - 130px - var(--safe-top) - var(--safe-bottom)); padding-bottom: 0; overflow: hidden; width: 100%; }
+  .agenda-header { padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid rgba(120,180,255,0.10); background: rgba(10, 14, 26, 0.4); backdrop-filter: blur(20px); flex-shrink: 0; }
   .agenda-date-nav { display: flex; align-items: center; gap: 8px; background: rgba(5,7,13,0.6); padding: 6px; border-radius: var(--radius-md); border: 1px solid rgba(120,180,255,0.14); }
   .agenda-date-nav .nav-arrow { width: 36px; height: 36px; border-radius: 10px; background: transparent; border: none; color: var(--primary); font-size: 16px; cursor: pointer; transition: 0.2s; }
   .agenda-date-nav .nav-arrow:hover { background: rgba(79,195,247,0.14); }
   .agenda-date-nav .data-atual { padding: 0 14px; font-weight: 800; font-size: 14px; color: var(--text); text-transform: capitalize; }
   .agenda-date-nav .btn-hoje { padding: 8px 12px; background: rgba(79,195,247,0.14); border: none; color: var(--primary); font-weight: 700; font-size: 12px; border-radius: 8px; cursor: pointer; }
 
-  .colabs-scroller { display: flex; gap: 16px; overflow-x: auto; padding: 12px 20px; scrollbar-width: none; background: rgba(10, 14, 26, 0.3); border-bottom: 1px solid rgba(120,180,255,0.10); }
+  .colabs-scroller { display: flex; gap: 16px; overflow-x: auto; padding: 12px 20px; scrollbar-width: none; background: rgba(10, 14, 26, 0.3); border-bottom: 1px solid rgba(120,180,255,0.10); flex-shrink: 0; }
   .colabs-scroller::-webkit-scrollbar { display: none; }
   .colab-chip { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 72px; cursor: pointer; transition: 0.2s; }
   .colab-chip .avatar { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; color: white; border: 3px solid transparent; transition: 0.25s; }
@@ -286,7 +287,7 @@
   .colab-chip .nome { font-size: 11px; color: var(--text-dim); font-weight: 700; text-align: center; max-width: 72px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .colab-chip.active .nome { color: var(--primary); }
 
-  .agenda-grid-container { flex: 1; overflow-y: auto; overflow-x: hidden; position: relative; background: rgba(5,7,13,0.3); }
+  .agenda-grid-container { flex: 1; overflow-y: auto; overflow-x: auto; position: relative; background: rgba(5,7,13,0.3); -webkit-overflow-scrolling: touch; }
   .agenda-grid { display: grid; position: relative; min-width: 100%; }
   .agenda-grid.cols-1 { grid-template-columns: 60px 1fr; }
   .agenda-grid.cols-2 { grid-template-columns: 60px repeat(2, 1fr); }
@@ -295,10 +296,10 @@
   .agenda-grid.cols-5 { grid-template-columns: 60px repeat(5, 1fr); }
   .agenda-grid.cols-6 { grid-template-columns: 60px repeat(6, 1fr); }
 
-  .agenda-hours { position: sticky; left: 0; background: rgba(10,14,26,0.95); z-index: 5; border-right: 1px solid rgba(120,180,255,0.10); padding-top: 10px; }
+  .agenda-hours { position: sticky; left: 0; background: rgba(10,14,26,0.95); z-index: 5; border-right: 1px solid rgba(120,180,255,0.10); padding-top: 0; }
   .agenda-hour-slot { height: 60px; padding: 4px 8px 0 0; text-align: right; font-size: 11px; font-weight: 700; color: var(--text-mute); border-bottom: 1px solid rgba(120,180,255,0.05); }
   
-  .agenda-col { position: relative; border-right: 1px solid rgba(120,180,255,0.08); min-height: 100%; padding-top: 10px; }
+  .agenda-col { position: relative; border-right: 1px solid rgba(120,180,255,0.08); min-height: 100%; padding-top: 0; }
   .agenda-col:last-child { border-right: none; }
   .agenda-slot-bg { height: 60px; border-bottom: 1px solid rgba(120,180,255,0.05); cursor: pointer; transition: background 0.15s; }
   .agenda-slot-bg:hover { background: rgba(79,195,247,0.08); }
@@ -309,6 +310,11 @@
   .agenda-event .ev-nome { font-weight: 800; font-size: 12px; margin-bottom: 2px; }
   .agenda-event .ev-servico { font-size: 10px; opacity: 0.92; }
   .agenda-event .ev-colab { font-size: 9px; opacity: 0.8; margin-top: 3px; font-style: italic; }
+
+  /* LINHA DA HORA ATUAL */
+  .agenda-now-line { position: absolute; left: 0; right: 0; height: 2px; background: #ef4444; z-index: 4; pointer-events: none; box-shadow: 0 0 8px rgba(239,68,68,0.6); }
+  .agenda-now-dot { position: absolute; left: -5px; top: -5px; width: 12px; height: 12px; background: #ef4444; border-radius: 50%; box-shadow: 0 0 8px rgba(239,68,68,0.8); }
+  .agenda-now-label { position: absolute; left: 4px; top: -22px; background: #ef4444; color: white; padding: 2px 6px; border-radius: 6px; font-size: 10px; font-weight: 800; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
 
   .agenda-fab { position: fixed; right: 20px; bottom: calc(90px + var(--safe-bottom)); width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--accent)); color: #041018; font-size: 30px; font-weight: 800; border: none; box-shadow: 0 8px 28px rgba(79,195,247,0.5); cursor: pointer; z-index: 55; display: flex; align-items: center; justify-content: center; transition: transform 0.2s; }
   .agenda-fab:hover { transform: scale(1.08); }
@@ -348,7 +354,7 @@
     .comissao-actions .btn { min-width: 100%; }
     
     /* AGENDA MOBILE */
-    #section-agenda { padding-bottom: calc(80px + var(--safe-bottom)); }
+    #section-agenda { height: calc(100dvh - 110px - var(--safe-top) - var(--safe-bottom)); }
     .agenda-header { padding: 10px 14px; }
     .agenda-date-nav .data-atual { font-size: 13px; padding: 0 8px; }
     .agenda-date-nav .nav-arrow { width: 32px; height: 32px; }
@@ -416,7 +422,7 @@
   </nav>
 
   <div class="content">
-    <!-- ============ AGENDA (PRINCIPAL) ============ -->
+    <!-- AGENDA -->
     <div class="section active" id="section-agenda">
       <div class="agenda-header">
         <div class="agenda-date-nav">
@@ -592,7 +598,6 @@
 
   <button class="agenda-fab" id="agendaFab" onclick="abrirNovoAgendamento()">+</button>
 
-  <!-- NAV MOBILE CORRIGIDO -->
   <nav class="nav-mobile" id="navMobile">
     <button class="nav-mobile-btn active" data-section="agenda" onclick="abrirAba('agenda', this)"><span class="ico">📅</span><span>Agenda</span></button>
     <button class="nav-mobile-btn" data-section="vendas" onclick="abrirAba('vendas', this)"><span class="ico">📊</span><span>Vendas</span></button>
@@ -1950,6 +1955,7 @@ function renderAgenda() {
     for (let h = HORA_INI; h < HORA_FIM; h++) {
       colHTML += `<div class="agenda-slot-bg" onclick="abrirNovoAgendamentoColab(${col.index}, '${dataISO}', ${h})"></div>`;
     }
+    
     // Eventos desse colaborador no dia
     const eventos = (agendaData || []).filter(ev => {
       if (ev.data !== dataISO) return false;
@@ -1957,6 +1963,7 @@ function renderAgenda() {
       if (Array.isArray(ev.itensColab) && ev.itensColab.includes(col.index)) return true;
       return false;
     });
+    
     eventos.forEach(ev => {
       const [hIni, mIni] = (ev.horaInicio || '08:00').split(':').map(Number);
       const [hFim, mFim] = (ev.horaFim || '09:00').split(':').map(Number);
@@ -1973,11 +1980,51 @@ function renderAgenda() {
         ${agendaColabFiltro === 'all' ? `<div class="ev-colab">${esc(col.colab.nome)}</div>` : ''}
       </div>`;
     });
+    
+    // Adicionar linha do tempo atual se for o dia de hoje
+    if (dataISO === hojeStr) {
+      const now = new Date();
+      const currentH = now.getHours();
+      const currentM = now.getMinutes();
+      if (currentH >= HORA_INI && currentH < HORA_FIM) {
+        const top = ((currentH - HORA_INI) + currentM / 60) * 60;
+        colHTML += `<div class="agenda-now-line" style="top:${top}px">
+          <div class="agenda-now-dot"></div>
+        </div>`;
+      }
+    }
+    
     colHTML += '</div>';
     colsHTML += colHTML;
   });
 
+  // Adicionar label da hora atual na coluna de horas, se for hoje
+  if (dataISO === hojeStr) {
+    const now = new Date();
+    const currentH = now.getHours();
+    const currentM = now.getMinutes();
+    if (currentH >= HORA_INI && currentH < HORA_FIM) {
+      const top = ((currentH - HORA_INI) + currentM / 60) * 60;
+      const timeStr = `${String(currentH).padStart(2,'0')}:${String(currentM).padStart(2,'0')}`;
+      hoursHTML = hoursHTML.replace('</div>', `<div class="agenda-now-label" style="position:absolute;top:${top + 50}px;left:8px;z-index:10;background:var(--danger);color:white;padding:2px 6px;border-radius:6px;font-size:10px;font-weight:800;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,0.3)">${timeStr}</div></div>`);
+      hoursHTML = hoursHTML.replace('<div class="agenda-hours">', '<div class="agenda-hours" style="position:relative">');
+    }
+  }
+
   grid.innerHTML = hoursHTML + colsHTML;
+  
+  // Rolar automaticamente para a hora atual se for hoje
+  if (dataISO === hojeStr) {
+    setTimeout(() => {
+      const container = document.getElementById('agendaGridContainer');
+      const now = new Date();
+      const currentH = now.getHours();
+      if (currentH >= 8 && currentH < 21) {
+        const scrollTarget = ((currentH - 8) * 60) - 100;
+        container.scrollTop = Math.max(0, scrollTarget);
+      }
+    }, 100);
+  }
 }
 
 window.abrirNovoAgendamentoColab = function(colabIndex, dataISO, hora) {
@@ -2135,10 +2182,27 @@ function verificarNotificacoesAgenda() {
 // NAV / MODAL / TOAST
 // ============================================================
 window.abrirAba = function(nome, btn) {
-  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  // Esconde todas as secções
+  document.querySelectorAll('.section').forEach(s => {
+    s.classList.remove('active');
+    s.style.display = 'none'; // Força a ocultação
+  });
   document.querySelectorAll('.nav-tab, .nav-mobile-btn').forEach(t => t.classList.remove('active'));
-  document.getElementById('section-'+nome).classList.add('active');
+  
+  // Mostra a secção desejada
+  const target = document.getElementById('section-'+nome);
+  if (target) {
+    target.classList.add('active');
+    if (nome === 'agenda') {
+      target.style.display = 'flex'; // Agenda usa flex
+    } else {
+      target.style.display = 'block'; // Outras usam block
+    }
+  }
+
+  // Atualiza botões ativos
   document.querySelectorAll(`.nav-tab[data-section="${nome}"], .nav-mobile-btn[data-section="${nome}"]`).forEach(b => b.classList.add('active'));
+  
   const fab = document.getElementById('agendaFab');
   if (fab) fab.style.display = nome === 'agenda' ? 'flex' : 'none';
   
@@ -2146,6 +2210,7 @@ window.abrirAba = function(nome, btn) {
   if (nome === 'clientes') renderClientes();
   if (nome === 'comissoes') renderComissoes();
   if (nome === 'agenda') renderAgenda();
+  
   window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 window.mostrarModal = function(html) {
