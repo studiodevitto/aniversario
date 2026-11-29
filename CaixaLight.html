@@ -57,17 +57,6 @@
     10% { opacity: 0.6; } 90% { opacity: 0.5; }
     100% { transform: translateY(-20vh) translateX(40px) scale(1.1); opacity: 0; }
   }
-  .glass {
-    background: var(--glass-bg); backdrop-filter: blur(24px) saturate(180%);
-    -webkit-backdrop-filter: blur(24px) saturate(180%);
-    border: 1px solid var(--glass-border); box-shadow: var(--shadow-glass);
-    position: relative; overflow: hidden;
-  }
-  .glass::before {
-    content: ''; position: absolute; inset: 0;
-    background: linear-gradient(120deg, var(--glass-highlight) 0%, transparent 40%, transparent 60%, var(--glass-highlight) 100%);
-    pointer-events: none; border-radius: inherit;
-  }
   .drop-btn {
     position: relative; overflow: hidden; isolation: isolate; border-radius: var(--radius-md);
     padding: 14px 24px; font-weight: 700; font-size: 14px; letter-spacing: 0.02em;
@@ -126,41 +115,46 @@
   .app-user .email { max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .btn-icon { width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; background: rgba(248,113,113,0.14); border: 1px solid rgba(248,113,113,0.28); color: var(--danger); cursor: pointer; font-size: 16px; transition: 0.2s; }
   .btn-icon:hover { background: rgba(248,113,113,0.24); transform: scale(1.06); }
-  .nav-desktop { display: flex; gap: 8px; padding: 16px 24px; max-width: 1400px; margin: 0 auto; overflow-x: auto; scrollbar-width: none; }
+  
+  /* NAV DESKTOP */
+  .nav-desktop { display: flex; gap: 8px; padding: 16px 24px; max-width: 1600px; margin: 0 auto; overflow-x: auto; scrollbar-width: none; }
   .nav-desktop::-webkit-scrollbar { display: none; }
   .nav-tab { display: flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: var(--radius-md); background: rgba(20, 26, 42, 0.55); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(120,180,255,0.10); color: var(--text-dim); font-weight: 700; font-size: 13px; white-space: nowrap; cursor: pointer; transition: all 0.24s cubic-bezier(.2,.9,.3,1.2); position: relative; overflow: hidden; }
   .nav-tab .ico { font-size: 18px; }
   .nav-tab:hover { color: var(--text); border-color: rgba(120,180,255,0.24); }
   .nav-tab.active { color: #041018; background: linear-gradient(135deg, var(--primary), var(--accent)); border-color: transparent; box-shadow: 0 8px 24px rgba(79,195,247,0.32); transform: translateY(-1px); }
-  .nav-mobile { display: none; position: fixed; bottom: 0; left: 0; right: 0; padding: 10px 12px calc(10px + var(--safe-bottom)); background: rgba(10, 14, 26, 0.82); backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%); border-top: 1px solid rgba(120,180,255,0.12); z-index: 60; justify-content: space-around; gap: 4px; overflow-x: auto; }
-  .nav-mobile-btn { flex: 1; min-width: 64px; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 4px; background: transparent; border: none; color: var(--text-dim); font-size: 10px; font-weight: 700; cursor: pointer; border-radius: 12px; transition: 0.2s; position: relative; }
+
+  /* NAV MOBILE CORRIGIDO - Menu Inferior Completo */
+  .nav-mobile { display: none; position: fixed; bottom: 0; left: 0; right: 0; padding: 8px 4px calc(8px + var(--safe-bottom)); background: rgba(10, 14, 26, 0.92); backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%); border-top: 1px solid rgba(120,180,255,0.15); z-index: 60; justify-content: space-between; align-items: center; overflow-x: auto; scrollbar-width: none; }
+  .nav-mobile::-webkit-scrollbar { display: none; }
+  .nav-mobile-btn { flex: 1; min-width: 56px; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 0; background: transparent; border: none; color: var(--text-dim); font-size: 10px; font-weight: 700; cursor: pointer; border-radius: 12px; transition: 0.2s; position: relative; }
   .nav-mobile-btn .ico { font-size: 20px; transition: transform 0.3s cubic-bezier(.2,.9,.3,1.2); }
   .nav-mobile-btn.active { color: var(--primary); background: rgba(79,195,247,0.10); }
   .nav-mobile-btn.active .ico { transform: scale(1.15) translateY(-2px); }
-  .nav-mobile-btn.active::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 24px; height: 3px; border-radius: 2px; background: var(--primary); box-shadow: 0 0 12px var(--primary); }
-  .content { max-width: 1400px; margin: 0 auto; padding: 8px 24px 40px; animation: fadeInUp 0.4s ease-out; }
+  .nav-mobile-btn.active::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 20px; height: 3px; border-radius: 2px; background: var(--primary); box-shadow: 0 0 12px var(--primary); }
+
+  .content { max-width: 1600px; margin: 0 auto; padding: 8px 24px 40px; animation: fadeInUp 0.4s ease-out; }
   @keyframes fadeInUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
   .section { display: none; }
   .section.active { display: block; animation: fadeInUp 0.35s ease-out; }
+  
+  /* CARDS */
   .card { padding: 26px; border-radius: var(--radius-lg); background: var(--glass-bg); backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%); border: 1px solid var(--glass-border); box-shadow: var(--shadow-glass); margin-bottom: 18px; position: relative; overflow: hidden; }
   .card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(140deg, rgba(255,255,255,0.06) 0%, transparent 35%, transparent 65%, rgba(255,255,255,0.03) 100%); pointer-events: none; }
   .card h2 { font-size: 17px; font-weight: 800; color: var(--text); margin-bottom: 20px; display: flex; align-items: center; gap: 10px; letter-spacing: -0.01em; }
+  
   .form-group { margin-bottom: 16px; position: relative; }
   .form-group label { display: block; font-size: 12px; font-weight: 700; color: var(--text-dim); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.06em; }
   .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 14px 16px; border-radius: var(--radius-md); background: rgba(5, 7, 13, 0.55); border: 1px solid rgba(120,180,255,0.14); color: var(--text); font-size: 14px; transition: all 0.22s; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); user-select: text; -webkit-user-select: text; }
   .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--primary); background: rgba(5, 7, 13, 0.8); box-shadow: 0 0 0 4px rgba(79,195,247,0.10); }
   .form-group input::placeholder { color: var(--text-mute); }
-  .form-group input[type="file"] { padding: 10px; font-size: 12px; cursor: pointer; }
-  .form-group input[type="file"]::file-selector-button { padding: 8px 14px; margin-right: 10px; border-radius: 8px; border: none; background: rgba(79,195,247,0.20); color: var(--primary); font-weight: 700; cursor: pointer; font-size: 12px; }
   .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  
   .btn { padding: 12px 22px; border-radius: var(--radius-md); font-weight: 700; font-size: 13px; cursor: pointer; border: none; transition: all 0.22s cubic-bezier(.2,.9,.3,1.2); letter-spacing: 0.02em; display: inline-flex; align-items: center; gap: 8px; justify-content: center; position: relative; overflow: hidden; }
   .btn-save { background: linear-gradient(135deg, var(--success), #10b981); color: #041018; box-shadow: 0 8px 24px rgba(52,211,153,0.28); }
   .btn-save:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(52,211,153,0.4); }
-  .btn-save:active { transform: scale(0.97); }
   .btn-add { background: linear-gradient(135deg, var(--primary), #38bdf8); color: #041018; box-shadow: 0 8px 24px rgba(79,195,247,0.28); }
   .btn-add:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(79,195,247,0.4); }
-  .btn-add:active { transform: scale(0.97); }
   .btn-warn { background: linear-gradient(135deg, var(--warning), #f59e0b); color: #1a1004; box-shadow: 0 8px 24px rgba(251,191,36,0.28); }
   .btn-warn:hover { transform: translateY(-2px); }
   .btn-del { background: rgba(248,113,113,0.16); color: var(--danger); border: 1px solid rgba(248,113,113,0.28); padding: 8px 14px; font-size: 12px; }
@@ -169,15 +163,18 @@
   .btn-cancel:hover { background: rgba(120,140,180,0.22); color: var(--text); }
   .btn-whatsapp { background: linear-gradient(135deg, #25d366, #128c7e); color: white; box-shadow: 0 8px 24px rgba(37,211,102,0.35); }
   .btn-whatsapp:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(37,211,102,0.5); }
+  
   .item-row { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; background: rgba(5, 7, 13, 0.5); border: 1px solid rgba(120,180,255,0.10); border-radius: var(--radius-md); margin-bottom: 10px; gap: 12px; transition: border-color 0.2s, transform 0.2s; }
   .item-row:hover { border-color: rgba(120,180,255,0.24); transform: translateX(2px); }
   .item-row .info { flex: 1; min-width: 0; }
   .item-row .info strong { color: var(--text); font-size: 14px; }
   .item-row .info small { display: block; margin-top: 4px; color: var(--text-dim); font-size: 12px; }
+  
   .badge-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
   .badge { padding: 8px 16px; background: rgba(5, 7, 13, 0.55); border: 1px solid rgba(120,180,255,0.16); border-radius: 20px; color: var(--text-dim); font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.22s; user-select: none; }
   .badge:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
   .badge.selected { background: linear-gradient(135deg, var(--primary), var(--accent)); color: #041018; border-color: transparent; box-shadow: 0 4px 16px rgba(79,195,247,0.35); }
+  
   .social-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; }
   .social-row .social-name { width: 105px; font-weight: 700; font-size: 13px; color: var(--text-dim); }
   .social-row input { flex: 1; padding: 10px 14px; border-radius: var(--radius-sm); background: rgba(5, 7, 13, 0.55); border: 1px solid rgba(120,180,255,0.12); color: var(--text); font-size: 13px; }
@@ -186,11 +183,13 @@
   .toggle::after { content: ''; position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--text-dim); transition: all 0.3s cubic-bezier(.2,.9,.3,1.4); }
   .toggle.on { background: linear-gradient(135deg, var(--success), #10b981); border-color: transparent; }
   .toggle.on::after { left: 22px; background: white; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+  
   .day-row { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: rgba(5, 7, 13, 0.5); border: 1px solid rgba(120,180,255,0.10); border-radius: var(--radius-md); margin-bottom: 8px; flex-wrap: wrap; }
   .day-row .day-name { width: 90px; font-weight: 700; font-size: 13px; color: var(--text-dim); }
   .day-row input[type="time"] { padding: 8px 12px; border-radius: var(--radius-sm); border: 1px solid rgba(120,180,255,0.14); background: rgba(5, 7, 13, 0.55); color: var(--text); font-size: 13px; }
   .day-row .closed-chk { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-dim); font-weight: 600; }
   .day-row input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; accent-color: var(--danger); }
+  
   .payment-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; }
   .payment-card { padding: 22px 16px; background: rgba(5, 7, 13, 0.5); border: 1px solid rgba(120,180,255,0.12); border-radius: var(--radius-lg); text-align: center; cursor: pointer; transition: all 0.28s cubic-bezier(.2,.9,.3,1.2); position: relative; overflow: hidden; }
   .payment-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 0%, rgba(79,195,247,0.15), transparent 60%); opacity: 0; transition: opacity 0.3s; }
@@ -200,6 +199,7 @@
   .payment-card .title { font-weight: 800; font-size: 14px; margin-bottom: 4px; position: relative; }
   .payment-card .desc { font-size: 11px; color: var(--text-dim); position: relative; }
   .payment-card .status { margin-top: 10px; font-size: 11px; font-weight: 800; position: relative; }
+  
   .venda-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 16px; margin-bottom: 22px; }
   .date-badge { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; background: rgba(79,195,247,0.10); border: 1px solid rgba(79,195,247,0.24); border-radius: var(--radius-md); font-weight: 700; font-size: 13px; color: var(--primary); margin-top: 8px; }
   .venda-actions { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -210,6 +210,7 @@
   .venda-total { font-size: 20px; font-weight: 800; color: var(--success); text-shadow: 0 2px 12px rgba(52,211,153,0.4); }
   .venda-detalhe { background: rgba(10, 14, 26, 0.6); padding: 12px 14px; border-radius: var(--radius-sm); font-size: 13px; color: var(--text-dim); margin-bottom: 8px; line-height: 1.5; }
   .venda-detalhe strong { color: var(--text); }
+  
   .split-preview { background: rgba(5, 7, 13, 0.7); border: 1px dashed rgba(79,195,247,0.32); border-radius: var(--radius-md); padding: 16px; margin: 14px 0; }
   .split-preview .linha { display: flex; justify-content: space-between; padding: 5px 0; font-size: 13px; color: var(--text-dim); }
   .split-preview .linha span:last-child { color: var(--text); font-weight: 700; }
@@ -218,19 +219,24 @@
   .split-preview .verde { color: var(--success) !important; }
   .split-preview .vermelho { color: var(--danger) !important; }
   .split-preview .amarelo { color: var(--warning) !important; }
+  
   .servico-check { display: flex; align-items: center; gap: 10px; padding: 12px 16px; background: rgba(5, 7, 13, 0.5); border: 1px solid rgba(120,180,255,0.12); border-radius: var(--radius-md); cursor: pointer; margin-bottom: 8px; transition: all 0.22s; }
   .servico-check:hover { border-color: var(--primary); }
   .servico-check.selected { border-color: var(--success); background: rgba(52,211,153,0.10); }
   .servico-check input { width: 18px; height: 18px; accent-color: var(--success); }
   .servico-check .serv-nome { flex: 1; font-weight: 700; font-size: 14px; }
   .servico-check .serv-valor { color: var(--success); font-weight: 800; font-size: 13px; }
+  
   .empty-state { text-align: center; padding: 50px 20px; color: var(--text-mute); font-size: 14px; }
   .empty-state .icon { font-size: 46px; margin-bottom: 12px; opacity: 0.5; }
+  
   .filtros { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; align-items: flex-end; }
   .filtros .filtro-item { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 140px; }
   .filtros .filtro-item label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); font-weight: 700; padding-left: 4px; }
   .filtros input, .filtros select { padding: 11px 14px; border-radius: var(--radius-md); border: 1px solid rgba(120,180,255,0.14); background: rgba(5, 7, 13, 0.55); color: var(--text); font-size: 13px; width: 100%; }
+  
   .logo-preview { max-width: 130px; max-height: 130px; border-radius: var(--radius-md); margin-top: 12px; border: 1px solid rgba(120,180,255,0.20); object-fit: cover; box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+  
   .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(2, 4, 8, 0.7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 200; align-items: center; justify-content: center; padding: 16px; animation: fadeIn 0.2s; }
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
   .modal-overlay.active { display: flex; }
@@ -242,9 +248,11 @@
   .modal::-webkit-scrollbar { width: 6px; }
   .modal::-webkit-scrollbar-track { background: transparent; }
   .modal::-webkit-scrollbar-thumb { background: rgba(120,180,255,0.20); border-radius: 4px; }
+  
   .toast { position: fixed; bottom: calc(20px + var(--safe-bottom)); left: 50%; transform: translateX(-50%) translateY(120px); padding: 14px 22px; background: linear-gradient(135deg, var(--success), #10b981); color: #041018; border-radius: var(--radius-md); font-weight: 800; font-size: 13px; z-index: 300; box-shadow: 0 12px 40px rgba(52,211,153,0.45); opacity: 0; transition: all 0.35s cubic-bezier(.2,.9,.3,1.2); max-width: calc(100vw - 40px); text-align: center; }
   .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
   .toast.error { background: linear-gradient(135deg, var(--danger), #dc2626); color: white; box-shadow: 0 12px 40px rgba(248,113,113,0.45); }
+  
   .status-bar { position: fixed; bottom: calc(80px + var(--safe-bottom)); left: 50%; transform: translateX(-50%) translateY(20px); background: rgba(20, 26, 42, 0.92); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(120,180,255,0.20); padding: 8px 18px; border-radius: 20px; font-size: 11px; font-weight: 700; color: var(--text-dim); z-index: 80; opacity: 0; transition: all 0.3s; pointer-events: none; white-space: nowrap; max-width: calc(100vw - 40px); overflow: hidden; text-overflow: ellipsis; }
   .status-bar.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   .status-bar.ok { color: var(--success); border-color: rgba(52,211,153,0.32); }
@@ -252,6 +260,7 @@
   .status-bar.loading { color: var(--primary); border-color: rgba(79,195,247,0.32); }
   .status-bar.loading::before { content: ''; display: inline-block; width: 10px; height: 10px; margin-right: 8px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 0.8s linear infinite; vertical-align: middle; }
   @keyframes spin { to { transform: rotate(360deg); } }
+  
   #splashLoader { position: fixed; inset: 0; z-index: 999; background: var(--bg-deep); display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity 0.5s ease-out; gap: 20px; }
   #splashLoader.hide { opacity: 0; pointer-events: none; }
   .splash-logo { font-size: 64px; animation: splashPulse 1.5s ease-in-out infinite; filter: drop-shadow(0 8px 28px rgba(79,195,247,0.55)); }
@@ -259,130 +268,26 @@
   .splash-text { font-size: 22px; font-weight: 800; background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 0.04em; }
   .splash-ring { width: 44px; height: 44px; border: 3px solid rgba(79,195,247,0.16); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.9s linear infinite; margin-top: 8px; }
 
-  .cliente-card { padding: 18px; background: rgba(5, 7, 13, 0.55); border: 1px solid rgba(120,180,255,0.12); border-radius: var(--radius-md); margin-bottom: 12px; display: flex; align-items: center; gap: 14px; transition: all 0.22s; cursor: pointer; }
-  .cliente-card:hover { border-color: var(--primary); transform: translateX(2px); background: rgba(79,195,247,0.06); }
-  .cliente-avatar { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; color: #041018; background: linear-gradient(135deg, var(--primary), var(--accent)); flex-shrink: 0; box-shadow: 0 4px 16px rgba(79,195,247,0.32); }
-  .cliente-info { flex: 1; min-width: 0; }
-  .cliente-info strong { display: block; color: var(--text); font-size: 15px; margin-bottom: 4px; }
-  .cliente-info small { display: block; color: var(--text-dim); font-size: 12px; }
-  .cliente-stats { text-align: right; flex-shrink: 0; }
-  .cliente-stats .total { color: var(--success); font-weight: 800; font-size: 15px; }
-  .cliente-stats .compras { color: var(--text-dim); font-size: 11px; margin-top: 2px; }
-  .search-box { position: relative; margin-bottom: 18px; }
-  .search-box input { width: 100%; padding: 14px 16px 14px 46px; border-radius: var(--radius-md); background: rgba(5, 7, 13, 0.6); border: 1px solid rgba(120,180,255,0.16); color: var(--text); font-size: 14px; }
-  .search-box input:focus { outline: none; border-color: var(--primary); background: rgba(5, 7, 13, 0.85); box-shadow: 0 0 0 4px rgba(79,195,247,0.10); }
-  .search-box::before { content: '🔍'; position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-size: 18px; opacity: 0.6; pointer-events: none; }
-
-  .comissao-filter { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; align-items: flex-end; }
-  .comissao-filter .filtro-item { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 140px; }
-  .comissao-filter .filtro-item label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); font-weight: 700; padding-left: 4px; }
-  .comissao-filter input, .comissao-filter select { padding: 11px 14px; border-radius: var(--radius-md); border: 1px solid rgba(120,180,255,0.14); background: rgba(5, 7, 13, 0.55); color: var(--text); font-size: 13px; width: 100%; }
-  .colab-comissao-card { padding: 22px; background: rgba(5, 7, 13, 0.55); border: 1px solid rgba(120,180,255,0.14); border-radius: var(--radius-lg); margin-bottom: 16px; transition: all 0.22s; }
-  .colab-comissao-card.pago { border-color: rgba(52,211,153,0.4); background: rgba(52,211,153,0.05); }
-  .colab-comissao-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid rgba(120,180,255,0.12); }
-  .colab-comissao-header .nome { font-weight: 800; font-size: 17px; color: var(--text); }
-  .colab-comissao-header .nome small { display: block; color: var(--text-dim); font-size: 12px; margin-top: 2px; font-weight: 500; }
-  .comissao-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 14px; }
-  .comissao-stat { padding: 12px 14px; border-radius: var(--radius-sm); background: rgba(10, 14, 26, 0.6); border: 1px solid rgba(120,180,255,0.10); }
-  .comissao-stat .label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); font-weight: 700; margin-bottom: 4px; }
-  .comissao-stat .value { font-size: 15px; font-weight: 800; color: var(--text); }
-  .comissao-stat .value.verde { color: var(--success); }
-  .comissao-stat .value.amarelo { color: var(--warning); }
-  .comissao-stat .value.azul { color: var(--primary); }
-  .comissao-stat .value.vermelho { color: var(--danger); }
-  .servicos-feitos-list { max-height: 200px; overflow-y: auto; margin-bottom: 12px; }
-  .servico-feito-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: rgba(10, 14, 26, 0.5); border-radius: 8px; margin-bottom: 6px; font-size: 12px; gap: 8px; }
-  .servico-feito-item .nome-serv { flex: 1; color: var(--text); font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .servico-feito-item .valor-serv { color: var(--text-dim); font-size: 11px; white-space: nowrap; }
-  .servico-feito-item .data-serv { color: var(--text-mute); font-size: 10px; white-space: nowrap; }
-  .comissao-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
-  .comissao-actions .btn { padding: 10px 16px; font-size: 12px; flex: 1; min-width: 120px; }
-  .assinatura-preview { margin-top: 14px; padding: 14px; background: rgba(52,211,153,0.08); border: 1px solid rgba(52,211,153,0.3); border-radius: var(--radius-sm); font-size: 12px; color: var(--success); font-weight: 700; text-align: center; }
-  .assinatura-preview small { display: block; color: var(--text-dim); font-size: 10px; margin-top: 4px; font-weight: 500; }
-  .sig-canvas { width: 100%; height: 180px; background: #f8fafc; border-radius: var(--radius-md); border: 2px dashed rgba(120,180,255,0.4); cursor: crosshair; touch-action: none; display: block; margin: 12px 0; }
-  .sig-tip { font-size: 11px; color: var(--text-dim); text-align: center; margin-bottom: 10px; }
-
-  .ficha-cliente-header { display: flex; align-items: center; gap: 16px; padding: 20px; background: linear-gradient(135deg, rgba(79,195,247,0.12), rgba(167,139,250,0.10)); border-radius: var(--radius-lg); margin-bottom: 18px; border: 1px solid rgba(120,180,255,0.20); }
-  .ficha-cliente-header .avatar-grande { width: 72px; height: 72px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 28px; color: #041018; background: linear-gradient(135deg, var(--primary), var(--accent)); flex-shrink: 0; box-shadow: 0 6px 24px rgba(79,195,247,0.4); }
-  .ficha-cliente-header .ficha-info { flex: 1; min-width: 0; }
-  .ficha-cliente-header .ficha-info h3 { color: var(--text); font-size: 18px; margin-bottom: 6px; }
-  .ficha-cliente-header .ficha-info small { display: block; color: var(--text-dim); font-size: 12px; margin-bottom: 2px; }
-  .ficha-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin-bottom: 18px; }
-  .ficha-stat { padding: 14px; background: rgba(5, 7, 13, 0.6); border-radius: var(--radius-md); border: 1px solid rgba(120,180,255,0.10); text-align: center; }
-  .ficha-stat .label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); font-weight: 700; margin-bottom: 6px; }
-  .ficha-stat .value { font-size: 18px; font-weight: 800; color: var(--text); }
-  .ficha-stat .value.verde { color: var(--success); }
-  .ficha-stat .value.azul { color: var(--primary); }
-  .historico-servicos { max-height: 340px; overflow-y: auto; padding-right: 4px; }
-  .historico-item { padding: 14px; background: rgba(5, 7, 13, 0.55); border: 1px solid rgba(120,180,255,0.10); border-radius: var(--radius-md); margin-bottom: 10px; }
-  .historico-item .historico-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
-  .historico-item .hist-data { font-size: 11px; color: var(--text-mute); font-weight: 700; }
-  .historico-item .hist-valor { font-size: 15px; font-weight: 800; color: var(--success); }
-  .historico-item .hist-servico { font-size: 13px; color: var(--text); font-weight: 600; margin-bottom: 4px; }
-  .historico-item .hist-colab { font-size: 12px; color: var(--text-dim); }
-  .historico-item .hist-colab strong { color: var(--primary); }
-
-  /* ============ AGENDA (NOVA) ============ */
-  .agenda-wrapper { position: relative; }
-  .agenda-header {
-    display: flex; justify-content: space-between; align-items: center;
-    gap: 12px; margin-bottom: 16px; flex-wrap: wrap;
-  }
-  .agenda-date-nav {
-    display: flex; align-items: center; gap: 8px;
-    background: rgba(5,7,13,0.6); padding: 6px; border-radius: var(--radius-md);
-    border: 1px solid rgba(120,180,255,0.14);
-  }
-  .agenda-date-nav .nav-arrow {
-    width: 36px; height: 36px; border-radius: 10px;
-    background: transparent; border: none; color: var(--primary);
-    font-size: 16px; cursor: pointer; transition: 0.2s;
-  }
+  /* AGENDA - LAYOUT FULL SCREEN (SEM CARD) */
+  #section-agenda { position: relative; display: flex; flex-direction: column; height: 100dvh; padding-bottom: calc(70px + var(--safe-bottom)); overflow: hidden; }
+  .agenda-header { padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px solid rgba(120,180,255,0.10); background: rgba(10, 14, 26, 0.4); backdrop-filter: blur(20px); }
+  .agenda-date-nav { display: flex; align-items: center; gap: 8px; background: rgba(5,7,13,0.6); padding: 6px; border-radius: var(--radius-md); border: 1px solid rgba(120,180,255,0.14); }
+  .agenda-date-nav .nav-arrow { width: 36px; height: 36px; border-radius: 10px; background: transparent; border: none; color: var(--primary); font-size: 16px; cursor: pointer; transition: 0.2s; }
   .agenda-date-nav .nav-arrow:hover { background: rgba(79,195,247,0.14); }
-  .agenda-date-nav .data-atual {
-    padding: 0 14px; font-weight: 800; font-size: 14px; color: var(--text);
-    text-transform: capitalize;
-  }
-  .agenda-date-nav .btn-hoje {
-    padding: 8px 12px; background: rgba(79,195,247,0.14); border: none;
-    color: var(--primary); font-weight: 700; font-size: 12px; border-radius: 8px;
-    cursor: pointer;
-  }
+  .agenda-date-nav .data-atual { padding: 0 14px; font-weight: 800; font-size: 14px; color: var(--text); text-transform: capitalize; }
+  .agenda-date-nav .btn-hoje { padding: 8px 12px; background: rgba(79,195,247,0.14); border: none; color: var(--primary); font-weight: 700; font-size: 12px; border-radius: 8px; cursor: pointer; }
 
-  .colabs-scroller {
-    display: flex; gap: 12px; overflow-x: auto; padding: 10px 0 18px;
-    scrollbar-width: none; -webkit-overflow-scrolling: touch;
-  }
+  .colabs-scroller { display: flex; gap: 16px; overflow-x: auto; padding: 12px 20px; scrollbar-width: none; background: rgba(10, 14, 26, 0.3); border-bottom: 1px solid rgba(120,180,255,0.10); }
   .colabs-scroller::-webkit-scrollbar { display: none; }
-  .colab-chip {
-    display: flex; flex-direction: column; align-items: center; gap: 6px;
-    min-width: 80px; cursor: pointer; transition: 0.2s;
-  }
-  .colab-chip .avatar {
-    width: 56px; height: 56px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 800; font-size: 20px; color: white;
-    border: 3px solid transparent; transition: 0.25s;
-  }
-  .colab-chip .avatar.all {
-    background: linear-gradient(135deg, var(--primary), var(--accent));
-    color: #041018;
-  }
+  .colab-chip { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 72px; cursor: pointer; transition: 0.2s; }
+  .colab-chip .avatar { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; color: white; border: 3px solid transparent; transition: 0.25s; }
+  .colab-chip .avatar.all { background: linear-gradient(135deg, var(--primary), var(--accent)); color: #041018; }
   .colab-chip.active .avatar { border-color: var(--primary); transform: scale(1.06); box-shadow: 0 4px 16px rgba(79,195,247,0.4); }
-  .colab-chip .nome {
-    font-size: 11px; color: var(--text-dim); font-weight: 700;
-    text-align: center; max-width: 80px; overflow: hidden;
-    text-overflow: ellipsis; white-space: nowrap;
-  }
+  .colab-chip .nome { font-size: 11px; color: var(--text-dim); font-weight: 700; text-align: center; max-width: 72px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .colab-chip.active .nome { color: var(--primary); }
 
-  .agenda-grid {
-    display: grid; position: relative;
-    border: 1px solid rgba(120,180,255,0.14);
-    border-radius: var(--radius-md); overflow: hidden;
-    background: rgba(5,7,13,0.5);
-    max-height: 70vh; overflow-y: auto;
-  }
+  .agenda-grid-container { flex: 1; overflow-y: auto; overflow-x: hidden; position: relative; background: rgba(5,7,13,0.3); }
+  .agenda-grid { display: grid; position: relative; min-width: 100%; }
   .agenda-grid.cols-1 { grid-template-columns: 60px 1fr; }
   .agenda-grid.cols-2 { grid-template-columns: 60px repeat(2, 1fr); }
   .agenda-grid.cols-3 { grid-template-columns: 60px repeat(3, 1fr); }
@@ -390,84 +295,40 @@
   .agenda-grid.cols-5 { grid-template-columns: 60px repeat(5, 1fr); }
   .agenda-grid.cols-6 { grid-template-columns: 60px repeat(6, 1fr); }
 
-  .agenda-hours {
-    position: sticky; left: 0; background: rgba(10,14,26,0.95);
-    z-index: 5; border-right: 1px solid rgba(120,180,255,0.10);
-  }
-  .agenda-hour-slot {
-    height: 60px; padding: 4px 8px 0 0; text-align: right;
-    font-size: 11px; font-weight: 700; color: var(--text-mute);
-    border-bottom: 1px solid rgba(120,180,255,0.05);
-  }
-  .agenda-col {
-    position: relative;
-    border-right: 1px solid rgba(120,180,255,0.08);
-    min-height: 100%;
-  }
+  .agenda-hours { position: sticky; left: 0; background: rgba(10,14,26,0.95); z-index: 5; border-right: 1px solid rgba(120,180,255,0.10); padding-top: 10px; }
+  .agenda-hour-slot { height: 60px; padding: 4px 8px 0 0; text-align: right; font-size: 11px; font-weight: 700; color: var(--text-mute); border-bottom: 1px solid rgba(120,180,255,0.05); }
+  
+  .agenda-col { position: relative; border-right: 1px solid rgba(120,180,255,0.08); min-height: 100%; padding-top: 10px; }
   .agenda-col:last-child { border-right: none; }
-  .agenda-slot-bg {
-    height: 60px; border-bottom: 1px solid rgba(120,180,255,0.05);
-    cursor: pointer; transition: background 0.15s;
-  }
-  .agenda-slot-bg:hover { background: rgba(79,195,247,0.05); }
+  .agenda-slot-bg { height: 60px; border-bottom: 1px solid rgba(120,180,255,0.05); cursor: pointer; transition: background 0.15s; }
+  .agenda-slot-bg:hover { background: rgba(79,195,247,0.08); }
 
-  .agenda-event {
-    position: absolute;
-    left: 3px; right: 3px;
-    padding: 8px 10px;
-    border-radius: 10px;
-    color: white;
-    font-size: 11px;
-    line-height: 1.3;
-    overflow: hidden;
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-    transition: transform 0.2s;
-    border-left: 4px solid rgba(255,255,255,0.3);
-    z-index: 2;
-  }
+  .agenda-event { position: absolute; left: 3px; right: 3px; padding: 8px 10px; border-radius: 10px; color: white; font-size: 11px; line-height: 1.3; overflow: hidden; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.4); transition: transform 0.2s; border-left: 4px solid rgba(255,255,255,0.3); z-index: 2; }
   .agenda-event:hover { transform: scale(1.02); z-index: 3; }
   .agenda-event .ev-time { font-weight: 800; font-size: 10px; opacity: 0.9; margin-bottom: 2px; }
   .agenda-event .ev-nome { font-weight: 800; font-size: 12px; margin-bottom: 2px; }
   .agenda-event .ev-servico { font-size: 10px; opacity: 0.92; }
   .agenda-event .ev-colab { font-size: 9px; opacity: 0.8; margin-top: 3px; font-style: italic; }
 
-  .agenda-fab {
-    position: fixed;
-    right: 20px;
-    bottom: calc(90px + var(--safe-bottom));
-    width: 60px; height: 60px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--primary), var(--accent));
-    color: #041018;
-    font-size: 30px; font-weight: 800;
-    border: none;
-    box-shadow: 0 8px 28px rgba(79,195,247,0.5);
-    cursor: pointer;
-    z-index: 55;
-    display: flex; align-items: center; justify-content: center;
-    transition: transform 0.2s;
-  }
+  .agenda-fab { position: fixed; right: 20px; bottom: calc(90px + var(--safe-bottom)); width: 60px; height: 60px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--accent)); color: #041018; font-size: 30px; font-weight: 800; border: none; box-shadow: 0 8px 28px rgba(79,195,247,0.5); cursor: pointer; z-index: 55; display: flex; align-items: center; justify-content: center; transition: transform 0.2s; }
   .agenda-fab:hover { transform: scale(1.08); }
   .agenda-fab:active { transform: scale(0.94); }
 
-  .agenda-empty-hint {
-    grid-column: 1 / -1;
-    padding: 40px 20px; text-align: center;
-    color: var(--text-mute); font-size: 13px;
-  }
+  /* CHECKOUT */
+  .checkout-card { padding: 18px; background: rgba(5, 7, 13, 0.5); border: 1px solid rgba(120,180,255,0.12); border-radius: var(--radius-md); margin-bottom: 12px; }
+  .checkout-total { font-size: 24px; font-weight: 800; color: var(--success); text-align: right; margin-top: 10px; text-shadow: 0 2px 12px rgba(52,211,153,0.4); }
 
   @media (min-width: 769px) {
     .agenda-fab { right: 40px; bottom: 40px; }
   }
 
   @media (max-width: 1024px) { .content { padding: 8px 18px 40px; } .nav-desktop { padding: 14px 18px; } }
+  
   @media (max-width: 768px) {
     .nav-desktop { display: none; }
     .nav-mobile { display: flex; }
-    .content { padding: 12px 14px calc(96px + var(--safe-bottom)); }
+    .content { padding: 12px 14px calc(90px + var(--safe-bottom)); }
     .form-row { grid-template-columns: 1fr; }
-    .form-row-3 { grid-template-columns: 1fr; }
     .payment-grid { grid-template-columns: repeat(2, 1fr); }
     .card { padding: 20px 16px; border-radius: var(--radius-md); }
     .card h2 { font-size: 16px; margin-bottom: 16px; }
@@ -477,28 +338,38 @@
     .login-box { padding: 36px 24px; border-radius: 24px; }
     .login-box h1 { font-size: 26px; }
     .modal { padding: 22px 18px; border-radius: var(--radius-md); }
-    .day-row { padding: 10px 12px; }
-    .day-row .day-name { width: 76px; font-size: 12px; }
-    .day-row input[type="time"] { font-size: 12px; padding: 7px 10px; }
-    .social-row .social-name { width: 84px; font-size: 12px; }
-    .venda-top { flex-direction: column; align-items: stretch; }
-    .venda-total { font-size: 18px; align-self: flex-end; }
     .venda-actions { width: 100%; }
     .venda-actions .btn { flex: 1; }
-    .status-bar { bottom: calc(88px + var(--safe-bottom)); }
-    .toast { bottom: calc(88px + var(--safe-bottom)); }
+    .status-bar { bottom: calc(80px + var(--safe-bottom)); }
+    .toast { bottom: calc(80px + var(--safe-bottom)); }
     .filtros .filtro-item, .comissao-filter .filtro-item { min-width: 100%; flex: 100%; }
     .modal-actions { flex-direction: column-reverse; }
     .modal-actions .btn { width: 100%; }
     .comissao-actions .btn { min-width: 100%; }
-    .ficha-cliente-header { flex-direction: column; text-align: center; }
-    .ficha-cliente-header .ficha-info { text-align: center; }
-    .agenda-grid { max-height: 68vh; }
+    
+    /* AGENDA MOBILE */
+    #section-agenda { padding-bottom: calc(80px + var(--safe-bottom)); }
+    .agenda-header { padding: 10px 14px; }
+    .agenda-date-nav .data-atual { font-size: 13px; padding: 0 8px; }
+    .agenda-date-nav .nav-arrow { width: 32px; height: 32px; }
+    .colabs-scroller { padding: 10px 14px; gap: 12px; }
+    .colab-chip { min-width: 60px; }
+    .colab-chip .avatar { width: 44px; height: 44px; font-size: 16px; }
+    .colab-chip .nome { font-size: 10px; max-width: 60px; }
+    .agenda-hours { width: 50px; }
+    .agenda-hour-slot { height: 50px; font-size: 10px; padding: 2px 4px 0 0; }
+    .agenda-slot-bg { height: 50px; }
+    .agenda-grid.cols-1 { grid-template-columns: 50px 1fr; }
+    .agenda-grid.cols-2 { grid-template-columns: 50px repeat(2, 1fr); }
+    .agenda-grid.cols-3 { grid-template-columns: 50px repeat(3, 1fr); }
+    .agenda-grid.cols-4 { grid-template-columns: 50px repeat(4, 1fr); }
+    .agenda-grid.cols-5 { grid-template-columns: 50px repeat(5, 1fr); }
+    .agenda-grid.cols-6 { grid-template-columns: 50px repeat(6, 1fr); }
+    .agenda-event { padding: 6px; font-size: 10px; }
+    .agenda-event .ev-time { font-size: 9px; }
+    .agenda-event .ev-nome { font-size: 11px; }
+    .agenda-event .ev-servico { font-size: 9px; }
   }
-  @media (max-width: 380px) { .content { padding: 10px 10px calc(96px + var(--safe-bottom)); } .card { padding: 16px 12px; } .payment-grid { grid-template-columns: 1fr; } .app-logo .txt { font-size: 14px; } }
-  @media (min-width: 1100px) { .section#section-vendas .venda-actions .btn { padding: 14px 26px; } .card { padding: 30px; } }
-  @media (max-height: 500px) and (orientation: landscape) { .nav-mobile { display: none; } .nav-desktop { display: flex; } .content { padding-bottom: 24px; } }
-  .drop-btn, .btn, .nav-tab, .nav-mobile-btn, .payment-card { touch-action: manipulation; }
 </style>
 </head>
 <body>
@@ -547,19 +418,17 @@
   <div class="content">
     <!-- ============ AGENDA (PRINCIPAL) ============ -->
     <div class="section active" id="section-agenda">
-      <div class="card" style="padding: 18px;">
-        <div class="agenda-wrapper">
-          <div class="agenda-header">
-            <div class="agenda-date-nav">
-              <button class="nav-arrow" onclick="mudarDiaAgenda(-1)">◀</button>
-              <div class="data-atual" id="agendaDataAtual">Hoje</div>
-              <button class="nav-arrow" onclick="mudarDiaAgenda(1)">▶</button>
-              <button class="btn-hoje" onclick="irParaHojeAgenda()">Hoje</button>
-            </div>
-          </div>
-          <div class="colabs-scroller" id="colabsScroller"></div>
-          <div class="agenda-grid" id="agendaGrid"></div>
+      <div class="agenda-header">
+        <div class="agenda-date-nav">
+          <button class="nav-arrow" onclick="mudarDiaAgenda(-1)">◀</button>
+          <div class="data-atual" id="agendaDataAtual">Hoje</div>
+          <button class="nav-arrow" onclick="mudarDiaAgenda(1)">▶</button>
+          <button class="btn-hoje" onclick="irParaHojeAgenda()">Hoje</button>
         </div>
+      </div>
+      <div class="colabs-scroller" id="colabsScroller"></div>
+      <div class="agenda-grid-container" id="agendaGridContainer">
+        <div class="agenda-grid" id="agendaGrid"></div>
       </div>
     </div>
 
@@ -677,8 +546,9 @@
     <div class="section" id="section-clientes">
       <div class="card">
         <h2><span>👤</span> Clientes</h2>
-        <div class="search-box">
-          <input type="text" id="buscaCliente" placeholder="Buscar por nome ou telefone..." oninput="renderClientes()">
+        <div class="search-box" style="position:relative;margin-bottom:18px">
+          <input type="text" id="buscaCliente" placeholder="Buscar por nome ou telefone..." oninput="renderClientes()" style="width:100%;padding:14px 16px 14px 46px;border-radius:var(--radius-md);background:rgba(5, 7, 13, 0.6);border:1px solid rgba(120,180,255,0.16);color:var(--text);font-size:14px">
+          <span style="position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:18px;opacity:0.6">🔍</span>
         </div>
         <div id="clientesList"></div>
       </div>
@@ -722,11 +592,14 @@
 
   <button class="agenda-fab" id="agendaFab" onclick="abrirNovoAgendamento()">+</button>
 
+  <!-- NAV MOBILE CORRIGIDO -->
   <nav class="nav-mobile" id="navMobile">
     <button class="nav-mobile-btn active" data-section="agenda" onclick="abrirAba('agenda', this)"><span class="ico">📅</span><span>Agenda</span></button>
     <button class="nav-mobile-btn" data-section="vendas" onclick="abrirAba('vendas', this)"><span class="ico">📊</span><span>Vendas</span></button>
     <button class="nav-mobile-btn" data-section="clientes" onclick="abrirAba('clientes', this)"><span class="ico">👤</span><span>Clientes</span></button>
     <button class="nav-mobile-btn" data-section="comissoes" onclick="abrirAba('comissoes', this)"><span class="ico">💸</span><span>Comissões</span></button>
+    <button class="nav-mobile-btn" data-section="servicos" onclick="abrirAba('servicos', this)"><span class="ico">✂️</span><span>Serviços</span></button>
+    <button class="nav-mobile-btn" data-section="colaboradores" onclick="abrirAba('colaboradores', this)"><span class="ico">👥</span><span>Equipe</span></button>
     <button class="nav-mobile-btn" data-section="empresa" onclick="abrirAba('empresa', this)"><span class="ico">⚙️</span><span>Config</span></button>
   </nav>
 </div>
@@ -1237,7 +1110,7 @@ window.abrirMapa = function(app) {
 };
 
 // ============================================================
-// VENDAS (ORIGINAL)
+// VENDAS
 // ============================================================
 function novaVendaVazia(data) {
   return { id: 'v_' + Date.now() + '_' + Math.random().toString(36).slice(2,8), data: data || hoje(), criadoEm: new Date().toISOString(), cliente: { nome: '', aniversario: '', telefone: '' }, itens: [] };
@@ -1457,7 +1330,7 @@ window.finalizarVenda = async function() {
 };
 
 // ============================================================
-// CLIENTES (ORIGINAL)
+// CLIENTES
 // ============================================================
 function extrairClientes() {
   const mapa = new Map();
@@ -1497,16 +1370,16 @@ window.renderClientes = function() {
     container.innerHTML = clientes.map((c, idx) => {
       const inicial = (c.nome[0] || '?').toUpperCase();
       const key = encodeURIComponent(c.nome + '|' + c.telefone);
-      return `<div class="cliente-card" onclick="abrirFichaCliente('${key}')">
-        <div class="cliente-avatar">${inicial}</div>
-        <div class="cliente-info">
-          <strong>${esc(c.nome)}</strong>
-          <small>${c.telefone ? '📞 ' + esc(c.telefone) : 'Sem telefone'}${c.aniversario ? ' • 🎂 ' + fmtData(c.aniversario) : ''}</small>
-          <small>Última visita: ${c.ultimaVisita ? fmtData(c.ultimaVisita) : '—'}</small>
+      return `<div class="cliente-card" onclick="abrirFichaCliente('${key}')" style="padding:18px;background:rgba(5,7,13,0.55);border:1px solid rgba(120,180,255,0.12);border-radius:var(--radius-md);margin-bottom:12px;display:flex;align-items:center;gap:14px;transition:all 0.22s;cursor:pointer">
+        <div class="cliente-avatar" style="width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:#041018;background:linear-gradient(135deg,var(--primary),var(--accent));flex-shrink:0;box-shadow:0 4px 16px rgba(79,195,247,0.32)">${inicial}</div>
+        <div class="cliente-info" style="flex:1;min-width:0">
+          <strong style="display:block;color:var(--text);font-size:15px;margin-bottom:4px">${esc(c.nome)}</strong>
+          <small style="display:block;color:var(--text-dim);font-size:12px">${c.telefone ? '📞 ' + esc(c.telefone) : 'Sem telefone'}${c.aniversario ? ' • 🎂 ' + fmtData(c.aniversario) : ''}</small>
+          <small style="display:block;color:var(--text-dim);font-size:12px">Última visita: ${c.ultimaVisita ? fmtData(c.ultimaVisita) : '—'}</small>
         </div>
-        <div class="cliente-stats">
-          <div class="total">${fmtEuro(c.totalGasto)}</div>
-          <div class="compras">${c.numCompras} compra${c.numCompras>1?'s':''}</div>
+        <div class="cliente-stats" style="text-align:right;flex-shrink:0">
+          <div class="total" style="color:var(--success);font-weight:800;font-size:15px">${fmtEuro(c.totalGasto)}</div>
+          <div class="compras" style="color:var(--text-dim);font-size:11px;margin-top:2px">${c.numCompras} compra${c.numCompras>1?'s':''}</div>
         </div>
       </div>`;
     }).join('');
@@ -1577,29 +1450,27 @@ window.abrirFichaCliente = function(keyEncoded) {
   const whatsLink = temWhats ? `https://wa.me/${telLimpo}?text=${encodeURIComponent(msgFinal)}` : '';
 
   mostrarModal(`
-    <div class="ficha-cliente-header">
-      <div class="avatar-grande">${(cliente.nome[0]||'?').toUpperCase()}</div>
-      <div class="ficha-info">
-        <h3>${esc(cliente.nome)}</h3>
-        ${cliente.telefone ? `<small>📞 ${esc(cliente.telefone)}</small>` : '<small>Sem telefone</small>'}
-        ${cliente.aniversario ? `<small>🎂 Aniversário: ${fmtData(cliente.aniversario)}${ehAniversarioHoje?' — 🎉 É HOJE!':''}</small>` : ''}
-        ${cliente.ultimaVisita ? `<small>🕐 Última visita: ${fmtData(cliente.ultimaVisita)}</small>` : ''}
+    <div class="ficha-cliente-header" style="display:flex;align-items:center;gap:16px;padding:20px;background:linear-gradient(135deg,rgba(79,195,247,0.12),rgba(167,139,250,0.10));border-radius:var(--radius-lg);margin-bottom:18px;border:1px solid rgba(120,180,255,0.20)">
+      <div class="avatar-grande" style="width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:28px;color:#041018;background:linear-gradient(135deg,var(--primary),var(--accent));flex-shrink:0;box-shadow:0 6px 24px rgba(79,195,247,0.4)">${(cliente.nome[0]||'?').toUpperCase()}</div>
+      <div class="ficha-info" style="flex:1;min-width:0">
+        <h3 style="color:var(--text);font-size:18px;margin-bottom:6px">${esc(cliente.nome)}</h3>
+        ${cliente.telefone ? `<small style="display:block;color:var(--text-dim);font-size:12px;margin-bottom:2px">📞 ${esc(cliente.telefone)}</small>` : '<small style="display:block;color:var(--text-dim);font-size:12px;margin-bottom:2px">Sem telefone</small>'}
+        ${cliente.aniversario ? `<small style="display:block;color:var(--text-dim);font-size:12px;margin-bottom:2px">🎂 Aniversário: ${fmtData(cliente.aniversario)}${ehAniversarioHoje?' — 🎉 É HOJE!':''}</small>` : ''}
+        ${cliente.ultimaVisita ? `<small style="display:block;color:var(--text-dim);font-size:12px;margin-bottom:2px">🕐 Última visita: ${fmtData(cliente.ultimaVisita)}</small>` : ''}
       </div>
     </div>
 
-    <div class="ficha-stats">
-      <div class="ficha-stat"><div class="label">Visitas</div><div class="value">${cliente.numCompras}</div></div>
-      <div class="ficha-stat"><div class="label">Serviços</div><div class="value">${servicos.filter(s=>s.tipo==='servico').length}</div></div>
-      <div class="ficha-stat"><div class="label">Total Gasto</div><div class="value verde">${fmtEuro(totalGasto)}</div></div>
-      <div class="ficha-stat"><div class="label">Média/Visita</div><div class="value azul">${fmtEuro(cliente.numCompras > 0 ? totalGasto/cliente.numCompras : 0)}</div></div>
+    <div class="ficha-stats" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:18px">
+      <div class="ficha-stat" style="padding:14px;background:rgba(5,7,13,0.6);border-radius:var(--radius-md);border:1px solid rgba(120,180,255,0.10);text-align:center"><div class="label" style="font-size:10px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-dim);font-weight:700;margin-bottom:6px">Visitas</div><div class="value" style="font-size:18px;font-weight:800;color:var(--text)">${cliente.numCompras}</div></div>
+      <div class="ficha-stat" style="padding:14px;background:rgba(5,7,13,0.6);border-radius:var(--radius-md);border:1px solid rgba(120,180,255,0.10);text-align:center"><div class="label" style="font-size:10px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-dim);font-weight:700;margin-bottom:6px">Serviços</div><div class="value" style="font-size:18px;font-weight:800;color:var(--text)">${servicos.filter(s=>s.tipo==='servico').length}</div></div>
+      <div class="ficha-stat" style="padding:14px;background:rgba(5,7,13,0.6);border-radius:var(--radius-md);border:1px solid rgba(120,180,255,0.10);text-align:center"><div class="label" style="font-size:10px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-dim);font-weight:700;margin-bottom:6px">Total Gasto</div><div class="value verde" style="font-size:18px;font-weight:800;color:var(--success)">${fmtEuro(totalGasto)}</div></div>
+      <div class="ficha-stat" style="padding:14px;background:rgba(5,7,13,0.6);border-radius:var(--radius-md);border:1px solid rgba(120,180,255,0.10);text-align:center"><div class="label" style="font-size:10px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-dim);font-weight:700;margin-bottom:6px">Média/Visita</div><div class="value azul" style="font-size:18px;font-weight:800;color:var(--primary)">${fmtEuro(cliente.numCompras > 0 ? totalGasto/cliente.numCompras : 0)}</div></div>
     </div>
 
-    ${ehAniversarioHoje ? `<div style="text-align:center;padding:14px;background:rgba(251,191,36,0.15);border:1px solid rgba(251,191,36,0.4);border-radius:var(--radius-md);margin-bottom:14px;color:var(--warning);font-weight:800">
-      🎉 Hoje é o aniversário de ${esc(cliente.nome)}! Envie uma mensagem!
-    </div>` : ''}
+    ${ehAniversarioHoje ? `<div style="text-align:center;padding:14px;background:rgba(251,191,36,0.15);border:1px solid rgba(251,191,36,0.4);border-radius:var(--radius-md);margin-bottom:14px;color:var(--warning);font-weight:800">🎉 Hoje é o aniversário de ${esc(cliente.nome)}! Envie uma mensagem!</div>` : ''}
 
     <h3 style="font-size:14px;margin-top:14px">📋 Histórico de Serviços (${servicos.length})</h3>
-    <div class="historico-servicos">
+    <div class="historico-servicos" style="max-height:340px;overflow-y:auto;padding-right:4px">
       ${servicos.length === 0 ? '<p style="color:var(--text-dim);text-align:center;padding:20px">Nenhum serviço registrado.</p>' : servicosHTML}
     </div>
 
@@ -1611,7 +1482,7 @@ window.abrirFichaCliente = function(keyEncoded) {
 };
 
 // ============================================================
-// COMISSÕES (ORIGINAL)
+// COMISSÕES
 // ============================================================
 function calcularComissoesColaborador(colabIndex, dataIni, dataFim) {
   const colab = empresaData.colaboradores[colabIndex];
@@ -1663,8 +1534,8 @@ window.renderComissoes = function() {
   const cards = empresaData.colaboradores.map((c, i) => {
     const dados = calcularComissoesColaborador(i, ini, fim);
     if (!dados || dados.servicosFeitos.length === 0) {
-      return `<div class="colab-comissao-card">
-        <div class="colab-comissao-header"><div class="nome">${esc(c.nome)}<small>Sem serviços no período</small></div></div>
+      return `<div class="colab-comissao-card" style="padding:22px;background:rgba(5,7,13,0.55);border:1px solid rgba(120,180,255,0.14);border-radius:var(--radius-lg);margin-bottom:16px">
+        <div class="colab-comissao-header" style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid rgba(120,180,255,0.12)"><div class="nome" style="font-weight:800;font-size:17px;color:var(--text)">${esc(c.nome)}<small style="display:block;color:var(--text-dim);font-size:12px;margin-top:2px;font-weight:500">Sem serviços no período</small></div></div>
       </div>`;
     }
     const pagamentoExistente = pagamentosColab.find(p =>
@@ -1675,43 +1546,43 @@ window.renderComissoes = function() {
     if (statusFiltro === 'pago' && !isPago) return '';
 
     const servicosHTML = dados.servicosFeitos.slice(0, 8).map(s => `
-      <div class="servico-feito-item">
-        <span class="nome-serv">${s.tipo==='servico'?'✂️':'📦'} ${esc(s.nome)}${s.cliente?' • '+esc(s.cliente):''}</span>
-        <span class="valor-serv">${fmtEuro(s.valor)} → ${s.pct}%</span>
-        <span class="data-serv">${fmtData(s.data)}</span>
+      <div class="servico-feito-item" style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:rgba(10,14,26,0.5);border-radius:8px;margin-bottom:6px;font-size:12px;gap:8px">
+        <span class="nome-serv" style="flex:1;color:var(--text);font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${s.tipo==='servico'?'✂️':'📦'} ${esc(s.nome)}${s.cliente?' • '+esc(s.cliente):''}</span>
+        <span class="valor-serv" style="color:var(--text-dim);font-size:11px;white-space:nowrap">${fmtEuro(s.valor)} → ${s.pct}%</span>
+        <span class="data-serv" style="color:var(--text-mute);font-size:10px;white-space:nowrap">${fmtData(s.data)}</span>
       </div>`).join('');
     const maisServ = dados.servicosFeitos.length > 8
       ? `<div style="text-align:center;font-size:11px;color:var(--text-mute);padding:6px">... e mais ${dados.servicosFeitos.length - 8} serviços</div>`
       : '';
 
-    return `<div class="colab-comissao-card ${isPago?'pago':''}">
-      <div class="colab-comissao-header">
-        <div class="nome">${esc(c.nome)}
-          <small>${dados.servicosFeitos.length} serviço${dados.servicosFeitos.length>1?'s':''} • ${ini||fim?`${fmtData(ini)||'início'} até ${fmtData(fim)||'hoje'}`:'todo o período'}</small>
+    return `<div class="colab-comissao-card ${isPago?'pago':''}" style="padding:22px;background:rgba(5,7,13,0.55);border:1px solid ${isPago ? 'rgba(52,211,153,0.4)' : 'rgba(120,180,255,0.14)'};border-radius:var(--radius-lg);margin-bottom:16px;${isPago ? 'background:rgba(52,211,153,0.05)' : ''}">
+      <div class="colab-comissao-header" style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap;padding-bottom:14px;border-bottom:1px solid rgba(120,180,255,0.12)">
+        <div class="nome" style="font-weight:800;font-size:17px;color:var(--text)">${esc(c.nome)}
+          <small style="display:block;color:var(--text-dim);font-size:12px;margin-top:2px;font-weight:500">${dados.servicosFeitos.length} serviço${dados.servicosFeitos.length>1?'s':''} • ${ini||fim?`${fmtData(ini)||'início'} até ${fmtData(fim)||'hoje'}`:'todo o período'}</small>
         </div>
-        ${isPago ? '<span class="badge" style="background:rgba(52,211,153,0.2);color:var(--success);border-color:var(--success)">✓ PAGO</span>' : '<span class="badge" style="background:rgba(251,191,36,0.2);color:var(--warning);border-color:var(--warning)">⏳ PENDENTE</span>'}
+        ${isPago ? '<span class="badge" style="background:rgba(52,211,153,0.2);color:var(--success);border-color:var(--success);padding:8px 16px;border-radius:20px;font-weight:700;font-size:12px">✓ PAGO</span>' : '<span class="badge" style="background:rgba(251,191,36,0.2);color:var(--warning);border-color:var(--warning);padding:8px 16px;border-radius:20px;font-weight:700;font-size:12px">⏳ PENDENTE</span>'}
       </div>
-      <div class="comissao-grid">
-        <div class="comissao-stat"><div class="label">Serviços</div><div class="value">${dados.servicosFeitos.length}</div></div>
-        <div class="comissao-stat"><div class="label">Valor Total</div><div class="value">${fmtEuro(dados.valorTotal)}</div></div>
-        <div class="comissao-stat"><div class="label">Comissão</div><div class="value azul">${fmtEuro(dados.valorComissao)}</div></div>
-        <div class="comissao-stat"><div class="label">Sinal Abatido</div><div class="value amarelo">${dados.valorSinal > 0 ? '- ' + fmtEuro(dados.valorSinal) : '€0.00'}</div></div>
-        <div class="comissao-stat"><div class="label">Valor Final</div><div class="value verde">${fmtEuro(dados.valorFinal)}</div></div>
+      <div class="comissao-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:14px">
+        <div class="comissao-stat" style="padding:12px 14px;border-radius:var(--radius-sm);background:rgba(10,14,26,0.6);border:1px solid rgba(120,180,255,0.10)"><div class="label" style="font-size:10px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-dim);font-weight:700;margin-bottom:4px">Serviços</div><div class="value" style="font-size:15px;font-weight:800;color:var(--text)">${dados.servicosFeitos.length}</div></div>
+        <div class="comissao-stat" style="padding:12px 14px;border-radius:var(--radius-sm);background:rgba(10,14,26,0.6);border:1px solid rgba(120,180,255,0.10)"><div class="label" style="font-size:10px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-dim);font-weight:700;margin-bottom:4px">Valor Total</div><div class="value" style="font-size:15px;font-weight:800;color:var(--text)">${fmtEuro(dados.valorTotal)}</div></div>
+        <div class="comissao-stat" style="padding:12px 14px;border-radius:var(--radius-sm);background:rgba(10,14,26,0.6);border:1px solid rgba(120,180,255,0.10)"><div class="label" style="font-size:10px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-dim);font-weight:700;margin-bottom:4px">Comissão</div><div class="value azul" style="font-size:15px;font-weight:800;color:var(--primary)">${fmtEuro(dados.valorComissao)}</div></div>
+        <div class="comissao-stat" style="padding:12px 14px;border-radius:var(--radius-sm);background:rgba(10,14,26,0.6);border:1px solid rgba(120,180,255,0.10)"><div class="label" style="font-size:10px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-dim);font-weight:700;margin-bottom:4px">Sinal Abatido</div><div class="value amarelo" style="font-size:15px;font-weight:800;color:var(--warning)">${dados.valorSinal > 0 ? '- ' + fmtEuro(dados.valorSinal) : '€0.00'}</div></div>
+        <div class="comissao-stat" style="padding:12px 14px;border-radius:var(--radius-sm);background:rgba(10,14,26,0.6);border:1px solid rgba(120,180,255,0.10)"><div class="label" style="font-size:10px;text-transform:uppercase;letter-spacing:0.06em;color:var(--text-dim);font-weight:700;margin-bottom:4px">Valor Final</div><div class="value verde" style="font-size:15px;font-weight:800;color:var(--success)">${fmtEuro(dados.valorFinal)}</div></div>
       </div>
-      <div class="servicos-feitos-list">${servicosHTML}${maisServ}</div>
+      <div class="servicos-feitos-list" style="max-height:200px;overflow-y:auto;margin-bottom:12px">${servicosHTML}${maisServ}</div>
       ${isPago ? `
-        <div class="assinatura-preview">
+        <div class="assinatura-preview" style="margin-top:14px;padding:14px;background:rgba(52,211,153,0.08);border:1px solid rgba(52,211,153,0.3);border-radius:var(--radius-sm);font-size:12px;color:var(--success);font-weight:700;text-align:center">
           ✅ Pago em ${fmtData(pagamentoExistente.dataPagamento?.split('T')[0] || '')}
           ${pagamentoExistente.assinaturaImg ? `<img src="${pagamentoExistente.assinaturaImg}" style="max-width:100%;height:auto;margin-top:8px;border-radius:6px;background:#f8fafc;padding:4px" alt="Assinatura">` : ''}
         </div>
-        <div class="comissao-actions">
-          <button class="btn btn-cancel" onclick="baixarPDFComissao(${i}, '${ini}', '${fim}', '${pagamentoExistente.id}')">📄 PDF do Pagamento</button>
-          <button class="btn btn-del" onclick="estornarPagamento('${pagamentoExistente.id}')">↩️ Estornar</button>
+        <div class="comissao-actions" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <button class="btn btn-cancel" style="padding:10px 16px;font-size:12px;flex:1;min-width:120px" onclick="baixarPDFComissao(${i}, '${ini}', '${fim}', '${pagamentoExistente.id}')">📄 PDF do Pagamento</button>
+          <button class="btn btn-del" style="padding:10px 16px;font-size:12px;flex:1;min-width:120px" onclick="estornarPagamento('${pagamentoExistente.id}')">↩️ Estornar</button>
         </div>
       ` : `
-        <div class="comissao-actions">
-          <button class="btn btn-save" onclick="abrirModalPagamento(${i}, '${ini}', '${fim}')">💰 Registrar Pagamento</button>
-          <button class="btn btn-cancel" onclick="abrirModalPreviewPDF(${i}, '${ini}', '${fim}')">📄 Pré-visualizar PDF</button>
+        <div class="comissao-actions" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <button class="btn btn-save" style="padding:10px 16px;font-size:12px;flex:1;min-width:120px" onclick="abrirModalPagamento(${i}, '${ini}', '${fim}')">💰 Registrar Pagamento</button>
+          <button class="btn btn-cancel" style="padding:10px 16px;font-size:12px;flex:1;min-width:120px" onclick="abrirModalPreviewPDF(${i}, '${ini}', '${fim}')">📄 Pré-visualizar PDF</button>
         </div>
       `}
     </div>`;
@@ -1740,7 +1611,7 @@ function renderResumoComissoes(lista) {
 }
 
 // ============================================================
-// PAGAMENTO COLABORADOR (ORIGINAL)
+// PAGAMENTO COLABORADOR
 // ============================================================
 window.abrirModalPagamento = function(colabIndex, ini, fim) {
   const dados = calcularComissoesColaborador(colabIndex, ini, fim);
@@ -1757,8 +1628,8 @@ window.abrirModalPagamento = function(colabIndex, ini, fim) {
       <div class="linha total"><span>Valor final a pagar</span><span class="verde">${fmtEuro(dados.valorFinal)}</span></div>
     </div>
     <h3 style="font-size:14px;margin-top:18px">✍️ Assinatura do colaborador</h3>
-    <p class="sig-tip">Assine abaixo com o dedo ou mouse para confirmar o recebimento.</p>
-    <canvas id="sigCanvas" class="sig-canvas"></canvas>
+    <p class="sig-tip" style="font-size:11px;color:var(--text-dim);text-align:center;margin-bottom:10px">Assine abaixo com o dedo ou mouse para confirmar o recebimento.</p>
+    <canvas id="sigCanvas" class="sig-canvas" style="width:100%;height:180px;background:#f8fafc;border-radius:var(--radius-md);border:2px dashed rgba(120,180,255,0.4);cursor:crosshair;touch-action:none;display:block;margin:12px 0"></canvas>
     <div style="display:flex;gap:8px;justify-content:flex-end">
       <button class="btn btn-cancel" onclick="limparAssinatura()">🧹 Limpar</button>
     </div>
@@ -1837,7 +1708,7 @@ window.estornarPagamento = async function(id) {
 };
 
 // ============================================================
-// PDF (ORIGINAL)
+// PDF
 // ============================================================
 function gerarDadosPDF(colabIndex, ini, fim, pagamentoId) {
   const colab = empresaData.colaboradores[colabIndex];
@@ -2004,7 +1875,7 @@ window.baixarPDFComissao = async function(colabIndex, ini, fim, pagamentoId) {
 };
 
 // ============================================================
-// ============ AGENDA (NOVA) ==================================
+// AGENDA
 // ============================================================
 window.mudarDiaAgenda = function(delta) {
   agendaDataAtual.setDate(agendaDataAtual.getDate() + delta);
@@ -2055,14 +1926,13 @@ function renderAgenda() {
 
   if (colunas.length === 0) {
     grid.className = 'agenda-grid';
-    grid.innerHTML = `<div class="agenda-empty-hint">Nenhum colaborador cadastrado. Vá em Colaboradores e adicione.</div>`;
+    grid.innerHTML = `<div class="agenda-empty-hint" style="padding:40px 20px;text-align:center;color:var(--text-mute);font-size:13px">Nenhum colaborador cadastrado. Vá em Colaboradores e adicione.</div>`;
     return;
   }
 
-  // Grade: horas 08:00 - 21:00 (14 slots de 1h)
+  // Grade: horas 08:00 - 21:00
   const HORA_INI = 8;
   const HORA_FIM = 21;
-  const numSlots = HORA_FIM - HORA_INI;
   const gridCols = Math.min(colunas.length, 6);
   grid.className = 'agenda-grid cols-' + gridCols;
 
@@ -2083,7 +1953,6 @@ function renderAgenda() {
     // Eventos desse colaborador no dia
     const eventos = (agendaData || []).filter(ev => {
       if (ev.data !== dataISO) return false;
-      // Compatibilidade: colaborador principal e possíveis serviços adicionais
       if (ev.colabIndex === col.index) return true;
       if (Array.isArray(ev.itensColab) && ev.itensColab.includes(col.index)) return true;
       return false;
@@ -2190,7 +2059,6 @@ window.salvarNovoAgendamento = async function() {
   renderAgenda();
   await salvarAgenda();
 
-  // WhatsApp imediato de confirmação de agendamento
   if (telefone) {
     const telLimpo = limparTelefone(telefone);
     const nomeEmpresa = empresaData.nome || 'Caixa Light';
@@ -2251,7 +2119,6 @@ window.apagarAgendamento = async function(id) {
   toast('🗑️ Agendamento apagado');
 };
 
-// Verificação de notificações automáticas (ex: ao carregar)
 function verificarNotificacoesAgenda() {
   const amanha = new Date();
   amanha.setDate(amanha.getDate() + 1);
@@ -2272,7 +2139,9 @@ window.abrirAba = function(nome, btn) {
   document.querySelectorAll('.nav-tab, .nav-mobile-btn').forEach(t => t.classList.remove('active'));
   document.getElementById('section-'+nome).classList.add('active');
   document.querySelectorAll(`.nav-tab[data-section="${nome}"], .nav-mobile-btn[data-section="${nome}"]`).forEach(b => b.classList.add('active'));
-  document.getElementById('agendaFab').style.display = nome === 'agenda' ? 'flex' : 'none';
+  const fab = document.getElementById('agendaFab');
+  if (fab) fab.style.display = nome === 'agenda' ? 'flex' : 'none';
+  
   if (nome === 'vendas') renderVendas();
   if (nome === 'clientes') renderClientes();
   if (nome === 'comissoes') renderComissoes();
