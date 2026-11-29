@@ -302,20 +302,8 @@
   .sig-canvas { width: 100%; height: 180px; background: #f8fafc; border-radius: var(--radius-md); border: 2px dashed rgba(120,180,255,0.4); cursor: crosshair; touch-action: none; display: block; margin: 12px 0; }
   .sig-tip { font-size: 11px; color: var(--text-dim); text-align: center; margin-bottom: 10px; }
 
-  /* Ficha completa do cliente */
-  .ficha-cliente-header {
-    display: flex; align-items: center; gap: 16px;
-    padding: 20px; background: linear-gradient(135deg, rgba(79,195,247,0.12), rgba(167,139,250,0.10));
-    border-radius: var(--radius-lg); margin-bottom: 18px;
-    border: 1px solid rgba(120,180,255,0.20);
-  }
-  .ficha-cliente-header .avatar-grande {
-    width: 72px; height: 72px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 800; font-size: 28px; color: #041018;
-    background: linear-gradient(135deg, var(--primary), var(--accent));
-    flex-shrink: 0; box-shadow: 0 6px 24px rgba(79,195,247,0.4);
-  }
+  .ficha-cliente-header { display: flex; align-items: center; gap: 16px; padding: 20px; background: linear-gradient(135deg, rgba(79,195,247,0.12), rgba(167,139,250,0.10)); border-radius: var(--radius-lg); margin-bottom: 18px; border: 1px solid rgba(120,180,255,0.20); }
+  .ficha-cliente-header .avatar-grande { width: 72px; height: 72px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 28px; color: #041018; background: linear-gradient(135deg, var(--primary), var(--accent)); flex-shrink: 0; box-shadow: 0 6px 24px rgba(79,195,247,0.4); }
   .ficha-cliente-header .ficha-info { flex: 1; min-width: 0; }
   .ficha-cliente-header .ficha-info h3 { color: var(--text); font-size: 18px; margin-bottom: 6px; }
   .ficha-cliente-header .ficha-info small { display: block; color: var(--text-dim); font-size: 12px; margin-bottom: 2px; }
@@ -326,16 +314,152 @@
   .ficha-stat .value.verde { color: var(--success); }
   .ficha-stat .value.azul { color: var(--primary); }
   .historico-servicos { max-height: 340px; overflow-y: auto; padding-right: 4px; }
-  .historico-item {
-    padding: 14px; background: rgba(5, 7, 13, 0.55); border: 1px solid rgba(120,180,255,0.10);
-    border-radius: var(--radius-md); margin-bottom: 10px;
-  }
+  .historico-item { padding: 14px; background: rgba(5, 7, 13, 0.55); border: 1px solid rgba(120,180,255,0.10); border-radius: var(--radius-md); margin-bottom: 10px; }
   .historico-item .historico-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
   .historico-item .hist-data { font-size: 11px; color: var(--text-mute); font-weight: 700; }
   .historico-item .hist-valor { font-size: 15px; font-weight: 800; color: var(--success); }
   .historico-item .hist-servico { font-size: 13px; color: var(--text); font-weight: 600; margin-bottom: 4px; }
   .historico-item .hist-colab { font-size: 12px; color: var(--text-dim); }
   .historico-item .hist-colab strong { color: var(--primary); }
+
+  /* ============ AGENDA (NOVA) ============ */
+  .agenda-wrapper { position: relative; }
+  .agenda-header {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 12px; margin-bottom: 16px; flex-wrap: wrap;
+  }
+  .agenda-date-nav {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(5,7,13,0.6); padding: 6px; border-radius: var(--radius-md);
+    border: 1px solid rgba(120,180,255,0.14);
+  }
+  .agenda-date-nav .nav-arrow {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: transparent; border: none; color: var(--primary);
+    font-size: 16px; cursor: pointer; transition: 0.2s;
+  }
+  .agenda-date-nav .nav-arrow:hover { background: rgba(79,195,247,0.14); }
+  .agenda-date-nav .data-atual {
+    padding: 0 14px; font-weight: 800; font-size: 14px; color: var(--text);
+    text-transform: capitalize;
+  }
+  .agenda-date-nav .btn-hoje {
+    padding: 8px 12px; background: rgba(79,195,247,0.14); border: none;
+    color: var(--primary); font-weight: 700; font-size: 12px; border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .colabs-scroller {
+    display: flex; gap: 12px; overflow-x: auto; padding: 10px 0 18px;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .colabs-scroller::-webkit-scrollbar { display: none; }
+  .colab-chip {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    min-width: 80px; cursor: pointer; transition: 0.2s;
+  }
+  .colab-chip .avatar {
+    width: 56px; height: 56px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 20px; color: white;
+    border: 3px solid transparent; transition: 0.25s;
+  }
+  .colab-chip .avatar.all {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #041018;
+  }
+  .colab-chip.active .avatar { border-color: var(--primary); transform: scale(1.06); box-shadow: 0 4px 16px rgba(79,195,247,0.4); }
+  .colab-chip .nome {
+    font-size: 11px; color: var(--text-dim); font-weight: 700;
+    text-align: center; max-width: 80px; overflow: hidden;
+    text-overflow: ellipsis; white-space: nowrap;
+  }
+  .colab-chip.active .nome { color: var(--primary); }
+
+  .agenda-grid {
+    display: grid; position: relative;
+    border: 1px solid rgba(120,180,255,0.14);
+    border-radius: var(--radius-md); overflow: hidden;
+    background: rgba(5,7,13,0.5);
+    max-height: 70vh; overflow-y: auto;
+  }
+  .agenda-grid.cols-1 { grid-template-columns: 60px 1fr; }
+  .agenda-grid.cols-2 { grid-template-columns: 60px repeat(2, 1fr); }
+  .agenda-grid.cols-3 { grid-template-columns: 60px repeat(3, 1fr); }
+  .agenda-grid.cols-4 { grid-template-columns: 60px repeat(4, 1fr); }
+  .agenda-grid.cols-5 { grid-template-columns: 60px repeat(5, 1fr); }
+  .agenda-grid.cols-6 { grid-template-columns: 60px repeat(6, 1fr); }
+
+  .agenda-hours {
+    position: sticky; left: 0; background: rgba(10,14,26,0.95);
+    z-index: 5; border-right: 1px solid rgba(120,180,255,0.10);
+  }
+  .agenda-hour-slot {
+    height: 60px; padding: 4px 8px 0 0; text-align: right;
+    font-size: 11px; font-weight: 700; color: var(--text-mute);
+    border-bottom: 1px solid rgba(120,180,255,0.05);
+  }
+  .agenda-col {
+    position: relative;
+    border-right: 1px solid rgba(120,180,255,0.08);
+    min-height: 100%;
+  }
+  .agenda-col:last-child { border-right: none; }
+  .agenda-slot-bg {
+    height: 60px; border-bottom: 1px solid rgba(120,180,255,0.05);
+    cursor: pointer; transition: background 0.15s;
+  }
+  .agenda-slot-bg:hover { background: rgba(79,195,247,0.05); }
+
+  .agenda-event {
+    position: absolute;
+    left: 3px; right: 3px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    color: white;
+    font-size: 11px;
+    line-height: 1.3;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    transition: transform 0.2s;
+    border-left: 4px solid rgba(255,255,255,0.3);
+    z-index: 2;
+  }
+  .agenda-event:hover { transform: scale(1.02); z-index: 3; }
+  .agenda-event .ev-time { font-weight: 800; font-size: 10px; opacity: 0.9; margin-bottom: 2px; }
+  .agenda-event .ev-nome { font-weight: 800; font-size: 12px; margin-bottom: 2px; }
+  .agenda-event .ev-servico { font-size: 10px; opacity: 0.92; }
+  .agenda-event .ev-colab { font-size: 9px; opacity: 0.8; margin-top: 3px; font-style: italic; }
+
+  .agenda-fab {
+    position: fixed;
+    right: 20px;
+    bottom: calc(90px + var(--safe-bottom));
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: #041018;
+    font-size: 30px; font-weight: 800;
+    border: none;
+    box-shadow: 0 8px 28px rgba(79,195,247,0.5);
+    cursor: pointer;
+    z-index: 55;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.2s;
+  }
+  .agenda-fab:hover { transform: scale(1.08); }
+  .agenda-fab:active { transform: scale(0.94); }
+
+  .agenda-empty-hint {
+    grid-column: 1 / -1;
+    padding: 40px 20px; text-align: center;
+    color: var(--text-mute); font-size: 13px;
+  }
+
+  @media (min-width: 769px) {
+    .agenda-fab { right: 40px; bottom: 40px; }
+  }
 
   @media (max-width: 1024px) { .content { padding: 8px 18px 40px; } .nav-desktop { padding: 14px 18px; } }
   @media (max-width: 768px) {
@@ -369,6 +493,7 @@
     .comissao-actions .btn { min-width: 100%; }
     .ficha-cliente-header { flex-direction: column; text-align: center; }
     .ficha-cliente-header .ficha-info { text-align: center; }
+    .agenda-grid { max-height: 68vh; }
   }
   @media (max-width: 380px) { .content { padding: 10px 10px calc(96px + var(--safe-bottom)); } .card { padding: 16px 12px; } .payment-grid { grid-template-columns: 1fr; } .app-logo .txt { font-size: 14px; } }
   @media (min-width: 1100px) { .section#section-vendas .venda-actions .btn { padding: 14px 26px; } .card { padding: 30px; } }
@@ -409,7 +534,8 @@
   </header>
 
   <nav class="nav-desktop" id="navDesktop">
-    <button class="nav-tab active" data-section="empresa" onclick="abrirAba('empresa', this)"><span class="ico">🏢</span><span>Empresa</span></button>
+    <button class="nav-tab active" data-section="agenda" onclick="abrirAba('agenda', this)"><span class="ico">📅</span><span>Agenda</span></button>
+    <button class="nav-tab" data-section="empresa" onclick="abrirAba('empresa', this)"><span class="ico">🏢</span><span>Empresa</span></button>
     <button class="nav-tab" data-section="colaboradores" onclick="abrirAba('colaboradores', this)"><span class="ico">👥</span><span>Colaboradores</span></button>
     <button class="nav-tab" data-section="servicos" onclick="abrirAba('servicos', this)"><span class="ico">✂️</span><span>Serviços</span></button>
     <button class="nav-tab" data-section="pagamentos" onclick="abrirAba('pagamentos', this)"><span class="ico">💳</span><span>Pagamentos</span></button>
@@ -419,8 +545,26 @@
   </nav>
 
   <div class="content">
+    <!-- ============ AGENDA (PRINCIPAL) ============ -->
+    <div class="section active" id="section-agenda">
+      <div class="card" style="padding: 18px;">
+        <div class="agenda-wrapper">
+          <div class="agenda-header">
+            <div class="agenda-date-nav">
+              <button class="nav-arrow" onclick="mudarDiaAgenda(-1)">◀</button>
+              <div class="data-atual" id="agendaDataAtual">Hoje</div>
+              <button class="nav-arrow" onclick="mudarDiaAgenda(1)">▶</button>
+              <button class="btn-hoje" onclick="irParaHojeAgenda()">Hoje</button>
+            </div>
+          </div>
+          <div class="colabs-scroller" id="colabsScroller"></div>
+          <div class="agenda-grid" id="agendaGrid"></div>
+        </div>
+      </div>
+    </div>
+
     <!-- EMPRESA -->
-    <div class="section active" id="section-empresa">
+    <div class="section" id="section-empresa">
       <div class="card">
         <h2><span>🏢</span> Dados da Empresa</h2>
         <div class="form-row">
@@ -576,13 +720,14 @@
     </div>
   </div>
 
+  <button class="agenda-fab" id="agendaFab" onclick="abrirNovoAgendamento()">+</button>
+
   <nav class="nav-mobile" id="navMobile">
-    <button class="nav-mobile-btn active" data-section="empresa" onclick="abrirAba('empresa', this)"><span class="ico">🏢</span><span>Empresa</span></button>
-    <button class="nav-mobile-btn" data-section="colaboradores" onclick="abrirAba('colaboradores', this)"><span class="ico">👥</span><span>Equipe</span></button>
-    <button class="nav-mobile-btn" data-section="servicos" onclick="abrirAba('servicos', this)"><span class="ico">✂️</span><span>Serviços</span></button>
+    <button class="nav-mobile-btn active" data-section="agenda" onclick="abrirAba('agenda', this)"><span class="ico">📅</span><span>Agenda</span></button>
     <button class="nav-mobile-btn" data-section="vendas" onclick="abrirAba('vendas', this)"><span class="ico">📊</span><span>Vendas</span></button>
     <button class="nav-mobile-btn" data-section="clientes" onclick="abrirAba('clientes', this)"><span class="ico">👤</span><span>Clientes</span></button>
     <button class="nav-mobile-btn" data-section="comissoes" onclick="abrirAba('comissoes', this)"><span class="ico">💸</span><span>Comissões</span></button>
+    <button class="nav-mobile-btn" data-section="empresa" onclick="abrirAba('empresa', this)"><span class="ico">⚙️</span><span>Config</span></button>
   </nav>
 </div>
 
@@ -620,6 +765,7 @@ setPersistence(auth, browserLocalPersistence).catch(()=>{});
 const DOC_PATH = ['caixalight', 'empresa'];
 const VENDAS_DOC = ['caixalight', 'vendas'];
 const PAGAMENTOS_DOC = ['caixalight', 'pagamentos_colaboradores'];
+const AGENDA_DOC = ['caixalight', 'agenda'];
 
 let currentUser = null;
 let empresaData = {
@@ -635,9 +781,16 @@ let empresaData = {
 };
 let vendasData = [];
 let pagamentosColab = [];
+let agendaData = [];
 let vendaEmEdicao = null;
+let agendaDataAtual = new Date();
+let agendaColabFiltro = 'all';
 
 const DIAS = ['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
+const CORES_AGENDA = [
+  '#4fc3f7','#a78bfa','#34d399','#fbbf24','#f87171','#f472b6',
+  '#38bdf8','#c084fc','#10b981','#f59e0b','#ef4444','#ec4899','#06b6d4','#8b5cf6'
+];
 const PAISES = [
   {code:'+351', nome:'Portugal'}, {code:'+55', nome:'Brasil'}, {code:'+244', nome:'Angola'},
   {code:'+238', nome:'Cabo Verde'}, {code:'+258', nome:'Moçambique'}, {code:'+1', nome:'EUA/Canadá'},
@@ -666,6 +819,14 @@ function fmtEuro(v) { return '€' + Number(v||0).toFixed(2); }
 function esc(s) { return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function isMobile() { return window.innerWidth <= 768; }
 function limparTelefone(t) { return String(t||'').replace(/\D/g,''); }
+function dataParaISO(d) { return d.toISOString().split('T')[0]; }
+function formatarDataLonga(d) {
+  return d.toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: '2-digit' });
+}
+function getCorColab(idx) {
+  if (idx === 'all' || idx === undefined) return CORES_AGENDA[0];
+  return CORES_AGENDA[idx % CORES_AGENDA.length];
+}
 
 function criarBolhas() {
   const num = isMobile() ? 6 : 12;
@@ -720,9 +881,10 @@ onAuthStateChanged(auth, async (user) => {
     hideSplash();
     setStatus('Sincronizando...', 'loading');
     try {
-      await Promise.all([carregarDados(), carregarVendas(), carregarPagamentosColab()]);
+      await Promise.all([carregarDados(), carregarVendas(), carregarPagamentosColab(), carregarAgenda()]);
       renderTudo();
       setStatus('✅ Sincronizado', 'ok', 2500);
+      verificarNotificacoesAgenda();
     } catch(e) {
       console.warn('Sync parcial:', e);
       setStatus('⚠️ Offline — dados locais', 'err', 3500);
@@ -770,6 +932,10 @@ function carregarDoCacheLocal() {
     const pbackup = localStorage.getItem('caixalight_pagamentos_backup');
     if (pbackup) pagamentosColab = JSON.parse(pbackup);
   } catch(_) {}
+  try {
+    const abackup = localStorage.getItem('caixalight_agenda_backup');
+    if (abackup) agendaData = JSON.parse(abackup);
+  } catch(_) {}
   renderTudo();
   return ok;
 }
@@ -800,6 +966,15 @@ async function carregarPagamentosColab() {
     const d = snap.data();
     pagamentosColab = Array.isArray(d.lista) ? d.lista : [];
     try { localStorage.setItem('caixalight_pagamentos_backup', JSON.stringify(pagamentosColab)); } catch(_) {}
+  }
+}
+async function carregarAgenda() {
+  if (!currentUser) return;
+  const snap = await getDoc(doc(db, ...AGENDA_DOC));
+  if (snap.exists()) {
+    const d = snap.data();
+    agendaData = Array.isArray(d.lista) ? d.lista : [];
+    try { localStorage.setItem('caixalight_agenda_backup', JSON.stringify(agendaData)); } catch(_) {}
   }
 }
 
@@ -839,11 +1014,22 @@ async function salvarPagamentosColab() {
     console.error('[salvarPagamentosColab]', e); toast('❌ Erro: ' + e.code, true); setStatus('❌ ' + e.code, 'err');
   }
 }
+async function salvarAgenda() {
+  if (!currentUser) { toast('❌ Não autenticado', true); return; }
+  try { localStorage.setItem('caixalight_agenda_backup', JSON.stringify(agendaData)); } catch(_) {}
+  setStatus('Salvando agendamento...', 'loading');
+  try {
+    await setDoc(doc(db, ...AGENDA_DOC), { lista: agendaData, _updatedAt: serverTimestamp(), _updatedBy: currentUser.email }, { merge: true });
+    toast('✅ Agendamento salvo!'); setStatus('✅ Salvo', 'ok', 2000);
+  } catch(e) {
+    console.error('[salvarAgenda]', e); toast('❌ Erro: ' + e.code, true); setStatus('❌ ' + e.code, 'err');
+  }
+}
 
 function renderTudo() {
   renderPaises(); renderEmpresa(); renderRedes(); renderHorarios();
   renderColaboradores(); renderServicos(); renderPagamentos(); renderVendas();
-  renderClientes(); renderComissoes();
+  renderClientes(); renderComissoes(); renderAgenda();
 }
 
 function renderPaises() {
@@ -981,11 +1167,11 @@ window.adicionarColaborador = async function(e) {
   empresaData.colaboradores.push({ nome, comissoes });
   document.getElementById('colabNome').value = '';
   document.getElementById('colabComissoes').value = '';
-  renderColaboradores(); await salvarDados();
+  renderColaboradores(); renderAgenda(); await salvarDados();
 };
 window.removerColaborador = async function(i) {
   if (!confirm('Remover colaborador?')) return;
-  empresaData.colaboradores.splice(i, 1); renderColaboradores(); await salvarDados();
+  empresaData.colaboradores.splice(i, 1); renderColaboradores(); renderAgenda(); await salvarDados();
 };
 window.adicionarServico = async function(e) {
   if (e) e.preventDefault();
@@ -1050,6 +1236,9 @@ window.abrirMapa = function(app) {
     <a href="${finalUrl}" target="_blank" class="btn btn-save" style="text-decoration:none" onclick="fecharModal()">Abrir</a></div>`);
 };
 
+// ============================================================
+// VENDAS (ORIGINAL)
+// ============================================================
 function novaVendaVazia(data) {
   return { id: 'v_' + Date.now() + '_' + Math.random().toString(36).slice(2,8), data: data || hoje(), criadoEm: new Date().toISOString(), cliente: { nome: '', aniversario: '', telefone: '' }, itens: [] };
 }
@@ -1268,7 +1457,7 @@ window.finalizarVenda = async function() {
 };
 
 // ============================================================
-// CLIENTES
+// CLIENTES (ORIGINAL)
 // ============================================================
 function extrairClientes() {
   const mapa = new Map();
@@ -1341,20 +1530,14 @@ window.abrirFichaCliente = function(keyEncoded) {
   const cliente = clientes.find(c => (c.nome + '|' + c.telefone) === key);
   if (!cliente) { toast('Cliente não encontrado', true); return; }
 
-  // Coleta todos os serviços de todas as vendas do cliente
   const servicos = [];
   cliente.vendas.forEach(v => {
     v.itens.forEach(it => {
       const colab = empresaData.colaboradores[it.colabIndex];
       servicos.push({
-        data: v.data,
-        nome: it.nome,
-        tipo: it.tipo,
-        valor: it.valor,
-        pct: it.pct,
+        data: v.data, nome: it.nome, tipo: it.tipo, valor: it.valor, pct: it.pct,
         colabNome: colab ? colab.nome : '(removido)',
-        comissao: it.valor * it.pct / 100,
-        sinal: it.sinalPago || 0
+        comissao: it.valor * it.pct / 100, sinal: it.sinalPago || 0
       });
     });
   });
@@ -1378,7 +1561,6 @@ window.abrirFichaCliente = function(keyEncoded) {
       </div>
     </div>`).join('');
 
-  // Verifica se é aniversário hoje (mesmo dia e mês)
   const hojeStr = hoje();
   const ehAniversarioHoje = (() => {
     if (!cliente.aniversario) return false;
@@ -1387,7 +1569,6 @@ window.abrirFichaCliente = function(keyEncoded) {
     return mesAniv === mesHoje && diaAniv === diaHoje;
   })();
 
-  // Link WhatsApp de aniversário
   const temWhats = !!cliente.telefone;
   const telLimpo = limparTelefone(cliente.telefone);
   const nomeEmpresa = empresaData.nome || 'Caixa Light';
@@ -1430,14 +1611,13 @@ window.abrirFichaCliente = function(keyEncoded) {
 };
 
 // ============================================================
-// COMISSÕES
+// COMISSÕES (ORIGINAL)
 // ============================================================
 function calcularComissoesColaborador(colabIndex, dataIni, dataFim) {
   const colab = empresaData.colaboradores[colabIndex];
   if (!colab) return null;
   const servicosFeitos = [];
   let valorTotal = 0, valorComissao = 0, valorSinal = 0, valorFinal = 0;
-
   vendasData.forEach(v => {
     if (dataIni && (v.data || '') < dataIni) return;
     if (dataFim && (v.data || '') > dataFim) return;
@@ -1560,7 +1740,7 @@ function renderResumoComissoes(lista) {
 }
 
 // ============================================================
-// REGISTRAR PAGAMENTO COM ASSINATURA
+// PAGAMENTO COLABORADOR (ORIGINAL)
 // ============================================================
 window.abrirModalPagamento = function(colabIndex, ini, fim) {
   const dados = calcularComissoesColaborador(colabIndex, ini, fim);
@@ -1603,7 +1783,6 @@ function inicializarCanvasAssinatura() {
   sigCtx.lineWidth = 2.5; sigCtx.lineCap = 'round'; sigCtx.lineJoin = 'round';
   sigCtx.strokeStyle = '#0f172a';
   sigTemTraco = false; sigDesenhando = false;
-
   const getPos = (e) => {
     const r = sigCanvas.getBoundingClientRect();
     const clientX = e.touches ? e.touches[0].clientX : e.clientX;
@@ -1636,10 +1815,8 @@ window.confirmarPagamento = async function(colabIndex, ini, fim) {
     id: 'pag_' + Date.now() + '_' + Math.random().toString(36).slice(2,8),
     colabIndex, colabNome: colab.nome,
     periodo: { ini: ini || '', fim: fim || '' },
-    valorTotal: dados.valorTotal,
-    totalComissao: dados.valorComissao,
-    totalSinal: dados.valorSinal,
-    valorFinal: dados.valorFinal,
+    valorTotal: dados.valorTotal, totalComissao: dados.valorComissao,
+    totalSinal: dados.valorSinal, valorFinal: dados.valorFinal,
     servicos: dados.servicosFeitos.map(s => ({
       data: s.data, cliente: s.cliente, nome: s.nome, tipo: s.tipo,
       valor: s.valor, pct: s.pct, comissao: s.comissao, sinal: s.sinal, aReceber: s.aReceber
@@ -1649,21 +1826,18 @@ window.confirmarPagamento = async function(colabIndex, ini, fim) {
     registradoPor: currentUser?.email || ''
   };
   pagamentosColab.push(pagamento);
-  fecharModal();
-  renderComissoes();
-  await salvarPagamentosColab();
+  fecharModal(); renderComissoes(); await salvarPagamentosColab();
   toast('✅ Pagamento registrado com assinatura!');
 };
 window.estornarPagamento = async function(id) {
   if (!confirm('Estornar este pagamento? O colaborador voltará a ficar pendente.')) return;
   pagamentosColab = pagamentosColab.filter(p => p.id !== id);
-  renderComissoes();
-  await salvarPagamentosColab();
+  renderComissoes(); await salvarPagamentosColab();
   toast('↩️ Pagamento estornado');
 };
 
 // ============================================================
-// PDF
+// PDF (ORIGINAL)
 // ============================================================
 function gerarDadosPDF(colabIndex, ini, fim, pagamentoId) {
   const colab = empresaData.colaboradores[colabIndex];
@@ -1830,6 +2004,267 @@ window.baixarPDFComissao = async function(colabIndex, ini, fim, pagamentoId) {
 };
 
 // ============================================================
+// ============ AGENDA (NOVA) ==================================
+// ============================================================
+window.mudarDiaAgenda = function(delta) {
+  agendaDataAtual.setDate(agendaDataAtual.getDate() + delta);
+  renderAgenda();
+};
+window.irParaHojeAgenda = function() {
+  agendaDataAtual = new Date();
+  renderAgenda();
+};
+window.filtrarColabAgenda = function(idx) {
+  agendaColabFiltro = idx;
+  renderAgenda();
+};
+
+function renderAgenda() {
+  const grid = document.getElementById('agendaGrid');
+  const dataTxt = document.getElementById('agendaDataAtual');
+  const scroller = document.getElementById('colabsScroller');
+  if (!grid || !dataTxt || !scroller) return;
+
+  const hojeStr = hoje();
+  const dataISO = dataParaISO(agendaDataAtual);
+  dataTxt.textContent = formatarDataLonga(agendaDataAtual) + (dataISO === hojeStr ? ' (Hoje)' : '');
+
+  // Scroller de colaboradores
+  const colabs = empresaData.colaboradores || [];
+  let scrollerHTML = `<div class="colab-chip ${agendaColabFiltro === 'all' ? 'active' : ''}" onclick="filtrarColabAgenda('all')">
+    <div class="avatar all">👥</div>
+    <div class="nome">Todos</div>
+  </div>`;
+  colabs.forEach((c, i) => {
+    const cor = getCorColab(i);
+    scrollerHTML += `<div class="colab-chip ${agendaColabFiltro === i ? 'active' : ''}" onclick="filtrarColabAgenda(${i})">
+      <div class="avatar" style="background:${cor}">${(c.nome[0]||'?').toUpperCase()}</div>
+      <div class="nome">${esc(c.nome)}</div>
+    </div>`;
+  });
+  scroller.innerHTML = scrollerHTML;
+
+  // Colunas a exibir
+  let colunas = [];
+  if (agendaColabFiltro === 'all') {
+    colunas = colabs.map((c, i) => ({ colab: c, index: i, cor: getCorColab(i) }));
+  } else {
+    const idx = parseInt(agendaColabFiltro);
+    if (colabs[idx]) colunas = [{ colab: colabs[idx], index: idx, cor: getCorColab(idx) }];
+  }
+
+  if (colunas.length === 0) {
+    grid.className = 'agenda-grid';
+    grid.innerHTML = `<div class="agenda-empty-hint">Nenhum colaborador cadastrado. Vá em Colaboradores e adicione.</div>`;
+    return;
+  }
+
+  // Grade: horas 08:00 - 21:00 (14 slots de 1h)
+  const HORA_INI = 8;
+  const HORA_FIM = 21;
+  const numSlots = HORA_FIM - HORA_INI;
+  const gridCols = Math.min(colunas.length, 6);
+  grid.className = 'agenda-grid cols-' + gridCols;
+
+  // Coluna de horas
+  let hoursHTML = '<div class="agenda-hours">';
+  for (let h = HORA_INI; h < HORA_FIM; h++) {
+    hoursHTML += `<div class="agenda-hour-slot">${String(h).padStart(2,'0')}:00</div>`;
+  }
+  hoursHTML += '</div>';
+
+  // Colunas de cada colaborador
+  let colsHTML = '';
+  colunas.forEach(col => {
+    let colHTML = `<div class="agenda-col" data-colab="${col.index}">`;
+    for (let h = HORA_INI; h < HORA_FIM; h++) {
+      colHTML += `<div class="agenda-slot-bg" onclick="abrirNovoAgendamentoColab(${col.index}, '${dataISO}', ${h})"></div>`;
+    }
+    // Eventos desse colaborador no dia
+    const eventos = (agendaData || []).filter(ev => {
+      if (ev.data !== dataISO) return false;
+      // Compatibilidade: colaborador principal e possíveis serviços adicionais
+      if (ev.colabIndex === col.index) return true;
+      if (Array.isArray(ev.itensColab) && ev.itensColab.includes(col.index)) return true;
+      return false;
+    });
+    eventos.forEach(ev => {
+      const [hIni, mIni] = (ev.horaInicio || '08:00').split(':').map(Number);
+      const [hFim, mFim] = (ev.horaFim || '09:00').split(':').map(Number);
+      const startMin = (hIni - HORA_INI) * 60 + mIni;
+      const endMin = (hFim - HORA_INI) * 60 + mFim;
+      const top = (startMin / 60) * 60;
+      const height = Math.max(((endMin - startMin) / 60) * 60, 24);
+      const cor = getCorColab(ev.colabIndex !== undefined ? ev.colabIndex : col.index);
+      colHTML += `<div class="agenda-event" style="top:${top}px;height:${height}px;background:${cor}"
+        onclick="event.stopPropagation(); abrirDetalhesAgendamento('${ev.id}')">
+        <div class="ev-time">${ev.horaInicio} - ${ev.horaFim}</div>
+        <div class="ev-nome">${esc(ev.clienteNome || 'Cliente')}</div>
+        <div class="ev-servico">${esc(ev.servicoNome || '')}</div>
+        ${agendaColabFiltro === 'all' ? `<div class="ev-colab">${esc(col.colab.nome)}</div>` : ''}
+      </div>`;
+    });
+    colHTML += '</div>';
+    colsHTML += colHTML;
+  });
+
+  grid.innerHTML = hoursHTML + colsHTML;
+}
+
+window.abrirNovoAgendamentoColab = function(colabIndex, dataISO, hora) {
+  abrirNovoAgendamento({ colabIndex, data: dataISO, hora: String(hora).padStart(2,'0') + ':00' });
+};
+
+window.abrirNovoAgendamento = function(prefill) {
+  if (!empresaData.servicos || empresaData.servicos.length === 0) {
+    toast('Cadastre serviços primeiro (aba Serviços)', true);
+    return;
+  }
+  if (!empresaData.colaboradores || empresaData.colaboradores.length === 0) {
+    toast('Cadastre colaboradores primeiro (aba Colaboradores)', true);
+    return;
+  }
+  const p = prefill || {};
+  const dataISO = p.data || dataParaISO(agendaDataAtual);
+  const horaIni = p.hora || '09:00';
+  const [h] = horaIni.split(':').map(Number);
+  const horaFim = String(h + 1).padStart(2, '0') + ':00';
+  const colabIdx = p.colabIndex !== undefined ? p.colabIndex : 0;
+
+  mostrarModal(`
+    <h3>📅 Novo Agendamento</h3>
+    <div class="form-group"><label>Cliente</label><input id="agCliente" placeholder="Nome do cliente"></div>
+    <div class="form-group"><label>Telefone (WhatsApp)</label><input id="agTelefone" placeholder="+351 ..." inputmode="tel"></div>
+    <div class="form-row">
+      <div class="form-group"><label>Data</label><input type="date" id="agData" value="${dataISO}"></div>
+      <div class="form-group"><label>Colaborador</label>
+        <select id="agColab">
+          ${empresaData.colaboradores.map((c,i) => `<option value="${i}" ${i===colabIdx?'selected':''}>${esc(c.nome)}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Início</label><input type="time" id="agHoraIni" value="${horaIni}"></div>
+      <div class="form-group"><label>Fim</label><input type="time" id="agHoraFim" value="${horaFim}"></div>
+    </div>
+    <div class="form-group"><label>Serviço</label>
+      <select id="agServico">
+        ${empresaData.servicos.map((s,i) => `<option value="${i}">${esc(s.nome)} — ${fmtEuro(s.valor)}</option>`).join('')}
+      </select>
+    </div>
+    <div class="form-group"><label>Observações (opcional)</label><input id="agObs" placeholder="Ex: cliente preferiu cor X"></div>
+    <div class="modal-actions">
+      <button class="btn btn-cancel" onclick="fecharModal()">Cancelar</button>
+      <button class="btn btn-save" onclick="salvarNovoAgendamento()">💾 Agendar + Notificar WhatsApp</button>
+    </div>
+  `);
+};
+
+window.salvarNovoAgendamento = async function() {
+  const clienteNome = document.getElementById('agCliente').value.trim();
+  const telefone = document.getElementById('agTelefone').value.trim();
+  const data = document.getElementById('agData').value;
+  const colabIndex = parseInt(document.getElementById('agColab').value);
+  const horaInicio = document.getElementById('agHoraIni').value;
+  const horaFim = document.getElementById('agHoraFim').value;
+  const servicoIndex = parseInt(document.getElementById('agServico').value);
+  const obs = document.getElementById('agObs').value.trim();
+
+  if (!clienteNome) { toast('Informe o nome do cliente', true); return; }
+  if (!data) { toast('Informe a data', true); return; }
+  if (!horaInicio || !horaFim) { toast('Informe os horários', true); return; }
+  if (horaInicio >= horaFim) { toast('Fim deve ser depois do início', true); return; }
+
+  const servico = empresaData.servicos[servicoIndex];
+  const colab = empresaData.colaboradores[colabIndex];
+  const novo = {
+    id: 'ag_' + Date.now() + '_' + Math.random().toString(36).slice(2,8),
+    clienteNome, telefone, data, colabIndex,
+    horaInicio, horaFim,
+    servicoIndex, servicoNome: servico.nome, servicoValor: servico.valor,
+    obs, criadoEm: new Date().toISOString(),
+    notificacao24h: false, notificacaoCancel: false, notificacaoFalta: false
+  };
+  agendaData.push(novo);
+  fecharModal();
+  renderAgenda();
+  await salvarAgenda();
+
+  // WhatsApp imediato de confirmação de agendamento
+  if (telefone) {
+    const telLimpo = limparTelefone(telefone);
+    const nomeEmpresa = empresaData.nome || 'Caixa Light';
+    const msg = `Olá ${clienteNome}! Seu agendamento no *${nomeEmpresa}* está confirmado:\n\n📅 Data: ${fmtData(data)}\n⏰ Horário: ${horaInicio} - ${horaFim}\n✂️ Serviço: ${servico.nome}\n👤 Profissional: ${colab.nome}\n\nQualquer dúvida, estamos à disposição! 💖`;
+    const link = `https://wa.me/${telLimpo}?text=${encodeURIComponent(msg)}`;
+    setTimeout(() => { window.open(link, '_blank'); }, 300);
+  }
+};
+
+window.abrirDetalhesAgendamento = function(id) {
+  const ev = agendaData.find(a => a.id === id);
+  if (!ev) return;
+  const colab = empresaData.colaboradores[ev.colabIndex];
+  const telLimpo = limparTelefone(ev.telefone || '');
+  const nomeEmpresa = empresaData.nome || 'Caixa Light';
+  const msg24h = `Olá ${ev.clienteNome}! Lembrete: amanhã você tem agendamento no *${nomeEmpresa}*.\n\n📅 Data: ${fmtData(ev.data)}\n⏰ Horário: ${ev.horaInicio}\n✂️ Serviço: ${ev.servicoNome}\n\nAté amanhã! 💖`;
+  const msgCancel = `Olá ${ev.clienteNome}, infelizmente precisamos cancelar seu agendamento de ${fmtData(ev.data)} às ${ev.horaInicio} no *${nomeEmpresa}*. Entre em contato para reagendar. Obrigado! 🙏`;
+  const msgFalta = `Olá ${ev.clienteNome}, notamos sua ausência no agendamento de hoje (${ev.horaInicio}) no *${nomeEmpresa}*. Sentimos sua falta! Entre em contato para reagendar. 💖`;
+
+  mostrarModal(`
+    <h3>📅 Detalhes do Agendamento</h3>
+    <div class="split-preview">
+      <div class="linha"><span>Cliente</span><span>${esc(ev.clienteNome)}</span></div>
+      <div class="linha"><span>Telefone</span><span>${esc(ev.telefone || '—')}</span></div>
+      <div class="linha"><span>Data</span><span>${fmtData(ev.data)}</span></div>
+      <div class="linha"><span>Horário</span><span>${ev.horaInicio} - ${ev.horaFim}</span></div>
+      <div class="linha"><span>Serviço</span><span>${esc(ev.servicoNome)} — ${fmtEuro(ev.servicoValor)}</span></div>
+      <div class="linha"><span>Colaborador</span><span>${esc(colab ? colab.nome : '—')}</span></div>
+      ${ev.obs ? `<div class="linha"><span>Obs</span><span>${esc(ev.obs)}</span></div>` : ''}
+    </div>
+    <h3 style="font-size:13px;margin-top:16px">📱 Enviar WhatsApp</h3>
+    <div style="display:grid;gap:8px">
+      ${telLimpo ? `
+        <a href="https://wa.me/${telLimpo}?text=${encodeURIComponent(msg24h)}" target="_blank" class="btn btn-whatsapp" style="text-decoration:none;justify-content:flex-start">
+          ⏰ Lembrete 24h antes
+        </a>
+        <a href="https://wa.me/${telLimpo}?text=${encodeURIComponent(msgCancel)}" target="_blank" class="btn btn-warn" style="text-decoration:none;justify-content:flex-start">
+          ❌ Notificar Cancelamento
+        </a>
+        <a href="https://wa.me/${telLimpo}?text=${encodeURIComponent(msgFalta)}" target="_blank" class="btn btn-del" style="text-decoration:none;justify-content:flex-start">
+          ⚠️ Notificar Falta
+        </a>
+      ` : '<p style="color:var(--text-dim);font-size:13px">Cliente sem telefone cadastrado — não é possível enviar WhatsApp.</p>'}
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-del" onclick="apagarAgendamento('${ev.id}')">🗑️ Apagar</button>
+      <button class="btn btn-cancel" onclick="fecharModal()">Fechar</button>
+    </div>
+  `);
+};
+
+window.apagarAgendamento = async function(id) {
+  if (!confirm('Apagar este agendamento?')) return;
+  agendaData = agendaData.filter(a => a.id !== id);
+  fecharModal();
+  renderAgenda();
+  await salvarAgenda();
+  toast('🗑️ Agendamento apagado');
+};
+
+// Verificação de notificações automáticas (ex: ao carregar)
+function verificarNotificacoesAgenda() {
+  const amanha = new Date();
+  amanha.setDate(amanha.getDate() + 1);
+  const amanhaISO = dataParaISO(amanha);
+  const pendentes = (agendaData || []).filter(ev => ev.data === amanhaISO && !ev.notificacao24h && ev.telefone);
+  if (pendentes.length > 0) {
+    setTimeout(() => {
+      toast(`⏰ ${pendentes.length} cliente(s) com agendamento amanhã. Lembrete 24h disponível!`, false);
+    }, 1500);
+  }
+}
+
+// ============================================================
 // NAV / MODAL / TOAST
 // ============================================================
 window.abrirAba = function(nome, btn) {
@@ -1837,9 +2272,11 @@ window.abrirAba = function(nome, btn) {
   document.querySelectorAll('.nav-tab, .nav-mobile-btn').forEach(t => t.classList.remove('active'));
   document.getElementById('section-'+nome).classList.add('active');
   document.querySelectorAll(`.nav-tab[data-section="${nome}"], .nav-mobile-btn[data-section="${nome}"]`).forEach(b => b.classList.add('active'));
+  document.getElementById('agendaFab').style.display = nome === 'agenda' ? 'flex' : 'none';
   if (nome === 'vendas') renderVendas();
   if (nome === 'clientes') renderClientes();
   if (nome === 'comissoes') renderComissoes();
+  if (nome === 'agenda') renderAgenda();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 };
 window.mostrarModal = function(html) {
