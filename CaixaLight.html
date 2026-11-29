@@ -167,6 +167,8 @@
   .btn-del:hover { background: rgba(248,113,113,0.28); }
   .btn-cancel { background: rgba(120,140,180,0.14); color: var(--text-dim); border: 1px solid rgba(120,140,180,0.20); }
   .btn-cancel:hover { background: rgba(120,140,180,0.22); color: var(--text); }
+  .btn-whatsapp { background: linear-gradient(135deg, #25d366, #128c7e); color: white; box-shadow: 0 8px 24px rgba(37,211,102,0.35); }
+  .btn-whatsapp:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(37,211,102,0.5); }
   .item-row { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; background: rgba(5, 7, 13, 0.5); border: 1px solid rgba(120,180,255,0.10); border-radius: var(--radius-md); margin-bottom: 10px; gap: 12px; transition: border-color 0.2s, transform 0.2s; }
   .item-row:hover { border-color: rgba(120,180,255,0.24); transform: translateX(2px); }
   .item-row .info { flex: 1; min-width: 0; }
@@ -224,8 +226,10 @@
   .servico-check .serv-valor { color: var(--success); font-weight: 800; font-size: 13px; }
   .empty-state { text-align: center; padding: 50px 20px; color: var(--text-mute); font-size: 14px; }
   .empty-state .icon { font-size: 46px; margin-bottom: 12px; opacity: 0.5; }
-  .filtros { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
-  .filtros input, .filtros select { padding: 11px 14px; border-radius: var(--radius-md); border: 1px solid rgba(120,180,255,0.14); background: rgba(5, 7, 13, 0.55); color: var(--text); font-size: 13px; flex: 1; min-width: 130px; }
+  .filtros { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; align-items: flex-end; }
+  .filtros .filtro-item { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 140px; }
+  .filtros .filtro-item label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); font-weight: 700; padding-left: 4px; }
+  .filtros input, .filtros select { padding: 11px 14px; border-radius: var(--radius-md); border: 1px solid rgba(120,180,255,0.14); background: rgba(5, 7, 13, 0.55); color: var(--text); font-size: 13px; width: 100%; }
   .logo-preview { max-width: 130px; max-height: 130px; border-radius: var(--radius-md); margin-top: 12px; border: 1px solid rgba(120,180,255,0.20); object-fit: cover; box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
   .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(2, 4, 8, 0.7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 200; align-items: center; justify-content: center; padding: 16px; animation: fadeIn 0.2s; }
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -255,22 +259,9 @@
   .splash-text { font-size: 22px; font-weight: 800; background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 0.04em; }
   .splash-ring { width: 44px; height: 44px; border: 3px solid rgba(79,195,247,0.16); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.9s linear infinite; margin-top: 8px; }
 
-  /* ===== NOVOS ESTILOS: CLIENTES E COMISSÕES ===== */
-  .cliente-card {
-    padding: 18px; background: rgba(5, 7, 13, 0.55);
-    border: 1px solid rgba(120,180,255,0.12); border-radius: var(--radius-md);
-    margin-bottom: 12px; display: flex; align-items: center; gap: 14px;
-    transition: all 0.22s; cursor: pointer;
-  }
+  .cliente-card { padding: 18px; background: rgba(5, 7, 13, 0.55); border: 1px solid rgba(120,180,255,0.12); border-radius: var(--radius-md); margin-bottom: 12px; display: flex; align-items: center; gap: 14px; transition: all 0.22s; cursor: pointer; }
   .cliente-card:hover { border-color: var(--primary); transform: translateX(2px); background: rgba(79,195,247,0.06); }
-  .cliente-avatar {
-    width: 52px; height: 52px; border-radius: 50%;
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 800; font-size: 20px; color: #041018;
-    background: linear-gradient(135deg, var(--primary), var(--accent));
-    flex-shrink: 0;
-    box-shadow: 0 4px 16px rgba(79,195,247,0.32);
-  }
+  .cliente-avatar { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; color: #041018; background: linear-gradient(135deg, var(--primary), var(--accent)); flex-shrink: 0; box-shadow: 0 4px 16px rgba(79,195,247,0.32); }
   .cliente-info { flex: 1; min-width: 0; }
   .cliente-info strong { display: block; color: var(--text); font-size: 15px; margin-bottom: 4px; }
   .cliente-info small { display: block; color: var(--text-dim); font-size: 12px; }
@@ -282,28 +273,17 @@
   .search-box input:focus { outline: none; border-color: var(--primary); background: rgba(5, 7, 13, 0.85); box-shadow: 0 0 0 4px rgba(79,195,247,0.10); }
   .search-box::before { content: '🔍'; position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-size: 18px; opacity: 0.6; pointer-events: none; }
 
-  /* COMISSÕES */
-  .comissao-filter { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
-  .comissao-filter input, .comissao-filter select { padding: 11px 14px; border-radius: var(--radius-md); border: 1px solid rgba(120,180,255,0.14); background: rgba(5, 7, 13, 0.55); color: var(--text); font-size: 13px; flex: 1; min-width: 140px; }
-  .colab-comissao-card {
-    padding: 22px; background: rgba(5, 7, 13, 0.55);
-    border: 1px solid rgba(120,180,255,0.14); border-radius: var(--radius-lg);
-    margin-bottom: 16px; transition: all 0.22s;
-  }
+  .comissao-filter { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; align-items: flex-end; }
+  .comissao-filter .filtro-item { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 140px; }
+  .comissao-filter .filtro-item label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); font-weight: 700; padding-left: 4px; }
+  .comissao-filter input, .comissao-filter select { padding: 11px 14px; border-radius: var(--radius-md); border: 1px solid rgba(120,180,255,0.14); background: rgba(5, 7, 13, 0.55); color: var(--text); font-size: 13px; width: 100%; }
+  .colab-comissao-card { padding: 22px; background: rgba(5, 7, 13, 0.55); border: 1px solid rgba(120,180,255,0.14); border-radius: var(--radius-lg); margin-bottom: 16px; transition: all 0.22s; }
   .colab-comissao-card.pago { border-color: rgba(52,211,153,0.4); background: rgba(52,211,153,0.05); }
-  .colab-comissao-header {
-    display: flex; justify-content: space-between; align-items: center;
-    gap: 12px; margin-bottom: 16px; flex-wrap: wrap;
-    padding-bottom: 14px; border-bottom: 1px solid rgba(120,180,255,0.12);
-  }
+  .colab-comissao-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid rgba(120,180,255,0.12); }
   .colab-comissao-header .nome { font-weight: 800; font-size: 17px; color: var(--text); }
   .colab-comissao-header .nome small { display: block; color: var(--text-dim); font-size: 12px; margin-top: 2px; font-weight: 500; }
   .comissao-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 14px; }
-  .comissao-stat {
-    padding: 12px 14px; border-radius: var(--radius-sm);
-    background: rgba(10, 14, 26, 0.6);
-    border: 1px solid rgba(120,180,255,0.10);
-  }
+  .comissao-stat { padding: 12px 14px; border-radius: var(--radius-sm); background: rgba(10, 14, 26, 0.6); border: 1px solid rgba(120,180,255,0.10); }
   .comissao-stat .label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); font-weight: 700; margin-bottom: 4px; }
   .comissao-stat .value { font-size: 15px; font-weight: 800; color: var(--text); }
   .comissao-stat .value.verde { color: var(--success); }
@@ -311,32 +291,51 @@
   .comissao-stat .value.azul { color: var(--primary); }
   .comissao-stat .value.vermelho { color: var(--danger); }
   .servicos-feitos-list { max-height: 200px; overflow-y: auto; margin-bottom: 12px; }
-  .servico-feito-item {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 8px 12px; background: rgba(10, 14, 26, 0.5);
-    border-radius: 8px; margin-bottom: 6px; font-size: 12px;
-    gap: 8px;
-  }
+  .servico-feito-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: rgba(10, 14, 26, 0.5); border-radius: 8px; margin-bottom: 6px; font-size: 12px; gap: 8px; }
   .servico-feito-item .nome-serv { flex: 1; color: var(--text); font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .servico-feito-item .valor-serv { color: var(--text-dim); font-size: 11px; white-space: nowrap; }
   .servico-feito-item .data-serv { color: var(--text-mute); font-size: 10px; white-space: nowrap; }
   .comissao-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
   .comissao-actions .btn { padding: 10px 16px; font-size: 12px; flex: 1; min-width: 120px; }
-  .assinatura-preview {
-    margin-top: 14px; padding: 14px;
-    background: rgba(52,211,153,0.08); border: 1px solid rgba(52,211,153,0.3);
-    border-radius: var(--radius-sm); font-size: 12px; color: var(--success);
-    font-weight: 700; text-align: center;
-  }
+  .assinatura-preview { margin-top: 14px; padding: 14px; background: rgba(52,211,153,0.08); border: 1px solid rgba(52,211,153,0.3); border-radius: var(--radius-sm); font-size: 12px; color: var(--success); font-weight: 700; text-align: center; }
   .assinatura-preview small { display: block; color: var(--text-dim); font-size: 10px; margin-top: 4px; font-weight: 500; }
-  .sig-canvas {
-    width: 100%; height: 180px;
-    background: #f8fafc; border-radius: var(--radius-md);
-    border: 2px dashed rgba(120,180,255,0.4);
-    cursor: crosshair; touch-action: none;
-    display: block; margin: 12px 0;
-  }
+  .sig-canvas { width: 100%; height: 180px; background: #f8fafc; border-radius: var(--radius-md); border: 2px dashed rgba(120,180,255,0.4); cursor: crosshair; touch-action: none; display: block; margin: 12px 0; }
   .sig-tip { font-size: 11px; color: var(--text-dim); text-align: center; margin-bottom: 10px; }
+
+  /* Ficha completa do cliente */
+  .ficha-cliente-header {
+    display: flex; align-items: center; gap: 16px;
+    padding: 20px; background: linear-gradient(135deg, rgba(79,195,247,0.12), rgba(167,139,250,0.10));
+    border-radius: var(--radius-lg); margin-bottom: 18px;
+    border: 1px solid rgba(120,180,255,0.20);
+  }
+  .ficha-cliente-header .avatar-grande {
+    width: 72px; height: 72px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 28px; color: #041018;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    flex-shrink: 0; box-shadow: 0 6px 24px rgba(79,195,247,0.4);
+  }
+  .ficha-cliente-header .ficha-info { flex: 1; min-width: 0; }
+  .ficha-cliente-header .ficha-info h3 { color: var(--text); font-size: 18px; margin-bottom: 6px; }
+  .ficha-cliente-header .ficha-info small { display: block; color: var(--text-dim); font-size: 12px; margin-bottom: 2px; }
+  .ficha-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; margin-bottom: 18px; }
+  .ficha-stat { padding: 14px; background: rgba(5, 7, 13, 0.6); border-radius: var(--radius-md); border: 1px solid rgba(120,180,255,0.10); text-align: center; }
+  .ficha-stat .label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); font-weight: 700; margin-bottom: 6px; }
+  .ficha-stat .value { font-size: 18px; font-weight: 800; color: var(--text); }
+  .ficha-stat .value.verde { color: var(--success); }
+  .ficha-stat .value.azul { color: var(--primary); }
+  .historico-servicos { max-height: 340px; overflow-y: auto; padding-right: 4px; }
+  .historico-item {
+    padding: 14px; background: rgba(5, 7, 13, 0.55); border: 1px solid rgba(120,180,255,0.10);
+    border-radius: var(--radius-md); margin-bottom: 10px;
+  }
+  .historico-item .historico-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+  .historico-item .hist-data { font-size: 11px; color: var(--text-mute); font-weight: 700; }
+  .historico-item .hist-valor { font-size: 15px; font-weight: 800; color: var(--success); }
+  .historico-item .hist-servico { font-size: 13px; color: var(--text); font-weight: 600; margin-bottom: 4px; }
+  .historico-item .hist-colab { font-size: 12px; color: var(--text-dim); }
+  .historico-item .hist-colab strong { color: var(--primary); }
 
   @media (max-width: 1024px) { .content { padding: 8px 18px 40px; } .nav-desktop { padding: 14px 18px; } }
   @media (max-width: 768px) {
@@ -364,10 +363,12 @@
     .venda-actions .btn { flex: 1; }
     .status-bar { bottom: calc(88px + var(--safe-bottom)); }
     .toast { bottom: calc(88px + var(--safe-bottom)); }
-    .filtros input, .filtros select { min-width: 100%; flex: 100%; }
+    .filtros .filtro-item, .comissao-filter .filtro-item { min-width: 100%; flex: 100%; }
     .modal-actions { flex-direction: column-reverse; }
     .modal-actions .btn { width: 100%; }
     .comissao-actions .btn { min-width: 100%; }
+    .ficha-cliente-header { flex-direction: column; text-align: center; }
+    .ficha-cliente-header .ficha-info { text-align: center; }
   }
   @media (max-width: 380px) { .content { padding: 10px 10px calc(96px + var(--safe-bottom)); } .card { padding: 16px 12px; } .payment-grid { grid-template-columns: 1fr; } .app-logo .txt { font-size: 14px; } }
   @media (min-width: 1100px) { .section#section-vendas .venda-actions .btn { padding: 14px 26px; } .card { padding: 30px; } }
@@ -436,6 +437,16 @@
           <div class="form-group"><label>WhatsApp</label><div style="display:flex; gap:8px"><select id="empWaPais" style="width:130px"></select><input id="empWa" placeholder="Número" style="flex:1"></div></div>
         </div>
       </div>
+      <div class="card">
+        <h2><span>🎂</span> Mensagem de Aniversário (WhatsApp)</h2>
+        <p style="color:var(--text-dim); font-size:12px; margin-bottom:14px">
+          Esta mensagem será enviada aos clientes aniversariantes. Use <strong style="color:var(--primary)">{nome}</strong> para o nome do cliente e <strong style="color:var(--primary)">{empresa}</strong> para o nome da empresa.
+        </p>
+        <div class="form-group">
+          <label>Mensagem</label>
+          <textarea id="empMsgAniversario" rows="5" placeholder="Olá {nome}! 🎉 A equipe do {empresa} deseja um feliz aniversário! Venha comemorar conosco e ganhe um presente especial. 🎁"></textarea>
+        </div>
+      </div>
       <div class="card"><h2><span>🔗</span> Redes Sociais</h2><div id="socialList"></div></div>
       <div class="card">
         <h2><span>📍</span> Endereço</h2>
@@ -499,9 +510,18 @@
           </div>
         </div>
         <div class="filtros">
-          <input type="date" id="filtroDataIni" onchange="renderVendas()">
-          <input type="date" id="filtroDataFim" onchange="renderVendas()">
-          <input type="text" id="filtroCliente" placeholder="Buscar cliente..." oninput="renderVendas()">
+          <div class="filtro-item">
+            <label>📅 Filtrar a partir de</label>
+            <input type="date" id="filtroDataIni" onchange="renderVendas()">
+          </div>
+          <div class="filtro-item">
+            <label>📅 Filtrar até</label>
+            <input type="date" id="filtroDataFim" onchange="renderVendas()">
+          </div>
+          <div class="filtro-item" style="flex:2">
+            <label>👤 Buscar por cliente</label>
+            <input type="text" id="filtroCliente" placeholder="Nome do cliente..." oninput="renderVendas()">
+          </div>
           <button class="btn btn-cancel" onclick="limparFiltros()">Limpar</button>
         </div>
         <div id="vendasList"></div>
@@ -509,7 +529,7 @@
       <div class="card"><h2><span>📈</span> Resumo do Período</h2><div id="resumoVendas"></div></div>
     </div>
 
-    <!-- ============ CLIENTES (NOVA) ============ -->
+    <!-- CLIENTES -->
     <div class="section" id="section-clientes">
       <div class="card">
         <h2><span>👤</span> Clientes</h2>
@@ -524,18 +544,27 @@
       </div>
     </div>
 
-    <!-- ============ COMISSÕES (NOVA) ============ -->
+    <!-- COMISSÕES -->
     <div class="section" id="section-comissoes">
       <div class="card">
         <h2><span>💸</span> Comissões por Colaborador</h2>
         <div class="comissao-filter">
-          <input type="date" id="comIni" onchange="renderComissoes()" title="Data inicial">
-          <input type="date" id="comFim" onchange="renderComissoes()" title="Data final">
-          <select id="comStatus" onchange="renderComissoes()">
-            <option value="todos">Todos os status</option>
-            <option value="pendente">Pendentes</option>
-            <option value="pago">Pagos</option>
-          </select>
+          <div class="filtro-item">
+            <label>📅 Comissões a partir de</label>
+            <input type="date" id="comIni" onchange="renderComissoes()">
+          </div>
+          <div class="filtro-item">
+            <label>📅 Comissões até</label>
+            <input type="date" id="comFim" onchange="renderComissoes()">
+          </div>
+          <div class="filtro-item">
+            <label>📊 Status do Pagamento</label>
+            <select id="comStatus" onchange="renderComissoes()">
+              <option value="todos">Todos os status</option>
+              <option value="pendente">Pendentes</option>
+              <option value="pago">Pagos</option>
+            </select>
+          </div>
           <button class="btn btn-cancel" onclick="limparFiltrosComissoes()">Limpar</button>
         </div>
         <div id="comissoesList"></div>
@@ -595,6 +624,7 @@ const PAGAMENTOS_DOC = ['caixalight', 'pagamentos_colaboradores'];
 let currentUser = null;
 let empresaData = {
   nome: '', logo: '', telPais: '+351', tel: '', waPais: '+351', wa: '',
+  msgAniversario: '',
   redes: {
     instagram: { user: '', ativo: true }, facebook: { user: '', ativo: true },
     tiktok: { user: '', ativo: true }, youtube: { user: '', ativo: true },
@@ -604,7 +634,7 @@ let empresaData = {
   pagamentos: { dinheiro: true, mbway: true, taptopay: true, finalizacao: true, qrcode: true, resgatar: true, dividir: true }
 };
 let vendasData = [];
-let pagamentosColab = []; // {id, colabNome, colabIndex, periodo:{ini,fim}, valorTotal, totalComissao, totalSinal, valorFinal, servicos:[], assinatura, dataPagamento, registradoPor}
+let pagamentosColab = [];
 let vendaEmEdicao = null;
 
 const DIAS = ['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
@@ -635,6 +665,7 @@ function fmtData(iso) { if (!iso) return ''; const [a,m,d] = iso.split('-'); ret
 function fmtEuro(v) { return '€' + Number(v||0).toFixed(2); }
 function esc(s) { return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function isMobile() { return window.innerWidth <= 768; }
+function limparTelefone(t) { return String(t||'').replace(/\D/g,''); }
 
 function criarBolhas() {
   const num = isMobile() ? 6 : 12;
@@ -830,6 +861,8 @@ function renderEmpresa() {
   document.getElementById('empTel').value = empresaData.tel || '';
   document.getElementById('empWa').value = empresaData.wa || '';
   document.getElementById('empMapLink').value = empresaData.mapLink || '';
+  const msgEl = document.getElementById('empMsgAniversario');
+  if (msgEl) msgEl.value = empresaData.msgAniversario || '';
   const img = document.getElementById('logoPreview');
   if (empresaData.logo) { img.src = empresaData.logo; img.style.display = 'block'; } else { img.style.display = 'none'; }
 }
@@ -907,6 +940,7 @@ window.salvarEmpresa = async function(e) {
   empresaData.waPais = document.getElementById('empWaPais').value;
   empresaData.wa = document.getElementById('empWa').value.trim();
   empresaData.mapLink = document.getElementById('empMapLink').value.trim();
+  empresaData.msgAniversario = document.getElementById('empMsgAniversario').value;
   const logoUrl = document.getElementById('empLogoUrl').value.trim();
   if (logoUrl) empresaData.logo = logoUrl;
   for (const key of Object.keys(REDES_CONFIG)) {
@@ -1234,7 +1268,7 @@ window.finalizarVenda = async function() {
 };
 
 // ============================================================
-// ============ CLIENTES (NOVA) ==============================
+// CLIENTES
 // ============================================================
 function extrairClientes() {
   const mapa = new Map();
@@ -1244,7 +1278,7 @@ function extrairClientes() {
     const tel = (v.cliente?.telefone || '').trim();
     const key = (nome + '|' + tel).toLowerCase();
     if (!mapa.has(key)) {
-      mapa.set(key, { nome, telefone: tel, aniversario: v.cliente?.aniversario || '', totalGasto: 0, numCompras: 0, ultimaVisita: '' });
+      mapa.set(key, { nome, telefone: tel, aniversario: v.cliente?.aniversario || '', totalGasto: 0, numCompras: 0, ultimaVisita: '', vendas: [] });
     }
     const c = mapa.get(key);
     const total = v.itens.reduce((s, it) => s + it.valor, 0);
@@ -1252,6 +1286,7 @@ function extrairClientes() {
     c.numCompras += 1;
     if (!c.ultimaVisita || v.data > c.ultimaVisita) c.ultimaVisita = v.data;
     if (v.cliente?.aniversario && !c.aniversario) c.aniversario = v.cliente.aniversario;
+    c.vendas.push(v);
   });
   return Array.from(mapa.values()).sort((a,b) => b.totalGasto - a.totalGasto);
 }
@@ -1270,9 +1305,10 @@ window.renderClientes = function() {
     container.innerHTML = `<div class="empty-state"><div class="icon">👤</div>
       Nenhum cliente${busca?' encontrado com essa busca':''}.<br><small>Clientes aparecem automaticamente ao registrar vendas.</small></div>`;
   } else {
-    container.innerHTML = clientes.map(c => {
+    container.innerHTML = clientes.map((c, idx) => {
       const inicial = (c.nome[0] || '?').toUpperCase();
-      return `<div class="cliente-card">
+      const key = encodeURIComponent(c.nome + '|' + c.telefone);
+      return `<div class="cliente-card" onclick="abrirFichaCliente('${key}')">
         <div class="cliente-avatar">${inicial}</div>
         <div class="cliente-info">
           <strong>${esc(c.nome)}</strong>
@@ -1299,8 +1335,102 @@ window.renderClientes = function() {
   }
 };
 
+window.abrirFichaCliente = function(keyEncoded) {
+  const key = decodeURIComponent(keyEncoded);
+  const clientes = extrairClientes();
+  const cliente = clientes.find(c => (c.nome + '|' + c.telefone) === key);
+  if (!cliente) { toast('Cliente não encontrado', true); return; }
+
+  // Coleta todos os serviços de todas as vendas do cliente
+  const servicos = [];
+  cliente.vendas.forEach(v => {
+    v.itens.forEach(it => {
+      const colab = empresaData.colaboradores[it.colabIndex];
+      servicos.push({
+        data: v.data,
+        nome: it.nome,
+        tipo: it.tipo,
+        valor: it.valor,
+        pct: it.pct,
+        colabNome: colab ? colab.nome : '(removido)',
+        comissao: it.valor * it.pct / 100,
+        sinal: it.sinalPago || 0
+      });
+    });
+  });
+  servicos.sort((a,b) => (b.data||'').localeCompare(a.data||''));
+
+  const totalServicos = servicos.filter(s => s.tipo==='servico').reduce((s,x) => s+x.valor, 0);
+  const totalProdutos = servicos.filter(s => s.tipo==='produto').reduce((s,x) => s+x.valor, 0);
+  const totalGasto = totalServicos + totalProdutos;
+
+  const servicosHTML = servicos.map(s => `
+    <div class="historico-item">
+      <div class="historico-top">
+        <div>
+          <div class="hist-servico">${s.tipo==='servico'?'✂️':'📦'} ${esc(s.nome)}</div>
+          <div class="hist-colab">Feito por: <strong>${esc(s.colabNome)}</strong> (${s.pct}%)</div>
+        </div>
+        <div style="text-align:right">
+          <div class="hist-valor">${fmtEuro(s.valor)}</div>
+          <div class="hist-data">${fmtData(s.data)}</div>
+        </div>
+      </div>
+    </div>`).join('');
+
+  // Verifica se é aniversário hoje (mesmo dia e mês)
+  const hojeStr = hoje();
+  const ehAniversarioHoje = (() => {
+    if (!cliente.aniversario) return false;
+    const [, mesAniv, diaAniv] = cliente.aniversario.split('-');
+    const [, mesHoje, diaHoje] = hojeStr.split('-');
+    return mesAniv === mesHoje && diaAniv === diaHoje;
+  })();
+
+  // Link WhatsApp de aniversário
+  const temWhats = !!cliente.telefone;
+  const telLimpo = limparTelefone(cliente.telefone);
+  const nomeEmpresa = empresaData.nome || 'Caixa Light';
+  const msgTemplate = empresaData.msgAniversario || `Olá {nome}! 🎉 A equipe do {empresa} deseja um feliz aniversário! Venha comemorar conosco e ganhe um presente especial. 🎁`;
+  const msgFinal = msgTemplate.replace(/\{nome\}/g, cliente.nome).replace(/\{empresa\}/g, nomeEmpresa);
+  const whatsLink = temWhats ? `https://wa.me/${telLimpo}?text=${encodeURIComponent(msgFinal)}` : '';
+
+  mostrarModal(`
+    <div class="ficha-cliente-header">
+      <div class="avatar-grande">${(cliente.nome[0]||'?').toUpperCase()}</div>
+      <div class="ficha-info">
+        <h3>${esc(cliente.nome)}</h3>
+        ${cliente.telefone ? `<small>📞 ${esc(cliente.telefone)}</small>` : '<small>Sem telefone</small>'}
+        ${cliente.aniversario ? `<small>🎂 Aniversário: ${fmtData(cliente.aniversario)}${ehAniversarioHoje?' — 🎉 É HOJE!':''}</small>` : ''}
+        ${cliente.ultimaVisita ? `<small>🕐 Última visita: ${fmtData(cliente.ultimaVisita)}</small>` : ''}
+      </div>
+    </div>
+
+    <div class="ficha-stats">
+      <div class="ficha-stat"><div class="label">Visitas</div><div class="value">${cliente.numCompras}</div></div>
+      <div class="ficha-stat"><div class="label">Serviços</div><div class="value">${servicos.filter(s=>s.tipo==='servico').length}</div></div>
+      <div class="ficha-stat"><div class="label">Total Gasto</div><div class="value verde">${fmtEuro(totalGasto)}</div></div>
+      <div class="ficha-stat"><div class="label">Média/Visita</div><div class="value azul">${fmtEuro(cliente.numCompras > 0 ? totalGasto/cliente.numCompras : 0)}</div></div>
+    </div>
+
+    ${ehAniversarioHoje ? `<div style="text-align:center;padding:14px;background:rgba(251,191,36,0.15);border:1px solid rgba(251,191,36,0.4);border-radius:var(--radius-md);margin-bottom:14px;color:var(--warning);font-weight:800">
+      🎉 Hoje é o aniversário de ${esc(cliente.nome)}! Envie uma mensagem!
+    </div>` : ''}
+
+    <h3 style="font-size:14px;margin-top:14px">📋 Histórico de Serviços (${servicos.length})</h3>
+    <div class="historico-servicos">
+      ${servicos.length === 0 ? '<p style="color:var(--text-dim);text-align:center;padding:20px">Nenhum serviço registrado.</p>' : servicosHTML}
+    </div>
+
+    <div class="modal-actions" style="margin-top:20px">
+      <button class="btn btn-cancel" onclick="fecharModal()">Fechar</button>
+      ${temWhats ? `<a href="${whatsLink}" target="_blank" class="btn btn-whatsapp" style="text-decoration:none">📱 Enviar Aniversário</a>` : `<button class="btn btn-cancel" disabled style="opacity:0.5;cursor:not-allowed" title="Cliente sem telefone cadastrado">📱 Sem telefone</button>`}
+    </div>
+  `);
+};
+
 // ============================================================
-// ============ COMISSÕES (NOVA) =============================
+// COMISSÕES
 // ============================================================
 function calcularComissoesColaborador(colabIndex, dataIni, dataFim) {
   const colab = empresaData.colaboradores[colabIndex];
@@ -1317,16 +1447,9 @@ function calcularComissoesColaborador(colabIndex, dataIni, dataFim) {
       const sinal = it.sinalPago || 0;
       const aReceber = comissao - sinal;
       servicosFeitos.push({
-        vendaId: v.id,
-        data: v.data,
-        cliente: v.cliente?.nome || '',
-        nome: it.nome,
-        tipo: it.tipo,
-        valor: it.valor,
-        pct: it.pct,
-        comissao,
-        sinal,
-        aReceber
+        vendaId: v.id, data: v.data, cliente: v.cliente?.nome || '',
+        nome: it.nome, tipo: it.tipo, valor: it.valor, pct: it.pct,
+        comissao, sinal, aReceber
       });
       valorTotal += it.valor;
       valorComissao += comissao;
@@ -1334,7 +1457,6 @@ function calcularComissoesColaborador(colabIndex, dataIni, dataFim) {
       valorFinal += aReceber;
     });
   });
-
   servicosFeitos.sort((a,b) => (b.data||'').localeCompare(a.data||''));
   return { colab, colabIndex, servicosFeitos, valorTotal, valorComissao, valorSinal, valorFinal };
 }
@@ -1365,13 +1487,9 @@ window.renderComissoes = function() {
         <div class="colab-comissao-header"><div class="nome">${esc(c.nome)}<small>Sem serviços no período</small></div></div>
       </div>`;
     }
-
-    // Verifica se já foi pago no período
     const pagamentoExistente = pagamentosColab.find(p =>
-      p.colabIndex === i &&
-      p.periodo && p.periodo.ini === ini && p.periodo.fim === fim
+      p.colabIndex === i && p.periodo && p.periodo.ini === ini && p.periodo.fim === fim
     );
-
     const isPago = !!pagamentoExistente;
     if (statusFiltro === 'pendente' && isPago) return '';
     if (statusFiltro === 'pago' && !isPago) return '';
@@ -1404,7 +1522,6 @@ window.renderComissoes = function() {
       ${isPago ? `
         <div class="assinatura-preview">
           ✅ Pago em ${fmtData(pagamentoExistente.dataPagamento?.split('T')[0] || '')}
-          ${pagamentoExistente.assinatura ? '<br><small>Assinado digitalmente</small>' : ''}
           ${pagamentoExistente.assinaturaImg ? `<img src="${pagamentoExistente.assinaturaImg}" style="max-width:100%;height:auto;margin-top:8px;border-radius:6px;background:#f8fafc;padding:4px" alt="Assinatura">` : ''}
         </div>
         <div class="comissao-actions">
@@ -1455,7 +1572,7 @@ window.abrirModalPagamento = function(colabIndex, ini, fim) {
     <div class="split-preview">
       <div class="linha"><span>Serviços feitos</span><span>${dados.servicosFeitos.length}</span></div>
       <div class="linha"><span>Valor total dos serviços</span><span>${fmtEuro(dados.valorTotal)}</span></div>
-      <div class="linha"><span>Comissão (${dados.valorComissao > 0 ? 'bruta' : '—'})</span><span class="azul">${fmtEuro(dados.valorComissao)}</span></div>
+      <div class="linha"><span>Comissão bruta</span><span class="azul">${fmtEuro(dados.valorComissao)}</span></div>
       <div class="linha"><span>Sinal já pago</span><span class="amarelo">- ${fmtEuro(dados.valorSinal)}</span></div>
       <div class="linha total"><span>Valor final a pagar</span><span class="verde">${fmtEuro(dados.valorFinal)}</span></div>
     </div>
@@ -1483,12 +1600,9 @@ function inicializarCanvasAssinatura() {
   sigCanvas.height = rect.height * ratio;
   sigCtx = sigCanvas.getContext('2d');
   sigCtx.scale(ratio, ratio);
-  sigCtx.lineWidth = 2.5;
-  sigCtx.lineCap = 'round';
-  sigCtx.lineJoin = 'round';
+  sigCtx.lineWidth = 2.5; sigCtx.lineCap = 'round'; sigCtx.lineJoin = 'round';
   sigCtx.strokeStyle = '#0f172a';
-  sigTemTraco = false;
-  sigDesenhando = false;
+  sigTemTraco = false; sigDesenhando = false;
 
   const getPos = (e) => {
     const r = sigCanvas.getBoundingClientRect();
@@ -1496,20 +1610,9 @@ function inicializarCanvasAssinatura() {
     const clientY = e.touches ? e.touches[0].clientY : e.clientY;
     return { x: clientX - r.left, y: clientY - r.top };
   };
-  const start = (e) => {
-    e.preventDefault(); sigDesenhando = true;
-    const p = getPos(e);
-    sigCtx.beginPath(); sigCtx.moveTo(p.x, p.y);
-  };
-  const move = (e) => {
-    if (!sigDesenhando) return;
-    e.preventDefault();
-    const p = getPos(e);
-    sigCtx.lineTo(p.x, p.y); sigCtx.stroke();
-    sigTemTraco = true;
-  };
+  const start = (e) => { e.preventDefault(); sigDesenhando = true; const p = getPos(e); sigCtx.beginPath(); sigCtx.moveTo(p.x, p.y); };
+  const move = (e) => { if (!sigDesenhando) return; e.preventDefault(); const p = getPos(e); sigCtx.lineTo(p.x, p.y); sigCtx.stroke(); sigTemTraco = true; };
   const end = () => { sigDesenhando = false; };
-
   sigCanvas.addEventListener('mousedown', start);
   sigCanvas.addEventListener('mousemove', move);
   sigCanvas.addEventListener('mouseup', end);
@@ -1518,25 +1621,20 @@ function inicializarCanvasAssinatura() {
   sigCanvas.addEventListener('touchmove', move, { passive: false });
   sigCanvas.addEventListener('touchend', end);
 }
-
 window.limparAssinatura = function() {
   if (!sigCtx || !sigCanvas) return;
   sigCtx.clearRect(0, 0, sigCanvas.width, sigCanvas.height);
   sigTemTraco = false;
 };
-
 window.confirmarPagamento = async function(colabIndex, ini, fim) {
   if (!sigTemTraco) { toast('✍️ Assine antes de confirmar', true); return; }
   const dados = calcularComissoesColaborador(colabIndex, ini, fim);
   if (!dados) return;
   const colab = dados.colab;
-
   const assinaturaImg = sigCanvas.toDataURL('image/png');
-
   const pagamento = {
     id: 'pag_' + Date.now() + '_' + Math.random().toString(36).slice(2,8),
-    colabIndex,
-    colabNome: colab.nome,
+    colabIndex, colabNome: colab.nome,
     periodo: { ini: ini || '', fim: fim || '' },
     valorTotal: dados.valorTotal,
     totalComissao: dados.valorComissao,
@@ -1556,7 +1654,6 @@ window.confirmarPagamento = async function(colabIndex, ini, fim) {
   await salvarPagamentosColab();
   toast('✅ Pagamento registrado com assinatura!');
 };
-
 window.estornarPagamento = async function(id) {
   if (!confirm('Estornar este pagamento? O colaborador voltará a ficar pendente.')) return;
   pagamentosColab = pagamentosColab.filter(p => p.id !== id);
@@ -1571,16 +1668,13 @@ window.estornarPagamento = async function(id) {
 function gerarDadosPDF(colabIndex, ini, fim, pagamentoId) {
   const colab = empresaData.colaboradores[colabIndex];
   if (!colab) return null;
-  let dados;
-  let pagamento = null;
+  let dados; let pagamento = null;
   if (pagamentoId) {
     pagamento = pagamentosColab.find(p => p.id === pagamentoId);
     if (!pagamento) return null;
     dados = {
-      valorTotal: pagamento.valorTotal,
-      valorComissao: pagamento.totalComissao,
-      valorSinal: pagamento.totalSinal,
-      valorFinal: pagamento.valorFinal,
+      valorTotal: pagamento.valorTotal, valorComissao: pagamento.totalComissao,
+      valorSinal: pagamento.totalSinal, valorFinal: pagamento.valorFinal,
       servicosFeitos: pagamento.servicos
     };
   } else {
@@ -1589,7 +1683,6 @@ function gerarDadosPDF(colabIndex, ini, fim, pagamentoId) {
   }
   return { colab, dados, pagamento, ini, fim, nomeEmpresa: empresaData.nome || 'Caixa Light' };
 }
-
 window.abrirModalPreviewPDF = function(colabIndex, ini, fim) {
   const info = gerarDadosPDF(colabIndex, ini, fim, null);
   if (!info) { toast('Sem dados', true); return; }
@@ -1603,8 +1696,7 @@ window.abrirModalPreviewPDF = function(colabIndex, ini, fim) {
       <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;text-align:right">${fmtEuro(s.comissao)}</td>
       <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;text-align:right">${s.sinal>0?fmtEuro(s.sinal):'—'}</td>
       <td style="padding:6px 8px;border-bottom:1px solid #e2e8f0;text-align:right;font-weight:700">${fmtEuro(s.aReceber)}</td>
-    </tr>
-  `).join('');
+    </tr>`).join('');
   mostrarModal(`
     <h3>📄 Pré-visualização do PDF</h3>
     <div style="max-height:60vh;overflow-y:auto;background:#fff;color:#0f172a;padding:20px;border-radius:10px;font-family:system-ui">
@@ -1636,19 +1728,15 @@ window.abrirModalPreviewPDF = function(colabIndex, ini, fim) {
     </div>
   `);
 };
-
 window.baixarPDFComissao = async function(colabIndex, ini, fim, pagamentoId) {
   const info = gerarDadosPDF(colabIndex, ini, fim, pagamentoId);
   if (!info) { toast('Sem dados', true); return; }
   const { colab, dados, pagamento, nomeEmpresa } = info;
-
   const { jsPDF } = window.jspdf;
   const pdf = new jsPDF('p', 'mm', 'a4');
   const pageW = pdf.internal.pageSize.getWidth();
   const pageH = pdf.internal.pageSize.getHeight();
   let y = 18;
-
-  // Header
   pdf.setFillColor(10, 14, 26);
   pdf.rect(0, 0, pageW, 30, 'F');
   pdf.setTextColor(255, 255, 255);
@@ -1656,33 +1744,20 @@ window.baixarPDFComissao = async function(colabIndex, ini, fim, pagamentoId) {
   pdf.text(nomeEmpresa, 15, 15);
   pdf.setFontSize(10); pdf.setFont(undefined, 'normal');
   pdf.text('Comprovante de Comissão', 15, 22);
-
   y = 40;
   pdf.setTextColor(15, 23, 42);
   pdf.setFontSize(12); pdf.setFont(undefined, 'bold');
-  pdf.text('Colaborador:', 15, y);
-  pdf.setFont(undefined, 'normal');
-  pdf.text(colab.nome, 45, y);
-  y += 7;
+  pdf.text('Colaborador:', 15, y); pdf.setFont(undefined, 'normal'); pdf.text(colab.nome, 45, y); y += 7;
   pdf.setFontSize(10); pdf.setTextColor(100, 116, 139);
-  pdf.text(`Período: ${ini?fmtData(ini):'início'} até ${fim?fmtData(fim):'hoje'}`, 15, y);
-  y += 4;
-  pdf.text(`Gerado em: ${new Date().toLocaleString('pt-BR')}`, 15, y);
-  y += 10;
-
-  // Tabela
+  pdf.text(`Período: ${ini?fmtData(ini):'início'} até ${fim?fmtData(fim):'hoje'}`, 15, y); y += 4;
+  pdf.text(`Gerado em: ${new Date().toLocaleString('pt-BR')}`, 15, y); y += 10;
   const rowH = 6;
   const cols = [
-    { label: 'Data', x: 15, w: 22 },
-    { label: 'Serviço', x: 37, w: 65 },
-    { label: 'Valor', x: 102, w: 18, align: 'right' },
-    { label: '%', x: 120, w: 10, align: 'center' },
-    { label: 'Comissão', x: 130, w: 22, align: 'right' },
-    { label: 'Sinal', x: 152, w: 18, align: 'right' },
+    { label: 'Data', x: 15, w: 22 }, { label: 'Serviço', x: 37, w: 65 },
+    { label: 'Valor', x: 102, w: 18, align: 'right' }, { label: '%', x: 120, w: 10, align: 'center' },
+    { label: 'Comissão', x: 130, w: 22, align: 'right' }, { label: 'Sinal', x: 152, w: 18, align: 'right' },
     { label: 'Final', x: 170, w: 25, align: 'right' }
   ];
-
-  // header
   pdf.setFillColor(241, 245, 249);
   pdf.rect(15, y, pageW - 30, rowH + 2, 'F');
   pdf.setFontSize(8); pdf.setFont(undefined, 'bold'); pdf.setTextColor(15, 23, 42);
@@ -1692,14 +1767,12 @@ window.baixarPDFComissao = async function(colabIndex, ini, fim, pagamentoId) {
     else pdf.text(c.label, c.x, y + 5);
   });
   y += rowH + 3;
-
   pdf.setFont(undefined, 'normal'); pdf.setFontSize(8);
   dados.servicosFeitos.forEach(s => {
     if (y > pageH - 50) { pdf.addPage(); y = 20; }
     pdf.setTextColor(15, 23, 42);
     pdf.text(fmtData(s.data), cols[0].x, y + 4);
-    const nomeLinha = (s.nome || '').substring(0, 38);
-    pdf.text(nomeLinha, cols[1].x, y + 4);
+    pdf.text((s.nome || '').substring(0, 38), cols[1].x, y + 4);
     pdf.text(fmtEuro(s.valor), cols[2].x + cols[2].w, y + 4, { align: 'right' });
     pdf.text(s.pct + '%', cols[3].x + cols[3].w/2, y + 4, { align: 'center' });
     pdf.text(fmtEuro(s.comissao), cols[4].x + cols[4].w, y + 4, { align: 'right' });
@@ -1708,79 +1781,50 @@ window.baixarPDFComissao = async function(colabIndex, ini, fim, pagamentoId) {
     pdf.text(fmtEuro(s.aReceber), cols[6].x + cols[6].w, y + 4, { align: 'right' });
     pdf.setFont(undefined, 'normal');
     y += rowH;
-    pdf.setDrawColor(226, 232, 240);
-    pdf.line(15, y, pageW - 15, y);
-    y += 1;
+    pdf.setDrawColor(226, 232, 240); pdf.line(15, y, pageW - 15, y); y += 1;
   });
-
-  // Totais
   y += 8;
   if (y > pageH - 60) { pdf.addPage(); y = 20; }
   pdf.setFillColor(248, 250, 252);
   pdf.rect(15, y, pageW - 30, 38, 'F');
   y += 7;
   pdf.setFontSize(10); pdf.setFont(undefined, 'normal'); pdf.setTextColor(71, 85, 105);
-  pdf.text('Valor total dos serviços:', 20, y); pdf.text(fmtEuro(dados.valorTotal), pageW - 20, y, { align: 'right' });
-  y += 6;
+  pdf.text('Valor total dos serviços:', 20, y); pdf.text(fmtEuro(dados.valorTotal), pageW - 20, y, { align: 'right' }); y += 6;
   pdf.text('Total de comissões:', 20, y); pdf.setTextColor(37, 99, 235); pdf.setFont(undefined, 'bold');
   pdf.text(fmtEuro(dados.valorComissao), pageW - 20, y, { align: 'right' });
   y += 6; pdf.setFont(undefined, 'normal'); pdf.setTextColor(71, 85, 105);
   pdf.text('Sinais já pagos:', 20, y); pdf.setTextColor(217, 119, 6);
-  pdf.text('- ' + fmtEuro(dados.valorSinal), pageW - 20, y, { align: 'right' });
-  y += 8;
-  pdf.setDrawColor(203, 213, 225);
-  pdf.line(20, y, pageW - 20, y);
-  y += 7;
+  pdf.text('- ' + fmtEuro(dados.valorSinal), pageW - 20, y, { align: 'right' }); y += 8;
+  pdf.setDrawColor(203, 213, 225); pdf.line(20, y, pageW - 20, y); y += 7;
   pdf.setTextColor(15, 23, 42); pdf.setFontSize(12); pdf.setFont(undefined, 'bold');
   pdf.text('VALOR FINAL A PAGAR:', 20, y); pdf.setTextColor(22, 163, 74);
-  pdf.text(fmtEuro(dados.valorFinal), pageW - 20, y, { align: 'right' });
-  y += 15;
-
-  // Assinatura
+  pdf.text(fmtEuro(dados.valorFinal), pageW - 20, y, { align: 'right' }); y += 15;
   if (pagamento && pagamento.assinaturaImg) {
     if (y > pageH - 70) { pdf.addPage(); y = 20; }
     pdf.setFontSize(10); pdf.setTextColor(71, 85, 105); pdf.setFont(undefined, 'bold');
-    pdf.text('Assinatura do colaborador:', 15, y);
-    y += 4;
-    try {
-      pdf.addImage(pagamento.assinaturaImg, 'PNG', 15, y, 80, 30);
-    } catch(e) {}
+    pdf.text('Assinatura do colaborador:', 15, y); y += 4;
+    try { pdf.addImage(pagamento.assinaturaImg, 'PNG', 15, y, 80, 30); } catch(e) {}
     y += 34;
     pdf.setFontSize(8); pdf.setFont(undefined, 'normal'); pdf.setTextColor(100, 116, 139);
-    pdf.text(`Pago em: ${new Date(pagamento.dataPagamento).toLocaleString('pt-BR')}`, 15, y);
-    y += 5;
+    pdf.text(`Pago em: ${new Date(pagamento.dataPagamento).toLocaleString('pt-BR')}`, 15, y); y += 5;
     pdf.text(`Registrado por: ${pagamento.registradoPor || '—'}`, 15, y);
   } else {
     pdf.setFontSize(10); pdf.setTextColor(71, 85, 105);
     pdf.text('(Pagamento ainda não registrado com assinatura)', 15, y);
   }
-
-  // Rodapé
   pdf.setFontSize(8); pdf.setTextColor(148, 163, 184);
   pdf.text('Caixa Light — Sistema de Gestão', pageW/2, pageH - 10, { align: 'center' });
-
   const filename = `comissao_${colab.nome.replace(/\s+/g,'_')}_${hoje()}.pdf`;
-
-  // Compartilhar se disponível
   if (navigator.share && navigator.canShare) {
     try {
       const blob = pdf.output('blob');
       const file = new File([blob], filename, { type: 'application/pdf' });
       if (navigator.canShare({ files: [file] })) {
-        await navigator.share({
-          files: [file],
-          title: 'Comprovante de Comissão',
-          text: `Comissão de ${colab.nome} — ${fmtEuro(dados.valorFinal)}`
-        });
-        toast('✅ PDF compartilhado!');
-        return;
+        await navigator.share({ files: [file], title: 'Comprovante de Comissão', text: `Comissão de ${colab.nome} — ${fmtEuro(dados.valorFinal)}` });
+        toast('✅ PDF compartilhado!'); return;
       }
-    } catch(e) {
-      if (e.name !== 'AbortError') console.warn('Share falhou:', e);
-    }
+    } catch(e) { if (e.name !== 'AbortError') console.warn('Share falhou:', e); }
   }
-
-  // Fallback: download
   pdf.save(filename);
   toast('📄 PDF gerado!');
 };
